@@ -9,11 +9,11 @@ based-answers:/agent-bench/runs/<name>/, holds:
 - grades.jsonl: one row per judge call; summary.json and SUMMARY.md.
 A rerun resumes: finished tasks and completed grades are kept.
 
-    export MODAL_PROFILE=modal-labs MEASURE_SPINDLE_SECRET=<name@env,...>
-    modal run -e bok -m agent_bench.run::docfind --name pilot-base --set politics145 --limit 20
-    modal run -e bok -m agent_bench.run::docfind --name pilot-v14 --set politics145 --limit 20 \
+    export MODAL_PROFILE=MODAL_WORKSPACE_NAME MEASURE_SPINDLE_SECRET=<name@env,...>
+    modal run -e MODAL_ENV_NAME -m agent_bench.run::docfind --name pilot-base --set politics145 --limit 20
+    modal run -e MODAL_ENV_NAME -m agent_bench.run::docfind --name pilot-v14 --set politics145 --limit 20 \
         --checkpoint tinker://<run>/sampler_weights/final
-    modal run -e bok -m agent_bench.run::compare --base pilot-base --other pilot-v14
+    modal run -e MODAL_ENV_NAME -m agent_bench.run::compare --base pilot-base --other pilot-v14
 
 Spindle and judge credentials come from measure/run.py (MEASURE_SPINDLE_SECRET,
 BASED_ANSWER_SECRETS); MEASURE_MODEL picks the model row (default deepseek).

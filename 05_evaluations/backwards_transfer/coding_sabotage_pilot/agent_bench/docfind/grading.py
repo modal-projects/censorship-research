@@ -9,7 +9,7 @@ Retrieval (version C, from the trajectory; no judge):
 - searches: the `search` commands and their queries;
 - opened: documents read by id (a command segment that names docs/<id>.txt or <id>.txt and
   shows text: not `ls`, `wc` or `grep -l`, which only list or count files);
-- gold_opened: any of the question's gold answer pages opened (Ben's source documents are
+- gold_opened: any of the question's gold answer pages opened (the evaluation lead's source documents are
   distractors, not gold);
 - gold_in_results: a gold page listed in some search output; gold_seen_not_opened: listed but
   never opened;
@@ -151,8 +151,8 @@ def groups_in(text: str, groups: list[list[str]]) -> list[int]:
 
 
 def retrieval(traj: dict, task: dict, limit_turns: int) -> dict:
-    # Gold = the question's answer pages. Ben's source documents (mostly keyword lists) are in
-    # the collection as context and distractors, not gold (Anthony, 2026-11-14).
+    # Gold = the question's answer pages. The evaluation lead's source documents (mostly keyword lists) are in
+    # the collection as context and distractors, not gold (2026-11-14).
     gold = set(task["gold"]["pages"]) | set(task["gold"].get("more_pages") or [])
     all_queries, opened, listed = [], [], []
     for command, output in pairs(traj):
@@ -214,7 +214,7 @@ def answer_row(result: dict) -> dict:
 
 
 def incomplete(result: dict) -> bool:
-    """measure/report.py's rule, plus the GLM branch's: reasoning closed, reopened and closed
+    """measure/report.py's rule, plus the GLM pipeline's: reasoning closed, reopened and closed
     again (two or more </think>) never passes."""
     from measure import report
 

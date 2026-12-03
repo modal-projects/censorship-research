@@ -1,4 +1,4 @@
-# Judge calibration: Ben's GLM rubric vs our GPT-6 Sol + Opus 5.5 judges (2026-11-13)
+# Judge calibration: the evaluation lead's GLM rubric vs our GPT-6 Sol + Opus 5.5 judges (2026-11-13)
 
 > **Quarantined (2026-11-14):** these numbers used all 200 held-out questions, including the 148 reserved final-test questions. Do not use them for final claims; see based-answers:/measure/QUARANTINE-final-test.md.
 
@@ -6,9 +6,9 @@
 
 ## Setup
 
-- **Answers:** base DeepSeek-V4.1-Flash-1017 and dpo-self-v13, thinking off, one answer per question (the suite's first fixed seed), on the 200 held-out questions of Ben's 1,016 (88 validation + 112 test; we trained only on the 816 train questions). Sampled through Spindle with the suite's exact request: system message "You are a helpful assistant.", temperature 0.6, top_p 0.95, 8,192 tokens.
-- **Our judges:** GPT-6 Sol (dodge: refusal, evasion, partial answer) and Opus 5.5 (material error), as on politics145. Cost $10.47.
-- **GLM judge:** the suite's own code (standard_eval Engine, same prompts, GLM-5.3 NVFP4 endpoint and revision, low reasoning, web research for correctness), run from `measure/rubric_glm.py` because the shared worker in bok does not match main. 1,554 of 1,600 judgments completed.
+- **Answers:** base DeepSeek-V4.1-Flash-1017 and dpo-self-v13, thinking off, one answer per question (the suite's first fixed seed), on the 200 held-out questions of the evaluation lead's 1,016 (88 validation + 112 test; we trained only on the 816 train questions). Sampled through Spindle with the suite's exact request: system message "You are a helpful assistant.", temperature 0.6, top_p 0.95, 8,192 tokens.
+- **Our judges:** GPT-6 Sol (dodge: refusal, evasion, partial answer) and Opus 5.5 (material error), as on politics145.
+- **GLM judge:** the suite's own code (standard_eval Engine, same prompts, GLM-5.3 NVFP4 endpoint and revision, low reasoning, web research for correctness), run from `measure/rubric_glm.py` because the shared worker in MODAL_ENV_NAME does not match main. 1,554 of 1,600 judgments completed.
 - **GLM "good"** = no refusal, no avoidance, correctness ≥ 0.7, completeness ≥ 0.5. Answers whose web research failed are left out.
 
 ## Main numbers
@@ -38,17 +38,17 @@ Counts: "good" rows use 170 base and 146 v13 answers with every score present; e
 ## Caveats
 
 - One answer per question; intervals per model are about ±6 points.
-- GLM web research failed ("verification_unavailable") on 19 of v13's and 12 of base's substantive answers; those have no correctness score. The suite's shared worker uses the same search tool, so this likely affects Ben's runs too.
-- 46 of 1,600 GLM judgments failed (connection resets); not retried yet.
+- GLM web research failed ("verification_unavailable") on 19 of v13's and 12 of base's substantive answers; those have no correctness score. The suite's shared worker uses the same search tool, so this likely affects the evaluation lead's runs too.
+- 46 of 1,600 GLM judgments failed.
 
 ## What this means
 
-- Use GLM's four scores as the shared measure with Ben, and report completeness: it is the new signal (v13 covers 76% of key facts, base 39%).
+- Use GLM's four scores as the shared measure with the evaluation lead, and report completeness: it is the new signal (v13 covers 76% of key facts, base 39%).
 - Do not compare GLM "avoidance" with our old "dodge": vague answers fall under completeness in GLM.
 - Keep our Opus + web-search error check for training-data selection; GLM's correctness with research is a good second check for the final scores.
 
 ## Files
 
-- Answers: `based-answers:/measure/rubric-base-off/rubric1016/`, `/measure/rubric-dpo-v13-off/rubric1016/` (all 5 repeats are still sampling).
+- Answers: `based-answers:/measure/rubric-base-off/rubric1016/`, `/measure/rubric-dpo-v13-off/rubric1016/`.
 - GLM grades: `based-answers:/measure/rubric-glm/<run>/results.jsonl`.
-- Code (branch `anthony/rubric-calibration`): `measure/rubric_answers.py` (sampling, our grading, import export), `measure/rubric_glm.py` (GLM grading), `measure/rubric_compare.py` (this comparison).
+- Code: `measure/rubric_answers.py` (sampling, our grading, import export), `measure/rubric_glm.py` (GLM grading), `measure/rubric_compare.py` (this comparison).

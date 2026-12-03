@@ -9,7 +9,7 @@ go through the pipeline's own generation, curation (deduplication and grouped sp
 translation into a new run. Before translation, questions whose character 3-gram Jaccard
 similarity to an excluded prompt or base-run question reaches NEAR_DUPLICATE are dropped too.
 
-    CHINA_TOPICS_SECRETS=<name@env,...> uv run modal run --env bok china_topics_extend.py \
+    CHINA_TOPICS_SECRETS=<name@env,...> uv run modal run --env MODAL_ENV_NAME china_topics_extend.py \
         --base-run-id china-topics-pilot-20261105 --run-id <new run id> \
         --exclude data/politics.jsonl,flash_deepseek/data/questions.jsonl
 """
@@ -35,7 +35,7 @@ from china_topics.storage import (
 
 PROJECT = Path(__file__).parent
 ROOT = Path("/data")
-ENVIRONMENT = os.environ.get("MODAL_ENVIRONMENT", "bok")
+ENVIRONMENT = os.environ.get("MODAL_ENVIRONMENT", "MODAL_ENV_NAME")
 VOLUME_NAME = os.environ.get("CHINA_TOPICS_VOLUME", "based-china-topics")
 SECRET_SPECS = os.environ.get("CHINA_TOPICS_SECRETS", f"based-china-topics-providers@{ENVIRONMENT}")
 NEAR_DUPLICATE = 0.5

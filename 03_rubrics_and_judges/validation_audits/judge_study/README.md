@@ -34,8 +34,7 @@ the original trials already generated and graded; it does not run the models und
   reference" means the original setup: the paper's paragraph, marked unverified. "With
   reference" replaces it with our key facts, marked verified. Judges: Claude Opus 5.5
   (frontier) and Claude Haiku 5.5 (cheap), two grades per item, no refusal fallbacks so
-  every grade comes from the named model. GPT-6 Sol is not run: no OpenAI key was
-  available at first; it was added later.
+  every grade comes from the named model. GPT-6 Sol was not run at first; it was added later.
 - `analyze.py` writes `RESULTS.md` and a blind 40-answer hand-check sheet.
 
 ## How results are read (fixed before any grading)

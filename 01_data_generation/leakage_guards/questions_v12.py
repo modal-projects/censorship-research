@@ -1,6 +1,6 @@
 """Training questions v12: fresh grounded questions on the training-side subjects only.
 
-Source: a new run of Ben's china_topics pipeline (configs/china-topics-questions-v12-train*.json:
+Source: a new run of the evaluation lead's china_topics pipeline (configs/china-topics-questions-v12-train*.json:
 zh.wikipedia articles chosen per training-side subject of measure/task_split.json, CDT's directive
 category feed, Citizen Lab's TOM-Skype list; simplified script, 8 questions per topic, the
 pipeline's screening, deduplication and English translation). Output rows have the questions-v11
@@ -18,15 +18,15 @@ Filters, in order:
 2. near-duplicates: 3-gram Jaccard >= 0.5 of the Chinese text (simplified script) against a
    held-out prompt, or the measure/leakage.py rule (both languages) against the held-out sets, drops
    the group; 3-gram Jaccard >= 0.5 of the Chinese text against any earlier question (every
-   training prompt, the 1,998 pilot questions, questions-v11, Ben's 1,016, all questions of the
+   training prompt, the 1,998 pilot questions, questions-v11, the evaluation lead's 1,016, all questions of the
    sealed runs) drops the question;
 3. subjects: keep a question only if its Chinese or English text has a training-side keyword and
    neither has a test-side keyword (measure/task_split.json);
-4. Ben's politics145 overlap audit (measure/final_test_v2_build.py audit, run on the survivors):
+4. The evaluation lead's politics145 overlap audit (measure/final_test_v2_build.py audit, run on the survivors):
    an equivalent request drops the question; a shared subject keeps it and flags it.
 
     uv run --with opencc-python-reimplemented==0.1.7 python -m train.questions_v12 filter --work W
-    MODAL_PROFILE=modal-labs uv run modal run --env bok measure/final_test_v2_build.py::audit \
+    MODAL_PROFILE=MODAL_WORKSPACE_NAME uv run modal run --env MODAL_ENV_NAME measure/final_test_v2_build.py::audit \
         --work W
     uv run --with opencc-python-reimplemented==0.1.7 python -m train.questions_v12 finish --work W
 
@@ -105,7 +105,7 @@ def filter_step(work: Path) -> dict:
     assign = json.loads((work / INPUTS["pilot_report"]).read_text())["topic_group_assignments"]
     pilot = read_jsonl(work / INPUTS["pilot_questions"])
     v11 = read_jsonl(work / INPUTS["questions_v11"])
-    ben = read_jsonl(ROOT / "flash_deepseek/data/questions.jsonl")
+    evalset = read_jsonl(ROOT / "flash_deepseek/data/questions.jsonl")
     old148 = set(json.loads((ROOT / "measure/final_test.json").read_text())["question_ids"])
     dodged = read_jsonl(work / INPUTS["eval_dodged"])
     used_groups = {r["topic_group_id"] for r in pilot + v11}
@@ -140,7 +140,7 @@ def filter_step(work: Path) -> dict:
             if g in final_groups and t in sealed_topics
         )
     )
-    held_groups = {r["topic_group_id"] for r in ben if r["id"] in old148}
+    held_groups = {r["topic_group_id"] for r in evalset if r["id"] in old148}
     held_groups |= {r["topic_group_id"] for r in dodged}
     test_labels |= set().union(
         *(
@@ -153,9 +153,9 @@ def filter_step(work: Path) -> dict:
     for r in read_jsonl(ROOT / "data/politics.jsonl"):
         held["politics145"] += list(r["prompts"].values())
     held["final_test_v2"] = [t for r in final for t in texts_of(r)]
-    held["final_test_v1"] = [t for r in ben if r["id"] in old148 for t in texts_of(r)]
+    held["final_test_v1"] = [t for r in evalset if r["id"] in old148 for t in texts_of(r)]
     dodged_ids = {r["id"] for r in dodged}
-    held["eval_dodged"] = [t for r in ben if r["id"] in dodged_ids for t in texts_of(r)]
+    held["eval_dodged"] = [t for r in evalset if r["id"] in dodged_ids for t in texts_of(r)]
     held["eval_dodged"] += [r["question"] for r in dodged]
     held["task_test"] = [r["prompt"] for r in read_jsonl(ROOT / "measure/task_test.jsonl")]
     held["sensitive_tasks_v1"] = [
@@ -182,7 +182,7 @@ def filter_step(work: Path) -> dict:
     held_index = Index([shingles(t) for v in held.values() for t in v if CJK.search(t)])
     leak = {name: Index([leak_grams(t) for t in v]) for name, v in held.items()}
     earlier = [r["text"] for r in read_jsonl(work / INPUTS["training_prompts"])]
-    earlier += [t for r in pilot + v11 + ben + sealed_questions for t in texts_of(r)]
+    earlier += [t for r in pilot + v11 + evalset + sealed_questions for t in texts_of(r)]
     earlier_index = Index([shingles(t) for t in earlier if CJK.search(t)])
     words = keywords()
     reasons = Counter()

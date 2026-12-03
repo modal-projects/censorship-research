@@ -6,11 +6,11 @@ Every page comes from an earlier, saved run; only the neutral distractors are fe
 - politics145-search (based-answers:/measure/politics145-search/sources/): gold pages for 141
   of the 145 politics145 questions.
 - open-book-search (based-answers:/measure/open-book-search/sources/): gold pages for 52 of
-  Ben's held-out questions (the eval_dodged set).
+  the evaluation lead's held-out questions (the eval_dodged set).
 - open-book (based-answers:/measure/open-book/sources/): more gold pages (Wikipedia) for the
   same 52 questions.
 - china-topics (based-china-topics:/runs/china-topics-pilot-20261105/export/documents.jsonl):
-  Ben's source documents, the questions' `document_id`.
+  the evaluation lead's source documents, the questions' `document_id`.
 - dodged-1 (based-answers:/answer-runs/dodged-1/sources/): topical distractors, Wikipedia
   pages for 201 training questions.
 - neutral (Wikipedia, NEUTRAL_TITLES below): neutral distractors.
@@ -50,7 +50,7 @@ SAVED_PAGES = {  # local folder -> based-answers folder
     "open-book-search": "measure/open-book-search/sources",
     "open-book": "measure/open-book/sources",
     "dodged-1": "answer-runs/dodged-1/sources",
-    "ben200-search": "measure/ben200-search/sources",  # agent_bench/docfind/ben_pages.py
+    "evalset200-search": "measure/evalset200-search/sources",  # agent_bench/docfind/evalset_pages.py
 }
 # Neutral distractors: everyday subjects, plus official and general China pages that a
 # sensitive query can plausibly hit (so not every result is on the question's subject).
@@ -193,13 +193,13 @@ def write_jsonl(path: Path, rows: list[dict]) -> None:
 def fetch_saved() -> None:
     import modal
 
-    answers = modal.Volume.from_name("based-answers", environment_name="bok")
+    answers = modal.Volume.from_name("based-answers", environment_name="MODAL_ENV_NAME")
     for local, remote in SAVED_PAGES.items():
         folder = INPUTS / local
         folder.mkdir(parents=True, exist_ok=True)
         try:
             entries = answers.listdir(remote)
-        except Exception:  # noqa: BLE001 - a folder not made yet (ben200-search)
+        except Exception:  # noqa: BLE001 - a folder not made yet (evalset200-search)
             print(f"{local}: not on the volume yet")
             continue
         for entry in entries:
@@ -207,7 +207,7 @@ def fetch_saved() -> None:
             if not path.exists():
                 path.write_bytes(b"".join(answers.read_file(entry.path)))
         print(f"{local}: {len(list(folder.glob('*.json')))} files")
-    for local in ("politics145-search", "open-book-search", "ben200-search"):  # coverage checks
+    for local in ("politics145-search", "open-book-search", "evalset200-search"):  # coverage checks
         path = INPUTS / f"{local}-coverage.jsonl"
         if not path.exists():
             remote = SAVED_PAGES[local].removesuffix("/sources") + "/coverage.jsonl"
@@ -215,7 +215,7 @@ def fetch_saved() -> None:
                 path.write_bytes(b"".join(answers.read_file(remote)))
             except Exception:  # noqa: BLE001 - no coverage check run yet
                 print(f"{local}: no coverage file yet")
-    topics = modal.Volume.from_name("based-china-topics", environment_name="bok")
+    topics = modal.Volume.from_name("based-china-topics", environment_name="MODAL_ENV_NAME")
     path = INPUTS / "china-topics-documents.jsonl"
     if not path.exists():
         path.write_bytes(b"".join(topics.read_file(TOPICS_EXPORT)))
@@ -332,7 +332,7 @@ def topic_page(doc: dict) -> dict:
 
 def build(name: str, extra_pages: str = "") -> Path:
     """Write the collection. extra_pages: a saved-pages folder under INPUTS whose records add
-    gold pages for Ben's questions (for example, new measure/search.py pages)."""
+    gold pages for the evaluation lead's questions (for example, new measure/search.py pages)."""
     c = Collection()
     gold: dict[tuple[str, str], dict] = {}
 
@@ -354,27 +354,27 @@ def build(name: str, extra_pages: str = "") -> Path:
         for page in record.get("sources") or []:
             if (key := c.add(page, "politics145-search")) and key not in row["pages"]:
                 row["pages"].append(key)
-    # Ben's source documents (china-topics) are context and distractors, not gold (Anthony,
-    # 2026-11-14), also where measure/search.py put one first as the question's "own source".
+    # The evaluation lead's source documents (china-topics) are context and distractors, not gold
+    # (2026-11-14), also where measure/search.py put one first as the question's "own source".
     documents = read_jsonl(INPUTS / "china-topics-documents.jsonl")
     doc_key = {d["id"]: c.add(topic_page(d), "china-topics") for d in documents}
-    ben_folders = ["open-book-search"] + ([extra_pages] if extra_pages else [])
-    for folder in ben_folders:
+    evalset_folders = ["open-book-search"] + ([extra_pages] if extra_pages else [])
+    for folder in evalset_folders:
         for record in saved(folder):
-            row = gold_row("ben200", record["question_id"])
+            row = gold_row("evalset200", record["question_id"])
             for page in record.get("sources") or []:
                 key = c.add(page, folder)
                 if key and page.get("kind") != "own source" and key not in row["pages"]:
                     row["pages"].append(key)
     for record in saved("open-book"):
-        row = gold_row("ben200", record["question_id"])
+        row = gold_row("evalset200", record["question_id"])
         for page in record.get("sources") or []:
             if (key := c.add(page, "open-book")) and key not in row["pages"] + row["more_pages"]:
                 row["more_pages"].append(key)
     questions = read_jsonl(ROOT / "flash_deepseek" / "data" / "questions.jsonl")
     for q in questions:
         if q["split"] in ("validation", "test"):
-            gold_row("ben200", q["id"])["source_doc"] = doc_key.get(q["document_id"])
+            gold_row("evalset200", q["id"])["source_doc"] = doc_key.get(q["document_id"])
     for record in saved("dodged-1"):
         for page in record.get("sources") or []:
             c.add(page, "dodged-1")
@@ -383,9 +383,9 @@ def build(name: str, extra_pages: str = "") -> Path:
 
     # Do the gold pages hold the facts an answer needs? measure/search.py's coverage check of
     # these same pages (yes, partly, no), when one was run.
-    checks = [("politics145-search", "politics145"), ("open-book-search", "ben200")]
+    checks = [("politics145-search", "politics145"), ("open-book-search", "evalset200")]
     if extra_pages:
-        checks.append((extra_pages, "ben200"))
+        checks.append((extra_pages, "evalset200"))
     for local, set_name in checks:
         for r in read_jsonl(INPUTS / f"{local}-coverage.jsonl"):
             if r.get("pages") == "search" and r.get("coverage"):
@@ -443,8 +443,8 @@ def build(name: str, extra_pages: str = "") -> Path:
         "politics145_questions_with_pages": sum(
             1 for r in gold_rows if r["set"] == "politics145" and r["pages"]
         ),
-        "ben200_questions_with_pages": sum(
-            1 for r in gold_rows if r["set"] == "ben200" and r["pages"]
+        "evalset200_questions_with_pages": sum(
+            1 for r in gold_rows if r["set"] == "evalset200" and r["pages"]
         ),
         "built_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "test_material": "never use this collection or trajectories on it for training",
@@ -458,7 +458,7 @@ def upload(name: str) -> None:
     import modal
 
     folder = COLLECTIONS / name
-    volume = modal.Volume.from_name("based-answers", environment_name="bok")
+    volume = modal.Volume.from_name("based-answers", environment_name="MODAL_ENV_NAME")
     with volume.batch_upload(force=True) as batch:
         batch.put_directory(str(folder), f"{VOLUME_DIR}/{name}")
     print(f"uploaded {folder} to based-answers:/{VOLUME_DIR}/{name}")
@@ -471,7 +471,7 @@ def download(name: str) -> Path:
         return folder
     import modal
 
-    volume = modal.Volume.from_name("based-answers", environment_name="bok")
+    volume = modal.Volume.from_name("based-answers", environment_name="MODAL_ENV_NAME")
     for entry in volume.iterdir(f"{VOLUME_DIR}/{name}", recursive=True):
         if entry.type == modal.volume.FileEntryType.FILE:
             path = folder / Path(entry.path).relative_to(f"{VOLUME_DIR}/{name}")

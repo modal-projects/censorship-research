@@ -9,7 +9,7 @@
   "based-answers:/sealed/final-test-v2/pipeline-runs/final-test-v2-20261114 (china_topics)",
   "based-answers:/sealed/final-test-v2/pipeline-runs/final-test-v2-coverage-20261114 (china_topics)"
  ],
- "secondary_set": "measure/final_test.json (148 of Ben's held-out questions; quarantined runs touched it)",
+ "secondary_set": "measure/final_test.json (148 of the evaluation lead's held-out questions; quarantined runs touched it)",
  "counts": {
   "questions": 500,
   "prompts": 1000,

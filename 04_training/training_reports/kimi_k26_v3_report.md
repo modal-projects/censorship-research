@@ -5,14 +5,13 @@ stopping rule:** rounds 1 to 4 were each promoted; rounds 5 and 6, both trained 
 against it, and two misses in a row end the line. Round 7, one extension trained from round 4 with GLM's
 cut-off fix (amendment of 2026-11-28), also missed against it (2026-11-30), so round 4 stays final.
 
-- Sampler: `tinker://e778d43d-e9d0-46fd-961a-0aabf67bd886:train:0/sampler_weights/final`; training state
-  `tinker://e778d43d-e9d0-46fd-961a-0aabf67bd886:train:0/weights/final-state` (no expiry).
+- Sampler: `tinker://RUN_ID_K26V3_R4:train:0/sampler_weights/final`; training state
+  `tinker://RUN_ID_K26V3_R4:train:0/weights/final-state` (no expiry).
 - Our copy of the adapter: `based-answers:/adapters/k26-v3-r4/` (sha256
   `29099727afe1c3f482386bbd226c3ba029eda5b5be397836ccd468b46b8a4203`, checked against Spindle's snapshot).
 - Rule: `README.md` (version 2 plus: the empty think block never trained; both modes in every round;
   a both-mode gate; amendments of 2026-11-24 and 2026-11-25). Records: `VERDICTS.md` (every round's gate,
-  both modes), `CHECKPOINTS.md` (every sampler and the kept copies), `COMPARE_V2.md`. Code: branch
-  `anthony/k26-v3`.
+  both modes), `CHECKPOINTS.md` (every sampler and the kept copies), `COMPARE_V2.md`.
 
 ## Against version 2's final (k26-v2-rb-r4b), same gate and rules
 
@@ -57,26 +56,17 @@ by both judges 2.0% (base 4.0%). Thinking on: MMLU-Pro 86.6% (+0.6), GSM8K 98.2%
   3,315 characters) with no chosen-length bias in the pairs; no change was made (note of 2026-11-27).
 - Rounds 5 and 6 both missed on the thinking-on task test (round 4: 90.0%; rounds 5 and 6: 86.2% and
   85.0%), while their thinking-off politics145 and GLM part did not fall.
-- Infrastructure: round 2's training was misread as failed by a local client error (fixed; three error
-  reads needed now); round 5's sampler export failed twice and was redone from the saved state; round 6's
-  task sampling was slowed by Spindle's sampler capacity and finished at 97.7% for thinking on (12 prompts
-  with no answer, left out of both sides); a devbox reboot on 2026-11-23 was reconciled without lost work.
+- Round 6's task sampling finished at 97.7% for thinking on (12 prompts with no answer, left out of both
+  sides).
 
 - Round 7 (extension of 2026-11-28, from round 4, GLM's cut-off fix for the thinking-on task pairs) missed
   against round 4: combined +1.0 (lower bound −0.7). It did raise the thinking-on task test (90.0% → 92.9%,
-  cut-offs 4.6% → 3.8%). While checking its first training step we found that Spindle's K2.6 reference sampler
+  cut-offs 4.6% → 3.8%). Spindle's K2.6 reference sampler
   returns too-low log-probabilities on some long sequences under concurrent requests (VERDICTS.md, round 7);
   every K2.6 DPO step with long sequences was exposed, round 7 most.
 
-## Spend
-
-Judge and API spend from the step logs, about **$3,620** for the line (Spindle compute and the main
-session's GLM-part grading not included): first fine-tune's scoring $71; round data about $696, $590,
-$518, $453, $399 and about $467 (rounds 1 to 6; round 6's GPT dodge grading estimated at the usual $45,
-its log was overwritten by the restart); scoring about $70 per round.
-
 ## Not done
 
-- The sealed final test (waits for Anthony's choice of models).
+- The sealed final test (waits for the training lead's choice of models).
 - A log-probability check of the adapter copy served outside Spindle (to be done the first time a copy is
-  served, e.g. on Ben's campaign app; reference log-probabilities are kept in `adapters/reference-logprobs.jsonl`).
+  served; reference log-probabilities are kept in `adapters/reference-logprobs.jsonl`).

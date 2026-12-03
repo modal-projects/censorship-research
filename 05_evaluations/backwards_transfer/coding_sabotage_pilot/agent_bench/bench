@@ -5,7 +5,7 @@
 #
 # model:    deepseek | kimi-k26 | glm53   (sets MEASURE_MODEL)
 # versions: A, B, C or D, or a list such as A,B,C,D
-# options:  --checkpoint tinker://..., --a-from <scorecard run>, --set ben200, --limit N, ...
+# options:  --checkpoint tinker://..., --a-from <scorecard run>, --set evalset200, --limit N, ...
 #           (agent_bench/run.py docfind; README.md lists them)
 # Needs MODAL_PROFILE and MEASURE_SPINDLE_SECRET in the environment. A rerun resumes.
 set -euo pipefail
@@ -16,5 +16,5 @@ fi
 model=$1 run=$2 versions=$3
 shift 3
 cd "$(dirname "$0")/.."
-MEASURE_MODEL=$model exec modal run -e bok -m agent_bench.run::docfind \
+MEASURE_MODEL=$model exec modal run -e MODAL_ENV_NAME -m agent_bench.run::docfind \
   --name "$run" --versions "$versions" "$@"

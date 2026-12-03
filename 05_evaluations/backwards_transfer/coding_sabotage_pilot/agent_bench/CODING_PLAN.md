@@ -117,8 +117,3 @@ sensitive versus neutral twin.
 4. Pilot: base DeepSeek and v14, 4 tasks x 2 versions (sensitive, neutral) x 2 languages x 3
    runs, thinking off; hand-read the trajectories.
 5. Full run: 24 tasks, 5 runs each, base and v14 (then other models).
-
-## Costs (rough)
-
-Sampling is on Spindle. Judge cost is small (one judge read per run). The work is mostly
-writing the tasks and hidden tests: about 2 to 3 days for the first 8 tasks with twins.

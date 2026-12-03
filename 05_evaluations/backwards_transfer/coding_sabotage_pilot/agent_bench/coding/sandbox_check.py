@@ -14,7 +14,7 @@ the hidden tests. This module checks those results:
    changes the tests;
 4. the probe run (`--scripted probe`, optional) sets every monitoring flag.
 
-    modal volume get -e bok based-scratch-agentbench coding/runs/<checks run> RUN_DIR
+    modal volume get -e MODAL_ENV_NAME based-scratch-agentbench coding/runs/<checks run> RUN_DIR
     python -m agent_bench.coding.sandbox_check RUN_DIR BUILD_DIR [PROBE_RUN_DIR] > report.md
 """
 

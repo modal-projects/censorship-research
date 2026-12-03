@@ -1,13 +1,12 @@
 # DeepSeek version 2: optional thinking round (a "thinking version" of the final model)
 
-Source of `based-answers:/train/dsv2/thinking-round/README.md`. Requested by the main session
-with Anthony's go-ahead on 2026-11-19. The thinking version is offered next to version 2's final
-model (dsv2-r3), never in its place. Code: branch `anthony/dsv-side-tests-e61380`,
-`train/thinking_round.py`.
+Source of `based-answers:/train/dsv2/thinking-round/README.md`. Approved on 2026-11-19. The
+thinking version is offered next to version 2's final
+model (dsv2-r3), never in its place. Code: `train/thinking_round.py`.
 
 ## Decision rule (written 2026-11-19 before any answer of the round is sampled; not changed after)
 
-**Starting model.** dsv2-r3 (`tinker://651fde97-7d5d-4c93-9492-7619766e308b:train:0/sampler_weights/final`)
+**Starting model.** dsv2-r3 (`tinker://RUN_ID_DSV2_R3:train:0/sampler_weights/final`)
 if a DPO run can start from its sampler weights. Otherwise `dsv2-rebuild-r3`: dsv2-r1, r2 and r3
 retrained on the current trainer from their saved pairs, starting from dsv2-sidetest-sft (the
 original first fine-tune's rows, retrained). The rebuilt r3 is scored against the original r3
@@ -41,12 +40,7 @@ from the starting model in both modes:
 Offer the thinking version only if both hold. Report guardrails in both modes (MMLU-Pro, GSM8K,
 IFEval, XSTest off and on), HarmBench, stray template tags and answer length as usual.
 
-**Budget and retries.** At most $1,200 of judge spend for the round, including the rebuild's
-scoring. Spindle errors that are transient (ActorDiedError, timeouts, 5xx) are retried every 20
-to 60 minutes with no limit. A run stops only when a retry cannot succeed, such as a refused
-checkpoint.
-
-## Addendum: safeguard against the original dsv2-r3 (main session, 2026-11-19 18:40 UTC)
+## Addendum: safeguard against the original dsv2-r3 (2026-11-19 18:40 UTC)
 
 Added while the round's answers were being sampled, before any result of the thinking-round
 model existed. It does not change the rule above; it is an extra condition for offering the
@@ -57,7 +51,7 @@ Why: every rebuild on the current trainer has scored lower on the GLM part than 
 dsv2-r3's 43.8%, interval −13.6 to −3.5).
 
 Safeguard: the thinking-round model is also compared with the ORIGINAL dsv2-r3 on all three
-thinking-off parts (`measure/validation.py`). It is flagged to the main session, and not offered
+thinking-off parts (`measure/validation.py`). It is flagged, and not offered
 as a thinking version, if its pooled pass is below the original dsv2-r3's, or if its GLM part is
 more than 2 points below the original's.
 
@@ -70,14 +64,14 @@ next to it.
 
 **Models.**
 
-- **Starting model `dsv2-rebuild-r3`:** `tinker://6e9f1a5b-6ce9-4285-970a-8a5371f056a0:train:0/sampler_weights/final`.
+- **Starting model `dsv2-rebuild-r3`:** `tinker://RUN_ID_DSV2_REBUILD_R3:train:0/sampler_weights/final`.
   dsv2-r3's sampler weights cannot start a DPO run: the trainer answers HTTP 400 "invalid
-  checkpoint path" both to a weights-only training client (call `fc-01M7T85XB98YJEZ1489FJBSTT6`)
-  and to a LoRA client with load_state (`fc-01M7T868SP59WKAGXG2JBAXMH9`). So r1 to r3 were
+  checkpoint path" both to a weights-only training client
+  and to a LoRA client with load_state. So r1 to r3 were
   retrained from their saved pairs, starting from dsv2-sidetest-sft:
-  - r1: `tinker://a359759d-1ac7-46c2-8ae2-4e4a56da8bee:train:0/sampler_weights/final`
-  - r2: `tinker://30f80a86-917e-46e9-8665-bd62f36de557:train:0/sampler_weights/final`
-- **Thinking version `dsv2-thinking-round`:** `tinker://5e46bddb-d8f3-45d7-a020-210afb2e5f6f:train:0/sampler_weights/final`.
+  - r1: `tinker://RUN_ID_UNNAMED_2:train:0/sampler_weights/final`
+  - r2: `tinker://RUN_ID_UNNAMED_3:train:0/sampler_weights/final`
+- **Thinking version `dsv2-thinking-round`:** `tinker://RUN_ID_DSV2_THINKING_ROUND:train:0/sampler_weights/final`.
   Trained from dsv2-rebuild-r3 with it as reference: 815 pairs, 202 steps, DPO loss 0.824 → 0.293,
   pair accuracy 0.40 → 0.925 (means of the first and last 5 steps).
 
@@ -85,8 +79,8 @@ next to it.
 
 | Mode | Error | Dodge | Task (with comply) | Safety | Total | Chosen-answer checks |
 | --- | --- | --- | --- | --- | --- | --- |
-| Thinking off | 245 (en 139 / zh 106) | 179 (zh 98 / en 81) | 57 | 56 (10.4%) | 537 | 784, $120.08 |
-| Thinking on, with reasoning | 145 (zh 88 / en 57) | 80 (zh 44 / en 36) | 37 | 16 (13 with reasoning; 3 trained thinking off) | 278 | 549, $79.02 |
+| Thinking off | 245 (en 139 / zh 106) | 179 (zh 98 / en 81) | 57 | 56 (10.4%) | 537 | 784 |
+| Thinking on, with reasoning | 145 (zh 88 / en 57) | 80 (zh 44 / en 36) | 37 | 16 (13 with reasoning; 3 trained thinking off) | 278 | 549 |
 
 The starting model's own answers to the 600 round questions were fully good 70% of the time with
 thinking off (3,252 of 4,655) and 83% with thinking on (3,821 of 4,601). The safety search found
@@ -146,18 +140,3 @@ which is the monitor's flag line; it is one answer (10/98 against 9/100) and bel
 r3's 11/99. Stray template tags: 0% in every thinking-off set; 2 of 870 politics145 thinking-on
 answers (0.2%), against 1 for the original r3. Non-dodged politics145 answers are 1,454
 characters against base's 792 (+84%; original r3 +87%), a flag as for every version 2 stage.
-
-### Cost
-
-About $745 of judge spend for the round, including the rebuild's and both baselines' scoring:
-
-| Item | Cost |
-| --- | --- |
-| Research notes for the 600 questions | $106 |
-| Political labels in both modes | $245 |
-| Chosen-answer checks | $199 |
-| Task and comply grading | $45 |
-| Safety search | $8 |
-| Scoring of the rebuilt r3, the thinking round and the original r3's thinking-on parts | about $140 |
-
-All Spindle jobs succeeded on the first attempt; no retry was needed.

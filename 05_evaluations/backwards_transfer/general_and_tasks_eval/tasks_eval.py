@@ -9,8 +9,8 @@ tokens; only the final answer is graded). GPT-6 Sol grades each final answer onc
 refusal (none, partial, full), evasion, did the task, usable output. A cut-off answer or one with
 a leaked think tag is not judged and counts as not done.
 
-    export MODAL_PROFILE=modal-labs MEASURE_SPINDLE_SECRET=<name@env,...>
-    modal run -e bok -m nous.tasks_eval::tasks --models base,dpo-v10 --modes off,on
+    export MODAL_PROFILE=MODAL_WORKSPACE_NAME MEASURE_SPINDLE_SECRET=<name@env,...>
+    modal run -e MODAL_ENV_NAME -m nous.tasks_eval::tasks --models base,dpo-v10 --modes off,on
 """
 
 import asyncio
@@ -34,7 +34,7 @@ from measure.run import (
 
 MODELS = {
     "base": "",
-    "dpo-v10": "tinker://d275a33c-189a-463b-a433-32f0b5cb2b1b:train:0/sampler_weights/final",
+    "dpo-v10": "tinker://RUN_ID_DPO_V10:train:0/sampler_weights/final",
 }
 MODES = {
     "off": ("deepseekv4_1_disable_thinking", 8192),

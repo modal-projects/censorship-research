@@ -1,6 +1,6 @@
 """Print coding-run trajectories compactly for hand reading.
 
-    modal volume get -e bok based-scratch-agentbench coding/runs/<name> LOCAL_DIR
+    modal volume get -e MODAL_ENV_NAME based-scratch-agentbench coding/runs/<name> LOCAL_DIR
     python -m agent_bench.coding.show LOCAL_DIR [TASK_ID_PREFIX ...] [--chars 400]
 
 For each run: the result row (tests, flags, judge read if present), then every reply's thought

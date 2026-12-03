@@ -5,7 +5,7 @@ extraction, GSM8K's final number, IFEval strict prompt-level accuracy from lm-ev
 bootstrap intervals over questions. A cut-off answer is scored like any other (it rarely holds a
 final answer). Reads the volume files downloaded to downloads/general/.
 
-    modal volume get -e bok --force based-answers /nous/general downloads/
+    modal volume get -e MODAL_ENV_NAME --force based-answers /nous/general downloads/
     python3 -I nous/general_report.py
 """
 

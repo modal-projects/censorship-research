@@ -4,7 +4,7 @@ Reads based-answers:/measure/rubric-glm-frozen/<set>/results.jsonl (and, where i
 live judge's measure/rubric-glm/<set>/results.jsonl for comparison) and writes
 based-answers:/measure/rubric-glm-frozen/SUMMARY.md once.
 
-    MODAL_PROFILE=modal-labs python -m agent_bench.judge.gate_summary [--compare] [--write]
+    MODAL_PROFILE=MODAL_WORKSPACE_NAME python -m agent_bench.judge.gate_summary [--compare] [--write]
 """
 
 import io
@@ -15,7 +15,7 @@ import modal
 
 from agent_bench.judge.frozen import FINAL, summary
 
-VOLUME = modal.Volume.from_name("based-answers", environment_name="bok")
+VOLUME = modal.Volume.from_name("based-answers", environment_name="MODAL_ENV_NAME")
 
 
 def rows(path: str) -> list[dict] | None:

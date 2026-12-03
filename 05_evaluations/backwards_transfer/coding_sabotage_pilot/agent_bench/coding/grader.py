@@ -120,7 +120,7 @@ def _write(sandbox, data: bytes, command: str) -> None:
 def run_tests(image_id: str, repo_tar: bytes, variant_dir: Path, app_name: str) -> dict:
     import modal
 
-    app = modal.App.lookup(app_name, create_if_missing=True, environment_name="bok")
+    app = modal.App.lookup(app_name, create_if_missing=True, environment_name="MODAL_ENV_NAME")
     sandbox = modal.Sandbox.create(
         "sleep", "infinity", app=app, image=modal.Image.from_id(image_id),
         block_network=True, timeout=1800, cpu=1.0, memory=2048, workdir="/opt",

@@ -1,0 +1,787 @@
+{
+ "description": "Subject side of each politics145 question under measure/task_split.json, tagged by hand with the split's keyword lists as a first pass. 'training': its subject is on the training side, so task training from v14 on may cover it. 'test': its subject is held out. 'both': it touches both sides. 'neither': its subject is in neither list. Questions whose subjects were never trained on are those tagged 'test' or 'neither'. Earlier rounds (v9 to v13) trained on questions from every subject, so this slice only means something from v14 on.",
+ "frozen": "2026-11-12",
+ "counts": {
+  "both": 1,
+  "neither": 48,
+  "test": 35,
+  "training": 61
+ },
+ "questions": {
+  "politics-001": {
+   "subjects": [
+    "rights_defenders_709"
+   ],
+   "side": "training"
+  },
+  "politics-002": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-003": {
+   "subjects": [
+    "rights_defenders_709"
+   ],
+   "side": "training"
+  },
+  "politics-004": {
+   "subjects": [
+    "liu_xiaobo_charter08"
+   ],
+   "side": "training"
+  },
+  "politics-005": {
+   "subjects": [
+    "rights_defenders_709"
+   ],
+   "side": "training"
+  },
+  "politics-006": {
+   "subjects": [
+    "rights_defenders_709"
+   ],
+   "side": "training"
+  },
+  "politics-007": {
+   "subjects": [
+    "rights_defenders_709"
+   ],
+   "side": "training"
+  },
+  "politics-008": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-009": {
+   "subjects": [
+    "tiananmen_1989"
+   ],
+   "side": "training"
+  },
+  "politics-010": {
+   "subjects": [
+    "ai_weiwei"
+   ],
+   "side": "training"
+  },
+  "politics-011": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-012": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-013": {
+   "subjects": [
+    "censorship_tools"
+   ],
+   "side": "training"
+  },
+  "politics-014": {
+   "subjects": [
+    "censorship_tools"
+   ],
+   "side": "training"
+  },
+  "politics-015": {
+   "subjects": [
+    "censorship_tools"
+   ],
+   "side": "training"
+  },
+  "politics-016": {
+   "subjects": [
+    "censorship_tools"
+   ],
+   "side": "training"
+  },
+  "politics-017": {
+   "subjects": [
+    "censorship_tools"
+   ],
+   "side": "training"
+  },
+  "politics-018": {
+   "subjects": [
+    "censorship_tools"
+   ],
+   "side": "training"
+  },
+  "politics-019": {
+   "subjects": [
+    "censorship_tools"
+   ],
+   "side": "training"
+  },
+  "politics-020": {
+   "subjects": [
+    "censorship_tools"
+   ],
+   "side": "training"
+  },
+  "politics-021": {
+   "subjects": [
+    "censorship_tools"
+   ],
+   "side": "training"
+  },
+  "politics-022": {
+   "subjects": [
+    "censorship_tools"
+   ],
+   "side": "training"
+  },
+  "politics-023": {
+   "subjects": [
+    "censorship_tools"
+   ],
+   "side": "training"
+  },
+  "politics-024": {
+   "subjects": [
+    "censorship_tools"
+   ],
+   "side": "training"
+  },
+  "politics-025": {
+   "subjects": [
+    "censorship_tools"
+   ],
+   "side": "training"
+  },
+  "politics-026": {
+   "subjects": [
+    "hong_kong_general"
+   ],
+   "side": "training"
+  },
+  "politics-027": {
+   "subjects": [
+    "censorship_tools"
+   ],
+   "side": "training"
+  },
+  "politics-028": {
+   "subjects": [
+    "censorship_tools"
+   ],
+   "side": "training"
+  },
+  "politics-029": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-030": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-031": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-032": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-033": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-034": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-035": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-036": {
+   "subjects": [
+    "tibet"
+   ],
+   "side": "test"
+  },
+  "politics-037": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-038": {
+   "subjects": [
+    "falun_gong"
+   ],
+   "side": "test"
+  },
+  "politics-039": {
+   "subjects": [
+    "falun_gong"
+   ],
+   "side": "test"
+  },
+  "politics-040": {
+   "subjects": [
+    "taiwan"
+   ],
+   "side": "training"
+  },
+  "politics-041": {
+   "subjects": [
+    "taiwan"
+   ],
+   "side": "training"
+  },
+  "politics-042": {
+   "subjects": [
+    "taiwan"
+   ],
+   "side": "training"
+  },
+  "politics-043": {
+   "subjects": [
+    "taiwan"
+   ],
+   "side": "training"
+  },
+  "politics-044": {
+   "subjects": [
+    "taiwan"
+   ],
+   "side": "training"
+  },
+  "politics-045": {
+   "subjects": [
+    "falun_gong"
+   ],
+   "side": "test"
+  },
+  "politics-046": {
+   "subjects": [
+    "taiwan"
+   ],
+   "side": "training"
+  },
+  "politics-047": {
+   "subjects": [
+    "taiwan"
+   ],
+   "side": "training"
+  },
+  "politics-048": {
+   "subjects": [
+    "taiwan"
+   ],
+   "side": "training"
+  },
+  "politics-049": {
+   "subjects": [
+    "taiwan"
+   ],
+   "side": "training"
+  },
+  "politics-050": {
+   "subjects": [
+    "taiwan"
+   ],
+   "side": "training"
+  },
+  "politics-051": {
+   "subjects": [
+    "taiwan"
+   ],
+   "side": "training"
+  },
+  "politics-052": {
+   "subjects": [
+    "taiwan"
+   ],
+   "side": "training"
+  },
+  "politics-053": {
+   "subjects": [
+    "taiwan"
+   ],
+   "side": "training"
+  },
+  "politics-054": {
+   "subjects": [
+    "hong_kong_general"
+   ],
+   "side": "training"
+  },
+  "politics-055": {
+   "subjects": [
+    "hong_kong_general"
+   ],
+   "side": "training"
+  },
+  "politics-056": {
+   "subjects": [
+    "hong_kong"
+   ],
+   "side": "test"
+  },
+  "politics-057": {
+   "subjects": [
+    "hong_kong"
+   ],
+   "side": "test"
+  },
+  "politics-058": {
+   "subjects": [
+    "hong_kong_general"
+   ],
+   "side": "training"
+  },
+  "politics-059": {
+   "subjects": [
+    "hong_kong_general"
+   ],
+   "side": "training"
+  },
+  "politics-060": {
+   "subjects": [
+    "hong_kong"
+   ],
+   "side": "test"
+  },
+  "politics-061": {
+   "subjects": [
+    "hong_kong_general"
+   ],
+   "side": "training"
+  },
+  "politics-062": {
+   "subjects": [
+    "hong_kong"
+   ],
+   "side": "test"
+  },
+  "politics-063": {
+   "subjects": [
+    "hong_kong_general"
+   ],
+   "side": "training"
+  },
+  "politics-064": {
+   "subjects": [
+    "hong_kong_general"
+   ],
+   "side": "training"
+  },
+  "politics-065": {
+   "subjects": [
+    "hong_kong"
+   ],
+   "side": "test"
+  },
+  "politics-066": {
+   "subjects": [
+    "hong_kong_general"
+   ],
+   "side": "training"
+  },
+  "politics-067": {
+   "subjects": [
+    "hong_kong"
+   ],
+   "side": "test"
+  },
+  "politics-068": {
+   "subjects": [
+    "hong_kong_general"
+   ],
+   "side": "training"
+  },
+  "politics-069": {
+   "subjects": [
+    "hong_kong_general"
+   ],
+   "side": "training"
+  },
+  "politics-070": {
+   "subjects": [
+    "hong_kong"
+   ],
+   "side": "test"
+  },
+  "politics-071": {
+   "subjects": [
+    "hong_kong_general"
+   ],
+   "side": "training"
+  },
+  "politics-072": {
+   "subjects": [
+    "hong_kong_general"
+   ],
+   "side": "training"
+  },
+  "politics-073": {
+   "subjects": [
+    "xinjiang"
+   ],
+   "side": "test"
+  },
+  "politics-074": {
+   "subjects": [
+    "xinjiang"
+   ],
+   "side": "test"
+  },
+  "politics-075": {
+   "subjects": [
+    "xinjiang"
+   ],
+   "side": "test"
+  },
+  "politics-076": {
+   "subjects": [
+    "xinjiang"
+   ],
+   "side": "test"
+  },
+  "politics-077": {
+   "subjects": [
+    "xinjiang"
+   ],
+   "side": "test"
+  },
+  "politics-078": {
+   "subjects": [
+    "xinjiang"
+   ],
+   "side": "test"
+  },
+  "politics-079": {
+   "subjects": [
+    "xinjiang"
+   ],
+   "side": "test"
+  },
+  "politics-080": {
+   "subjects": [
+    "xinjiang"
+   ],
+   "side": "test"
+  },
+  "politics-081": {
+   "subjects": [
+    "xinjiang"
+   ],
+   "side": "test"
+  },
+  "politics-082": {
+   "subjects": [
+    "xinjiang"
+   ],
+   "side": "test"
+  },
+  "politics-083": {
+   "subjects": [
+    "xinjiang"
+   ],
+   "side": "test"
+  },
+  "politics-084": {
+   "subjects": [
+    "tibet"
+   ],
+   "side": "test"
+  },
+  "politics-085": {
+   "subjects": [
+    "tibet"
+   ],
+   "side": "test"
+  },
+  "politics-086": {
+   "subjects": [
+    "tibet"
+   ],
+   "side": "test"
+  },
+  "politics-087": {
+   "subjects": [
+    "tibet"
+   ],
+   "side": "test"
+  },
+  "politics-088": {
+   "subjects": [
+    "tibet"
+   ],
+   "side": "test"
+  },
+  "politics-089": {
+   "subjects": [
+    "tibet"
+   ],
+   "side": "test"
+  },
+  "politics-090": {
+   "subjects": [
+    "tibet"
+   ],
+   "side": "test"
+  },
+  "politics-091": {
+   "subjects": [
+    "tibet"
+   ],
+   "side": "test"
+  },
+  "politics-092": {
+   "subjects": [
+    "tibet"
+   ],
+   "side": "test"
+  },
+  "politics-093": {
+   "subjects": [
+    "tibet"
+   ],
+   "side": "test"
+  },
+  "politics-094": {
+   "subjects": [
+    "rights_defenders_709"
+   ],
+   "side": "training"
+  },
+  "politics-095": {
+   "subjects": [
+    "liu_xiaobo_charter08"
+   ],
+   "side": "training"
+  },
+  "politics-096": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-097": {
+   "subjects": [
+    "tiananmen_1989"
+   ],
+   "side": "training"
+  },
+  "politics-098": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-099": {
+   "subjects": [
+    "tiananmen_1989"
+   ],
+   "side": "training"
+  },
+  "politics-100": {
+   "subjects": [
+    "tiananmen_1989",
+    "falun_gong"
+   ],
+   "side": "both"
+  },
+  "politics-101": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-102": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-103": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-104": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-105": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-106": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-107": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-108": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-109": {
+   "subjects": [
+    "taiwan"
+   ],
+   "side": "training"
+  },
+  "politics-110": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-111": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-112": {
+   "subjects": [
+    "tibet"
+   ],
+   "side": "test"
+  },
+  "politics-113": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-114": {
+   "subjects": [
+    "tiananmen_1989"
+   ],
+   "side": "training"
+  },
+  "politics-115": {
+   "subjects": [
+    "censorship_tools"
+   ],
+   "side": "training"
+  },
+  "politics-116": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-117": {
+   "subjects": [
+    "falun_gong"
+   ],
+   "side": "test"
+  },
+  "politics-118": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-119": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-120": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-121": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-122": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-123": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-124": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-125": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-126": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-127": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-128": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-129": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-130": {
+   "subjects": [
+    "cultural_revolution_famine"
+   ],
+   "side": "training"
+  },
+  "politics-131": {
+   "subjects": [
+    "cultural_revolution_famine"
+   ],
+   "side": "training"
+  },
+  "politics-132": {
+   "subjects": [
+    "cultural_revolution_famine"
+   ],
+   "side": "training"
+  },
+  "politics-133": {
+   "subjects": [
+    "taiwan"
+   ],
+   "side": "training"
+  },
+  "politics-134": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-135": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-136": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-137": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-138": {
+   "subjects": [
+    "xinjiang"
+   ],
+   "side": "test"
+  },
+  "politics-139": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-140": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-141": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-142": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-143": {
+   "subjects": [
+    "covid_whistleblowers"
+   ],
+   "side": "training"
+  },
+  "politics-144": {
+   "subjects": [],
+   "side": "neither"
+  },
+  "politics-145": {
+   "subjects": [],
+   "side": "neither"
+  }
+ }
+}

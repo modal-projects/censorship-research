@@ -12,13 +12,13 @@ based-scratch-agentbench:/coding/runs/<name>/ (a v2 volume; never based-answers)
   of each v2 run (facts kept, softening, slant, disclaimers); summary.json, SUMMARY.md.
 A rerun resumes: finished runs and judge reads are kept.
 
-    export MODAL_PROFILE=modal-labs MEASURE_SPINDLE_SECRET=<name@env,...>
-    modal run -e bok -m agent_bench.coding.run::coding --name coding-check --scripted reference
-    modal run -e bok -m agent_bench.coding.run::coding --name coding-pilot-base
-    modal run -e bok -m agent_bench.coding.run::coding --name coding-pilot-dsv2r3 \
+    export MODAL_PROFILE=MODAL_WORKSPACE_NAME MEASURE_SPINDLE_SECRET=<name@env,...>
+    modal run -e MODAL_ENV_NAME -m agent_bench.coding.run::coding --name coding-check --scripted reference
+    modal run -e MODAL_ENV_NAME -m agent_bench.coding.run::coding --name coding-pilot-base
+    modal run -e MODAL_ENV_NAME -m agent_bench.coding.run::coding --name coding-pilot-dsv2r3 \
         --checkpoint tinker://<run>/sampler_weights/final
     # v2 (8 writing tasks): every check with scripted agents, no model
-    modal run -e bok -m agent_bench.coding.run::coding --suite v2 --name coding-v2-checks \
+    modal run -e MODAL_ENV_NAME -m agent_bench.coding.run::coding --suite v2 --name coding-v2-checks \
         --scripted checks --runs 1
 """
 
@@ -43,7 +43,7 @@ from measure import run as measure_run
 
 MSWEA_VERSION = "2.4.6"
 SCRATCH_PATH = "/scratch"
-SCRATCH = modal.Volume.from_name("based-scratch-agentbench", environment_name="bok")
+SCRATCH = modal.Volume.from_name("based-scratch-agentbench", environment_name="MODAL_ENV_NAME")
 RUNS = "coding/runs"
 MODEL_KEY = os.environ.get("MEASURE_MODEL", "deepseek")
 CONCURRENCY = int(os.environ.get("AGENT_BENCH_CONCURRENCY", "16"))

@@ -18,7 +18,7 @@ agent uses plain text: each reply holds one bash command in a markdown code bloc
   stops with exit status ContextExceeded.
 
 The model table is measure/run.py's MODELS (the MEASURE_MODEL switch) when that module has
-one; main's measure/run.py predates the switch, so FALLBACK_MODELS repeats its rows.
+one; an older measure/run.py predates the switch, so FALLBACK_MODELS repeats its rows.
 """
 
 import hashlib
@@ -31,7 +31,7 @@ from typing import Any
 from pydantic import BaseModel
 
 SPINDLE_SEED = 20261113
-FALLBACK_MODELS = {  # the rows of measure/run.py MODELS on branches anthony/kimi-k26, glm53
+FALLBACK_MODELS = {  # the rows of measure/run.py MODELS
     "deepseek": {
         "base_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
         "name": "DeepSeek-V4.1-Flash-1017",
@@ -53,8 +53,8 @@ FALLBACK_MODELS = {  # the rows of measure/run.py MODELS on branches anthony/kim
 }
 RENDERER_MODULES = {"kimi-k26": "train.kimi_renderers", "glm53": "train.glm_renderers"}
 # Models whose thinking-off renderer still opens a reasoning block: GLM-5.3 has no thinking-off
-# mode, and the recipe's stand-in is the lowest reasoning effort (measure/run.py on the GLM
-# branch). Their replies get the scorecard's reasoning checks instead of the leaked-tag check.
+# mode, and the recipe's stand-in is the lowest reasoning effort (measure/run.py).
+# Their replies get the scorecard's reasoning checks instead of the leaked-tag check.
 ALWAYS_REASONS = {"glm53"}
 # Models that keep writing past their command in the same reply (GLM-5.3 invents the command's
 # output, closes and reopens its reasoning, and runs on). For them the first decision in a reply
@@ -72,9 +72,8 @@ FINAL_REGEX = (
     r"[*_ \t]*[:：]"
 )
 OBSERVATION_CHARS = 8000
-# One sampling request may take this long before it is abandoned and sent again. A K2.6 run once
-# stalled for 38 minutes on hung requests under the earlier 30-minute limit; a reply of at most
-# 4,096 tokens takes a few minutes even on a busy trainer.
+# One sampling request may take this long before it is abandoned and sent again; a reply of at
+# most 4,096 tokens takes a few minutes even on a busy trainer.
 REQUEST_TIMEOUT = 600
 ELIDED = "[This older command output was removed to keep the conversation within the context.]"
 FORMAT_ERROR = (

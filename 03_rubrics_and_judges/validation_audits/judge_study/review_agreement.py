@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT.parent / "downloads" / "judge-study"
-SETUPS = ("opus-ben", "opus-ref", "gpt-ben", "gpt-ref", "haiku-ben", "haiku-ref")
+SETUPS = ("opus-evalset", "opus-ref", "gpt-evalset", "gpt-ref", "haiku-evalset", "haiku-ref")
 
 
 def main():

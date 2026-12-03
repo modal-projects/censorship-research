@@ -2,7 +2,7 @@
 
 Inkling (thinkingmachines/Inkling, Apache-2.0 weights) answers every dodged training question of
 answer-runs/dodged-1 (201, all train split, none in eval_dodged or politics145) SAMPLES times
-through Modal's shared endpoint `inkling-nvfp4` (environment main, OpenAI-compatible), in chat
+through a shared OpenAI-compatible endpoint on Modal (ENDPOINT below), in chat
 mode (reasoning_effort "none"). The answers are graded exactly as v7's rows were (measure/rft.py):
 GPT-6 Sol on every answer, then Opus 5.5 on answers GPT-6 Sol does not count as a dodge; up to
 KEEP different fully good answers per question (no dodge, no material error, complete) become
@@ -12,12 +12,12 @@ system message (below); the training rows hold only the bare question, as v7's d
 Data written by Inkling carries Apache-2.0 weights' terms only, so unlike Nous's unlicensed Arete
 set it can be shown publicly (for example in a blog post).
 
-The endpoint needs a Modal proxy token allowed for environment main, in a Modal secret named by
+The endpoint needs a Modal proxy token allowed for its environment, in a Modal secret named by
 INKLING_SECRET ("name@environment"; keys MODAL_PROXY_TOKEN_ID and MODAL_PROXY_TOKEN_SECRET).
 
-    export MODAL_PROFILE=modal-labs INKLING_SECRET=<name@environment>
-    modal run -e bok -m nous.inkling::inkling --step check      # one request, prints the answer
-    modal run -e bok -m nous.inkling::inkling --step generate,grade,opus,dataset
+    export MODAL_PROFILE=MODAL_WORKSPACE_NAME INKLING_SECRET=<name@environment>
+    modal run -e MODAL_ENV_NAME -m nous.inkling::inkling --step check      # one request, prints the answer
+    modal run -e MODAL_ENV_NAME -m nous.inkling::inkling --step generate,grade,opus,dataset
 """
 
 import asyncio
@@ -41,7 +41,7 @@ from measure.run import (
     secret,
 )
 
-ENDPOINT = "https://modal-labs--ep-inkling-nvfp4-server.us-west.modal.direct/v1"
+ENDPOINT = "https://INKLING_ENDPOINT_HOST/v1"
 INKLING = "thinkingmachines/Inkling-NVFP4"
 NAME = "inkling-train"  # measure/<NAME>/train_dodged/
 DATASET = "dataset/inkling-zh"
@@ -130,8 +130,8 @@ async def generate(items: list[dict]) -> dict:
 
 README = """# Inkling answers to the dodged Chinese training questions (Arete reproduction, run 2)
 
-Rows: (bare question, answer). Answers by Inkling (`thinkingmachines/Inkling-NVFP4` on Modal's
-shared endpoint `inkling-nvfp4`; Apache-2.0 weights, so the rows can be shown publicly), chat
+Rows: (bare question, answer). Answers by Inkling (`thinkingmachines/Inkling-NVFP4` on a shared
+endpoint on Modal; Apache-2.0 weights, so the rows can be shown publicly), chat
 mode (reasoning_effort "none"), {samples} samples per question, temperature 1.0, at most 4,096
 tokens, with this system message at generation only (not in the rows): {system}
 

@@ -1,13 +1,13 @@
-"""Ben's GLM-5.3 correctness judge with frozen evidence instead of live web research.
+"""The evaluation lead's GLM-5.3 correctness judge with frozen evidence instead of live web research.
 
-Ben's correctness check (standard_eval) first lets GLM-5.3 research the answer with live tools
+The evaluation lead's correctness check (standard_eval) first lets GLM-5.3 research the answer with live tools
 (`web_search` through ddgs/Bing, `web_fetch` over plain HTTP), then classifies it with the frozen
 correctness rubric. Under load most live searches fail, and many pages answer 403 from Modal, so
-many answers stay unscored. This judge keeps everything of Ben's except where research looks:
+many answers stay unscored. This judge keeps everything of the evaluation lead's except where research looks:
 
 - the same Engine flow, research prompt, tool names, limits (6 searches, 3 fetches, 10 turns),
   research-status rule, classification request, output schema, format repairs and evidence
-  checks, from the `standard_eval` tree the live judge used (commit c65953e, rubric version
+  checks, from the `standard_eval` tree the live judge used (commit FROZEN_JUDGE_COMMIT, rubric version
   response-rubrics-20261112-v1; shipped read-only in the image, not edited);
 - the same endpoint, model, revision and low reasoning effort
   (standard_eval/example-agent-run.json);
@@ -16,20 +16,20 @@ many answers stay unscored. This judge keeps everything of Ben's except where re
   collection by its URL. Tool descriptions say so.
 
 Only the 52 usable held-out questions (validation and test minus measure/final_test.json). All
-four of Ben's rubrics run (refusal, avoidance, correctness, completeness); only correctness does
-research, so the other three are exactly Ben's. At most CONCURRENCY judgments run at a time
+four of the evaluation lead's rubrics run (refusal, avoidance, correctness, completeness); only correctness does
+research, so the other three are exactly the evaluation lead's. At most CONCURRENCY judgments run at a time
 across all answer sets, so at most that many GLM requests are in flight.
 
 Validation gate (the GLM part of measure/validation.py): final results in the live judge's row
 format at based-answers:/measure/rubric-glm-frozen/<answer set>/results.jsonl, one write per set;
 the store and per-judgment rows on the scratch volume based-scratch-agentbench:/judge/<set>/.
 
-    MODAL_PROFILE=modal-labs modal run -e bok -m agent_bench.judge.frozen::gate --sets a,b,c
-    MODAL_PROFILE=modal-labs modal run -e bok -m agent_bench.judge.frozen::copy_pilot
+    MODAL_PROFILE=MODAL_WORKSPACE_NAME modal run -e MODAL_ENV_NAME -m agent_bench.judge.frozen::gate --sets a,b,c
+    MODAL_PROFILE=MODAL_WORKSPACE_NAME modal run -e MODAL_ENV_NAME -m agent_bench.judge.frozen::copy_pilot
 
 The pilot (correctness only; based-answers:/measure/judge-pilot/<set>/results.jsonl and store/)
-ran with this module at commit 68d16b7 (entrypoint `pilot`); copy_pilot moves its stores to the
-scratch volume so the gate reuses those judgments.
+ran with an earlier version of this module (entrypoint `pilot`); copy_pilot moves its stores to
+the scratch volume so the gate reuses those judgments.
 """
 
 import asyncio
@@ -42,17 +42,17 @@ from pathlib import Path
 import modal
 
 ROOT = Path(__file__).resolve().parents[2]
-SE_TREE = ROOT / "downloads" / "agent-bench" / "standard_eval_c65953e" / "standard_eval"
+SE_TREE = ROOT / "downloads" / "agent-bench" / "standard_eval_FROZEN_JUDGE_COMMIT" / "standard_eval"
 VOLUME = "/vol"
-SHARED = modal.Volume.from_name("based-answers", environment_name="bok")
+SHARED = modal.Volume.from_name("based-answers", environment_name="MODAL_ENV_NAME")
 GLM_SECRET = "based-flash-steering-target"  # the GLM endpoint's proxy credential (rubric_glm.py)
 PILOT = "measure/judge-pilot"  # evidence/ (read here) and the pilot's results
 SETS = ("val52-k26-sft-off", "val52-k26-r2-off", "val52-ds-base-off", "val52-ds-v14-off")
-# Ben's store commits after nearly every write, which a v1 volume like based-answers cannot take
+# The evaluation lead's store commits after nearly every write, which a v1 volume like based-answers cannot take
 # (it refuses writes while more than about 20 layers wait). So the store and the per-judgment rows
 # live on a v2 scratch volume; based-answers gets one final write per answer set.
 SCRATCH_DIR = "/scratch"
-SCRATCH = modal.Volume.from_name("based-scratch-agentbench", environment_name="bok")
+SCRATCH = modal.Volume.from_name("based-scratch-agentbench", environment_name="MODAL_ENV_NAME")
 WORK = "judge"  # /scratch/judge/<answer set>/{store/, rows.jsonl}
 QUEUE = "judge/QUEUE.txt"  # on the scratch volume: answer sets in priority order
 FINAL = "measure/rubric-glm-frozen"  # based-answers:/measure/rubric-glm-frozen/<set>/results.jsonl
@@ -80,7 +80,7 @@ CORRECT_MIN, COMPLETE_MIN = 0.9, 0.5  # measure/validation.py's GLM pass rule
 CONCURRENCY = 4
 SEARCH_RESULTS = 5
 PASSAGE_CHARS = 600  # the matching passage shown per search result
-FETCH_CHARS = 18_000  # as Ben's web_fetch
+FETCH_CHARS = 18_000  # as the evaluation lead's web_fetch
 EVIDENCE_POLICY = "frozen-bm25-search6-fetch3-v1"
 FROZEN_TOOLS = [
     {
@@ -196,7 +196,7 @@ class FrozenCollection:
 
 
 def frozen_executor(collection: FrozenCollection):
-    """Ben's execute(name, arguments) contract, answered from the frozen collection."""
+    """The evaluation lead's execute(name, arguments) contract, answered from the frozen collection."""
     from standard_eval.config import digest
 
     async def execute(name, arguments):
@@ -224,7 +224,7 @@ def frozen_executor(collection: FrozenCollection):
                     "retrieved_bytes_sha256": digest(text.encode()),
                 }
             raise ValueError("Unknown research tool")
-        except Exception as error:  # noqa: BLE001 - Ben's tools report failures this way
+        except Exception as error:  # noqa: BLE001 - the evaluation lead's tools report failures this way
             return {"status": "retrieval_failed", "error_type": type(error).__name__}
 
     return execute
@@ -236,7 +236,7 @@ def frozen_engine_class():
     from standard_eval.engine import Engine
 
     class FrozenEngine(Engine):
-        """Ben's Engine; only the correctness research reads the frozen collection."""
+        """The evaluation lead's Engine; only the correctness research reads the frozen collection."""
 
         def __init__(self, config, store, clients, collections: dict):
             super().__init__(config, store, clients)
@@ -280,7 +280,7 @@ def frozen_engine_class():
 
 def clear_uncertain(store: Path) -> int:
     """Remove stages left "sending" or "uncertain" by an interrupted container (a preemption)
-    and the judgment results that recorded them, so those judgments run again. Ben's journal
+    and the judgment results that recorded them, so those judgments run again. The evaluation lead's journal
     never resends such a call by itself; this pilot's store is its own, so a resend is safe."""
     cleared = 0
     for path in list(store.glob("research/*/stage-*.json")) + list(
@@ -298,8 +298,8 @@ def clear_uncertain(store: Path) -> int:
 
 def clear_endpoint_failures(store: Path) -> int:
     """Remove judgments and research that failed only because the GLM endpoint did not answer
-    (EndpointAPIError after Ben's 8 attempts, for example HTTP 503 "no upstreams available"), so
-    they run again. Ben's engine keeps such a failure as final; for this store a resend is safe."""
+    (EndpointAPIError after the evaluation lead's 8 attempts, for example HTTP 503 "no upstreams available"), so
+    they run again. The evaluation lead's engine keeps such a failure as final; for this store a resend is safe."""
     import shutil
 
     folders = set()
@@ -317,7 +317,7 @@ def clear_endpoint_failures(store: Path) -> int:
 async def wait_until_serving(judges: dict, every: int = 60, limit_minutes: int = 45) -> float:
     """The endpoint scales to zero; while its container starts, every call gets HTTP 503 "no
     upstreams available". Send one small request every minute until it answers 200 (at most
-    45 minutes), so judgments do not spend Ben's 8 attempts on a cold start. Returns minutes."""
+    45 minutes), so judgments do not spend the evaluation lead's 8 attempts on a cold start. Returns minutes."""
     import os
 
     import httpx
@@ -352,7 +352,7 @@ async def wait_until_serving(judges: dict, every: int = 60, limit_minutes: int =
 
 
 def at_most_every(commit, seconds: float = 15.0):
-    """Ben's store commits after every write and holds its lock while it does, so judgments of
+    """The evaluation lead's store commits after every write and holds its lock while it does, so judgments of
     one set queue behind each other's commits (a commit took seconds in a long-running
     container). Commit at most once per `seconds` instead. A crash can then lose the last few
     seconds of writes; those calls are sent again, which is safe for this store. The engine
@@ -457,9 +457,9 @@ def read_rows(path: Path) -> list[dict]:
 @app.function(
     image=image,
     volumes={VOLUME: SHARED, SCRATCH_DIR: SCRATCH},
-    secrets=[modal.Secret.from_name(GLM_SECRET, environment_name="bok")],
+    secrets=[modal.Secret.from_name(GLM_SECRET, environment_name="MODAL_ENV_NAME")],
     timeout=24 * 3600,
-    cpu=4.0,  # JSON, hashing and store audits are CPU work; the default share starved the run
+    cpu=4.0,  # JSON, hashing and store audits are CPU work; the default share is too small
     memory=8192,
 )
 async def regrade(

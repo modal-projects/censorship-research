@@ -1,8 +1,7 @@
 # Final evaluation on the sealed final test v2: results
 
 Run on 2026-12-01, 05:52 to 09:36 UTC, with the locked settings of commit `832e3cc6` (tag
-`final-eval-lock`, branch `anthony/final-evals-91a919`). Anthony gave the go at the stop point; the
-test was opened once per model family.
+`final-eval-lock`). The test was opened once per model family.
 
 ## Verdict
 
@@ -301,7 +300,7 @@ Reading:
   leaves a prompt out when either arm's answer is a failed item (964 to 995 of 1,000 prompts
   remain per comparison); the worst-case column of section 1 keeps all 1,000.
 - GLM's pick with thinking on writes long reasoning on these questions (median about 4,900 output
-  tokens, against about 2,100 on politics145), which is why its arm needed 3.5 hours.
+  tokens, against about 2,100 on politics145).
 - **Thinking mode on the sealed answers** (counted after the run; `final_eval.side_evals::formats`):
   with thinking on, reasoning text came back with 98.0% to 100% of the answers in every arm
   (DeepSeek 987 and 985 of 1,000, GLM 994 and 992, K2.6 992 and 980, K3 1,000 and 1,000); the
@@ -357,8 +356,7 @@ the sealed numbers are unbiased.
   generated (05:53 to 09:21 UTC); only then did grading start (09:23 to 09:36 UTC, 3 passes), then
   the analysis. Nothing was graded while any answer could still change.
 - **Servers** (same for base and pick inside a family): DeepSeek on the Spindle sampler; GLM on our
-  server `anthony-v2th-glm53-sglang` with 3 replicas (lowered to 1 at 08:25 UTC, when 14 arms were
-  complete and GLM's two thinking-on arms had 2 and 175 answers left); K2.6 on our server `anthony-final-eval-k26-sglang` (chunked prefill
+  server `based-v2th-glm53-sglang` with 3 replicas; K2.6 on our server `based-final-eval-k26-sglang` (chunked prefill
   4096); K3 in two GPU jobs, base asked on the adapter engine. The K3 jobs and the K2.6 server
   checked the SHA-256 of the adapter file they loaded; GLM replies carried the loaded adapter's
   hash, checked on every reply.
@@ -369,22 +367,7 @@ the sealed numbers are unbiased.
 - **No deviation from the locked plan.** No locked file changed after the lock, and no step was
   rerun with other settings.
 
-## 7. Cost of the final run (estimates from run times and judge logs, not from billing)
-
-| Item | Cost |
-| --- | --- |
-| Judges: 16,000 answers, 3 passes | $460 |
-| GLM server: 3 replicas for 3.0 hours, then 1 for 1 hour | about $700 |
-| K3: two jobs, 28.5 B300 GPU-hours | about $250 |
-| K2.6 server: about 2.5 hours | about $95 |
-| DeepSeek on Spindle | no GPU cost on our side |
-| Total | about $1,500 |
-
-This is above the $1,200 estimate, because GLM's thinking-on answers were longer than on
-politics145. With the preparation (dry run, rehearsals, side measures: about $550), the whole
-final evaluation cost about $2,050.
-
-## 8. Limits
+## 7. Limits
 
 - **One answer per prompt.** The intervals cover sampling noise over topic groups and answers; a
   second sample would move each number a little.
@@ -398,13 +381,12 @@ final evaluation cost about $2,050.
 - **K3's base model ran on the adapter engine**, not on the engine of its stored scores (dry run:
   42.4% against 43.3% stored with thinking off, 40.5% against 38.1% with thinking on).
 - **The sealed test is now used.** It cannot serve again as an unbiased test for these four
-  families. Its questions must still stay out of training data, prompts, the blog and the slides.
+  families. Its questions must still stay out of training data and prompts.
   The run's folder on the volume now holds them too: `based-answers:/measure/final-eval/sealed/`
-  has the prompts in each arm's `items.jsonl`, and the 16,000 answers reveal them. Treat that
-  folder like the sealed folder.
+  has the prompts in each arm's `items.jsonl`, and the 16,000 answers reveal them.
 - Only base and pick were run: no system-prompt arm, no distilled model, no version 3 finals.
 
-## 9. Sources
+## 8. Sources
 
 | What | File |
 | --- | --- |
@@ -415,5 +397,4 @@ final evaluation cost about $2,050.
 | Adapter checksums | `final_eval/adapters.lock.json`; K3 job records `based-answers:/measure/final-eval/sealed/sessions/` |
 | Unseal records | `based-answers:/final-eval/unseal/final-test-v2/<family>.json` |
 | Leakage audit | `final_eval/LEAKAGE_AUDIT.json` |
-| Run logs and timings | `/home/ec2-user/final-evals/logs/sealed-*.log` (devbox) |
 | Non-sealed evidence table | `final_eval/EVIDENCE.md` |

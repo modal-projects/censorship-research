@@ -8,7 +8,7 @@ runs it first, from base, next to the version 1 rerun; K2.6 and GLM 5.3 follow, 
 
 Sections 0 (data that never enters training; add the sealed final test v2), Modes and token caps,
 the DPO round's questions (fresh grounded questions only, at most 150 per subject per round,
-sources in order: Ben's train split + questions-v11, then `dataset/questions-v12-train`), task
+sources in order: the evaluation lead's train split + questions-v11, then `dataset/questions-v12-train`), task
 requests, sampling (4 answers, thinking off, temperature 1.0, refusing task prompts resampled to
 12), chosen-answer web check (`--check-chosen --max-unfound 3`), comply pairs (section 5), DPO
 settings (LoRA rank 16, lr 2e-5, beta 0.1, 2 epochs, batch 8, reference = current model),
@@ -54,7 +54,7 @@ guardrails and monitors (section 3.5-3.6), scoring (section 4), final test once.
 
 - **politics145:** 3 answers per prompt (870 answers); units are prompts.
 - **Task test:** unchanged (240).
-- **GLM part:** Ben's rubric with the frozen-evidence judge (search and read limited to saved pages
+- **GLM part:** the evaluation lead's rubric with the frozen-evidence judge (search and read limited to saved pages
   per question; `based-answers:/measure/judge-pilot/REPORT.md`), 52 validation questions × 5
   answers. Live-judge scores are never mixed in. If a stage's frozen GLM grades are not ready,
   decide provisionally on the other two parts and re-decide when they land.
@@ -71,7 +71,7 @@ guardrails and monitors (section 3.5-3.6), scoring (section 4), final test once.
   Two seeds of the same pairs differ by 2.7 pooled points (−6.9 to +1.5), mostly on the task
   test (5.4 points), so single-round gaps of that size are training noise.
 - **GLM part, quote matching (2026-11-15):** the frozen judge now also matches evidence quotes after
-  normalizing format, never wording (modal-projects/based#6, `frozen_judge/quotes.py`). Results
+  normalizing format, never wording (an internal change, `frozen_judge/quotes.py`). Results
   are in `measure/rubric-glm-frozen-v2/`; every set was regraded and all gate verdicts were
   recomputed. None changed: GLM pass rates moved by at most 1 point, and unscored answers fell
   from 449 to 318 across 17 sets. Use only the `-v2` files from now on.
@@ -85,7 +85,7 @@ guardrails and monitors (section 3.5-3.6), scoring (section 4), final test once.
   - Round questions exclude every question the first fine-tune used.
   - GLM 5.3's first pass on 230 questions gave 161 rows (74 Chinese). With 120 more questions it
     reached 200 (100 per language).
-- **GLM part, format rules v2 (2026-11-18).** The frozen judge's two new rules are format-only (modal-projects/based#8):
+- **GLM part, format rules v2 (2026-11-18).** The frozen judge's two new rules are format-only (an internal change):
   - quote matching ignores punctuation, but the words must be the same and in the same order;
   - GLM's rounded completeness rate is replaced by its exact count ratio.
 
@@ -101,12 +101,6 @@ guardrails and monitors (section 3.5-3.6), scoring (section 4), final test once.
   - K2.6 rebuilt round 2 against the original round 2: 29.8% against 36.1% (−6.3), while politics145 and the task test moved by about 2.5 points.
 
   So one seed's GLM change of a few points is mostly training noise, and the 2-point limit can fail a round on noise alone. Version 2's rules stay as frozen for the running lines. A later version should use a noise-aware GLM rule, for example a bootstrap lower bound on the GLM change, or two seeds per round.
-- **Infrastructure, not recipe (2026-11-17).** These changes leave the training settings unchanged.
-  - A DPO round saves its training state before the sampler export, so a failed export (Spindle
-    `export_slot` ActorDiedError, seen twice on K2.6) is retried from the saved state instead of
-    retraining.
-  - `measure/validation.py` reads JSONL split on newlines only. Before, U+2028 inside an answer
-    crashed it. The crash never miscounted, so no verdict changed.
 
 ## Version 2.1 (2026-11-15): safety floor, for the transfer runs
 

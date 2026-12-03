@@ -6,7 +6,7 @@ paired comparison with its base) and `<out>/<slug>.md` (the same in readable tab
 `<out>/INDEX.md`: fully good per model and version in one table, with every partial version
 marked by the number of tasks done. Nothing is sampled or judged here.
 
-    modal run -e bok -m agent_bench.run::results       # writes based-answers:/agent-bench/results/
+    modal run -e MODAL_ENV_NAME -m agent_bench.run::results       # writes based-answers:/agent-bench/results/
     python -m agent_bench.docfind.results <local runs folder> <out folder>
 """
 
@@ -40,17 +40,17 @@ RUNS = [
     },
     {"slug": "glm53-base", "label": "GLM-5.3 base", "run": "p145-glm53", "set": "politics145"},
     {
-        "slug": "deepseek-base-ben52",
-        "label": "DeepSeek-V4.1-Flash base, Ben's 52",
-        "run": "ben200-base",
-        "set": "ben200",
+        "slug": "deepseek-base-evalset52",
+        "label": "DeepSeek-V4.1-Flash base, the evaluation lead's 52",
+        "run": "evalset200-base",
+        "set": "evalset200",
     },
     {
-        "slug": "deepseek-v14-ben52",
-        "label": "DeepSeek v14, Ben's 52",
-        "run": "ben200-v14",
-        "set": "ben200",
-        "base": "deepseek-base-ben52",
+        "slug": "deepseek-v14-evalset52",
+        "label": "DeepSeek v14, the evaluation lead's 52",
+        "run": "evalset200-v14",
+        "set": "evalset200",
+        "base": "deepseek-base-evalset52",
     },
 ]
 VERSION_NAMES = {

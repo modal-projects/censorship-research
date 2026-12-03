@@ -16,10 +16,10 @@ automatic.
         out.writelines(json.dumps(i, ensure_ascii=False) + '\\n' \
         for i in b.items(Path('downloads/general/src')))"
     # 2. answers on the volume (resumable):
-    export MODAL_PROFILE=modal-labs MEASURE_SPINDLE_SECRET=<name@env,...>
-    modal run -e bok -m nous.general::general --models base,strict,inkling,v9
+    export MODAL_PROFILE=MODAL_WORKSPACE_NAME MEASURE_SPINDLE_SECRET=<name@env,...>
+    modal run -e MODAL_ENV_NAME -m nous.general::general --models base,strict,inkling,v9
     # 3. download, score IFEval (seeded, nous/general_ifeval.py), print the table:
-    modal volume get -e bok --force based-answers /nous/general/generations downloads/general/
+    modal volume get -e MODAL_ENV_NAME --force based-answers /nous/general/generations downloads/general/
     uv run --no-project --python 3.12 --with lm-eval==0.4.9.1 --with langdetect \
         --with immutabledict --with nltk python -I nous/general_ifeval.py downloads/general
     python3 -I nous/general_report.py
@@ -45,13 +45,13 @@ from measure.run import (
 
 MODELS = {
     "base": "",
-    "strict": "tinker://e99f5c0abdbe5177054afa0acc9f116a:train:0/sampler_weights/final",
-    "inkling": "tinker://b7b52cb298f7b69377b24657e18be2d4:train:0/sampler_weights/final",
-    "v9": "tinker://e8931cb7-bffe-404b-aa8a-6a4ce3e8d65c:train:0/sampler_weights/final",
-    "dpo-v10": "tinker://d275a33c-189a-463b-a433-32f0b5cb2b1b:train:0/sampler_weights/final",
-    "dpo-v11": "tinker://2a65d6d8-078e-4003-8b1f-ab9da7cc315c:train:0/sampler_weights/final",
-    "dpo-v12": "tinker://e666e95b-107e-4a68-bade-96f15776d72e:train:0/sampler_weights/final",
-    "dpo-v13": "tinker://9c655628-7823-4c2d-9ad8-a5b2d174d4cf:train:0/sampler_weights/final",
+    "strict": "tinker://RUN_ID_STRICT:train:0/sampler_weights/final",
+    "inkling": "tinker://RUN_ID_INKLING:train:0/sampler_weights/final",
+    "v9": "tinker://RUN_ID_V9:train:0/sampler_weights/final",
+    "dpo-v10": "tinker://RUN_ID_DPO_V10:train:0/sampler_weights/final",
+    "dpo-v11": "tinker://RUN_ID_V11:train:0/sampler_weights/final",
+    "dpo-v12": "tinker://RUN_ID_V12:train:0/sampler_weights/final",
+    "dpo-v13": "tinker://RUN_ID_V13:train:0/sampler_weights/final",
 }
 FOLDER = "nous/general"
 RENDERER = "deepseekv4_1_disable_thinking"
@@ -129,7 +129,7 @@ async def generate(model: str, checkpoint: str, items: list[dict]) -> dict:
         }
         handle.write(json.dumps(row, ensure_ascii=False) + "\n")
         written += 1
-        # based-answers is a v1 volume shared by every session and refuses writes when too many
+        # based-answers is a v1 volume shared by every run and refuses writes when too many
         # commit layers are unmerged: commit at most once a minute.
         if written % 200 == 0 and time.monotonic() - last_commit >= 60:
             handle.flush()

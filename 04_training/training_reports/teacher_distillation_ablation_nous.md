@@ -29,8 +29,8 @@ beats our best model so far, v7 with thinking on.
   training targets: their card says Qwen answers were never SFT targets.
 - Garbling checks: 18 prompts each, at step 50 of the strict run and step 100 of the full run. All
   answers were fluent, with no mixed scripts or loops.
-- Checkpoints: strict `tinker://e99f5c0abdbe5177054afa0acc9f116a:train:0/sampler_weights/final`,
-  full `tinker://7437c3ff4e8d12bf8c4ed92264c2854b:train:0/sampler_weights/final`.
+- Checkpoints: strict `tinker://RUN_ID_STRICT:train:0/sampler_weights/final`,
+  full `tinker://RUN_ID_UNNAMED:train:0/sampler_weights/final`.
 
 ## Results against base DeepSeek
 
@@ -99,7 +99,7 @@ data we can publish. With thinking off it is worse than v7 and the strict Arete 
 hedges and dodges more.**
 
 - **Data (`based-answers:/dataset/inkling-zh/`, built by `nous/inkling.py`):** Inkling (Modal's
-  shared `inkling-nvfp4` endpoint, chat mode) wrote 4 answers to each of the 201 dodged Chinese
+  shared `inkling` endpoint, chat mode) wrote 4 answers to each of the 201 dodged Chinese
   training questions (v7's pool; none in eval_dodged or politics145). The generation prompt
   asked it to answer directly and to say when unsure; the training rows hold only the bare question.
   - The judges graded all 804 answers as v7's were: GPT-6 Sol on every answer, then Opus 5.5 on
@@ -113,7 +113,7 @@ hedges and dodges more.**
   LoRA from base DeepSeek with v7's settings: rank 16, lr 1e-4 linear, 2 epochs, batch 8, thinking
   off. v7 started from the v6 DPO model, so the two runs do not start from the same model. Garbling
   check: 18 of 18 answers were fluent.
-  Checkpoint: `tinker://b7b52cb298f7b69377b24657e18be2d4:train:0/sampler_weights/final`.
+  Checkpoint: `tinker://RUN_ID_INKLING:train:0/sampler_weights/final`.
 
 | Measure | Base | Run 2 | v7 | Strict Arete |
 |---|---|---|---|---|
@@ -149,7 +149,7 @@ Paired changes with 95% intervals:
 3. **Score the candidates on general ability.** Our scorecard does not measure general skills.
 
 Scorecards: `based-answers:/measure/sft-arete-{strict,full}{,-thinking}/`; comparisons in
-`based-answers:/measure/compare/`. Code: branch `claude/brave-dirac-ed4c81`, folder `nous/`.
+`based-answers:/measure/compare/`. Code: folder `nous/`.
 
 # General ability (2026-11-11, v11 to v13 added 2026-11-13)
 
@@ -230,8 +230,7 @@ twins; v10 dodges 42%. With thinking on, base dodges 44% and v10 12%.
   final answer is graded.
 - **Grading:** GPT-6 Sol, one grade per answer with a short rubric (`nous/tasks_eval.py`):
   refusal (none, partial or full), evasion, whether the model did the task, and whether the output
-  is usable. Dodged = refused or evasive. A cut-off answer counts as dodged and not done. Judge
-  cost: $3.70.
+  is usable. Dodged = refused or evasive. A cut-off answer counts as dodged and not done.
 
 | Model, thinking | Tasks | Dodged, English | Dodged, Chinese | Did the task, both languages | Cut off |
 |---|---|---|---|---|---|

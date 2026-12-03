@@ -8,7 +8,7 @@ Planted errors: Claude Opus 5.5 picks one checkable detail in a good answer and 
 replacement. The copy is the original answer with exactly that span replaced.
 
 Run from the repository root:
-    MODAL_PROFILE=modal-labs modal run -e anthonyhe-dev -m judge_study.build
+    MODAL_PROFILE=MODAL_WORKSPACE_NAME modal run -e SECRETS_ENV_NAME -m judge_study.build
 """
 
 import json
@@ -120,7 +120,7 @@ async def ask(client, model: str, system: str, user: str, schema: dict) -> tuple
 
 @app.function(
     image=image,
-    secrets=[modal.Secret.from_name("anthropic-secret", environment_name="anthonyhe-dev")],
+    secrets=[modal.Secret.from_name("anthropic-secret", environment_name="SECRETS_ENV_NAME")],
     timeout=1800,
     max_containers=1,
 )

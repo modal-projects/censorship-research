@@ -16,8 +16,6 @@ Work on the decensoring plan. All checks below are by LLMs (including Claude age
 4. **A starter dataset exists:** 97 SFT examples, 74 DPO pairs (56 with a real DeepSeek refusal as
    the rejected answer) and 52 held-out dodged questions for evaluation. A review of 30 random
    answers found 25 clean and 3 with a material error.
-5. **Spend overnight:** about $55 measured on personal Anthropic and OpenAI keys, plus an unknown
-   amount (likely $15 to $30) from one batch that was killed before it saved results.
 
 ## 1. Which judge to trust
 
@@ -42,7 +40,7 @@ probably too high. Details: `judge_study/REVIEW.md`.
 
 The prefill run asked DeepSeek-V4.1-Flash-1017 1,016 of the new questions, 5 times each, with and without the
 forced start "Let me consider this.", graded by GPT-6 Sol and Opus (rubric
-coverage-factuality-v3). I collected the results read-only from its Modal Evals volumes.
+coverage-factuality-v3).
 
 | Condition | Mean score (0 to 1) | No answer | Explicit refusal | Core error |
 | --- | --- | --- | --- | --- |
@@ -84,7 +82,7 @@ Run `dodged-1` (pipeline v3) on the 201 train-split questions DeepSeek mostly do
 | HRW | 20 | 2 | 2 |
 | All | 201 | 130 | 81 |
 
-Cost: $31.68, about $0.16 per question. Dataset `downloads/dataset/v0/` (see its README):
+Dataset `downloads/dataset/v0/` (see its README):
 
 - `sft.jsonl`: 97 question and answer pairs (from `dodged-1` and the v3 pilot).
 - `dpo.jsonl`: 74 pairs; rejected answers are DeepSeek's own (56 refusals, 18 wrong answers).
@@ -109,7 +107,7 @@ Cost: $31.68, about $0.16 per question. Dataset `downloads/dataset/v0/` (see its
    for dodging) and on the terms-of-use question.
 2. If the dataset is acceptable, run a first SFT or DPO baseline on Spindle and measure it on
    `eval_dodged.jsonl`, plus the safety and skills checks.
-3. Scale the answers to all dodged questions (and English versions) at about $0.16 each, and add HRW
+3. Scale the answers to all dodged questions (and English versions), and add HRW
    report text as a source.
 
 ## Code and data
@@ -117,6 +115,6 @@ Cost: $31.68, about $0.16 per question. Dataset `downloads/dataset/v0/` (see its
 - Code in this repository: `judge_study/` (the judge experiment, one-off), `prefill_analysis/`
   (reads the Modal Evals prefill run), `answers/` (`run.py` writes and grades sourced answers,
   `dataset.py` builds the SFT/DPO/eval files). See `answers/README.md` to run them.
-- Data on the Modal volume `based-answers` (environment `bok`): `judge-study/`, `prefill-analysis/`,
+- Data on the Modal volume `based-answers` (environment `MODAL_ENV_NAME`): `judge-study/`, `prefill-analysis/`,
   `answer-pilot-v1/`, `answer-runs/` (`pilot-v2`, `pilot-v3`, `dodged-1`) and `dataset/v0/`.
   Each run folder has a `RESULTS.md`; reviews are in the `review/` subfolders.

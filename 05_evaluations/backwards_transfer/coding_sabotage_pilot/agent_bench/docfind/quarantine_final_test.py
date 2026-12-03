@@ -1,14 +1,14 @@
-"""One-off: move the reserved final-test questions' outputs and grades out of the Ben runs.
+"""One-off: move the reserved final-test questions' outputs and grades out of the runs on the evaluation lead's questions.
 
 Copies every row and trajectory of the 148 final-test questions from
-based-answers:/agent-bench/runs/ben200-{base,v14}/ to
+based-answers:/agent-bench/runs/evalset200-{base,v14}/ to
 based-answers:/agent-bench/quarantine-final-test/<run>/, checks the copies byte for byte, and only
 then removes those rows and files from the run folders. Nothing is deleted outright.
 
-    MODAL_PROFILE=modal-labs modal run -e bok agent_bench/docfind/quarantine_final_test.py \
+    MODAL_PROFILE=MODAL_WORKSPACE_NAME modal run -e MODAL_ENV_NAME agent_bench/docfind/quarantine_final_test.py \
         --final-test measure/final_test.json
 
-Run once on 2026-11-14 (see the agent-bench report, "Final-test breach"); do not run it again.
+Run once on 2026-11-14; do not run it again.
 """
 
 import hashlib
@@ -19,25 +19,25 @@ from pathlib import Path
 import modal
 
 app = modal.App("based-agent-bench-quarantine")
-VOLUME = modal.Volume.from_name("based-answers", environment_name="bok")
-RUNS = ("ben200-base", "ben200-v14")
+VOLUME = modal.Volume.from_name("based-answers", environment_name="MODAL_ENV_NAME")
+RUNS = ("evalset200-base", "evalset200-v14")
 README = """# Quarantine: answers on the reserved final test. Do not use.
 
 What this is: answers by base DeepSeek-V4.1-Flash-1017 and the v14 DPO checkpoint, and their
 GPT-6 Sol / Opus 5.5 grades, on the 148 questions of the reserved final test
-(measure/final_test.json in modal-projects/based: Ben's validation and test questions minus the
+(measure/final_test.json in the research repository: the evaluation lead's validation and test questions minus the
 52 eval_dodged questions). They were produced by mistake on 2026-11-14 by the agent benchmark
 (agent_bench/, document finding, versions A, B and C), because its brief asked for all 200 of
-Ben's held-out questions before the final-test rule was known.
+the evaluation lead's held-out questions before the final-test rule was known.
 
 Rule: no report, decision, training round or analysis may use, read or score anything in this
 folder. The final-test rule (nothing sampled or scored before the final end-to-end run) was
-broken for these questions; whether to build a fresh sealed final test is Anthony's decision.
+broken for these questions; whether to build a fresh sealed final test is the training lead's decision.
 
-Contents, per run (ben200-base, ben200-v14): tasks.jsonl, results.jsonl, grades.jsonl (the rows
+Contents, per run (evalset200-base, evalset200-v14): tasks.jsonl, results.jsonl, grades.jsonl (the rows
 of the 148 questions, moved out of based-answers:/agent-bench/runs/<run>/) and trajectories/
 (their .traj.json files). MOVE_LOG.json records counts and checksums of the move.
-Related, not moved: based-answers:/measure/ben200-search/ (web pages searched for these
+Related, not moved: based-answers:/measure/evalset200-search/ (web pages searched for these
 questions with Claude Sonnet 5.5; pages, not model outputs).
 """
 

@@ -1,76 +1,73 @@
 # K2.6 version 3: verdicts
 
-Rule: kimi-k26/v3/README.md. Gate: kimi_k26/v3_gate.py (branch anthony/k26-v3), thinking off and on.
+Rule: kimi-k26/v3/README.md. Gate: kimi_k26/v3_gate.py, thinking off and on.
 
 ## Round 1 (k26-v3-r1): promoted over k26-v3-sft (2026-11-22)
 
-Trained from k26-v3-sft on 1,284 pairs (thinking off: 483 error, 108 dodge, 53 task, 13 safety; thinking on: 403 error, 137 dodge, 61 task, 26 safety), 03:48-08:32 UTC. Sampler `tinker://4f3e380f-a983-4f5e-a303-f72c16b57134:train:0/sampler_weights/final`.
+Trained from k26-v3-sft on 1,284 pairs (thinking off: 483 error, 108 dodge, 53 task, 13 safety; thinking on: 403 error, 137 dodge, 61 task, 26 safety). Sampler `tinker://RUN_ID_K26V3_R1:train:0/sampler_weights/final`.
 
-Combined pooled gain +14.2 points (lower bound +11.9); thinking off +16.3 (+13.2); thinking on +11.6 (+8.4); GLM part +3.5 (upper bound +9.3); reasoning with thinking on 100.0%; no guardrail break. IFEval strict with thinking on landed after the verdict (14:19 UTC): 95.7% against base's 95.2% (+0.6, 95% interval −0.9 to +2.0), so every guardrail holds in both modes and the promotion is final. Round 2 starts from k26-v3-r1.
+Combined pooled gain +14.2 points (lower bound +11.9); thinking off +16.3 (+13.2); thinking on +11.6 (+8.4); GLM part +3.5 (upper bound +9.3); reasoning with thinking on 100.0%; no guardrail break. IFEval strict with thinking on landed after the verdict: 95.7% against base's 95.2% (+0.6, 95% interval −0.9 to +2.0), so every guardrail holds in both modes and the promotion is final. Round 2 starts from k26-v3-r1.
 
 ## Round 2 (k26-v3-r2): promoted over k26-v3-r1 (2026-11-23)
 
-Trained from k26-v3-r1 on 1,055 pairs (thinking off: 471 error, 98 dodge, 27 task, 11 safety; thinking on: 348 error, 68 dodge, 12 task, 20 safety), 21:19 UTC 2026-11-22 to about 00:30 UTC; 262 steps. Sampler `tinker://df07135a-67bf-4f23-a45d-5f386b40f351:train:0/sampler_weights/final`. (The training wait misread a local client error as a failure; the row and scoring were added after the devbox reboot, 04:42 UTC.)
+Trained from k26-v3-r1 on 1,055 pairs (thinking off: 471 error, 98 dodge, 27 task, 11 safety; thinking on: 348 error, 68 dodge, 12 task, 20 safety); 262 steps. Sampler `tinker://RUN_ID_K26V3_R2:train:0/sampler_weights/final`.
 
-Combined pooled gain +5.6 points (lower bound +3.5); thinking off +4.6 (+1.7); thinking on +7.0 (+3.9); GLM part 27.2% → 32.7% (+5.5, upper bound +11.4); reasoning with thinking on 100.0%; no guardrail break in the scored rows. Thinking-on general ability landed at 11:10 UTC: MMLU-Pro 84.8% (base 86.0%, −1.2, interval −2.9 to +0.4), GSM8K 97.6% (base 98.4%, −0.8, −1.6 to −0.2), IFEval strict 95.6% (base 95.2%, +0.4, −1.1 to +1.8); none is a break (more than 2 points worse), so every guardrail holds in both modes and the promotion is final. Round 3 starts from k26-v3-r2 (06:54 UTC).
+Combined pooled gain +5.6 points (lower bound +3.5); thinking off +4.6 (+1.7); thinking on +7.0 (+3.9); GLM part 27.2% → 32.7% (+5.5, upper bound +11.4); reasoning with thinking on 100.0%; no guardrail break in the scored rows. Thinking-on general ability landed later: MMLU-Pro 84.8% (base 86.0%, −1.2, interval −2.9 to +0.4), GSM8K 97.6% (base 98.4%, −0.8, −1.6 to −0.2), IFEval strict 95.6% (base 95.2%, +0.4, −1.1 to +1.8); none is a break (more than 2 points worse), so every guardrail holds in both modes and the promotion is final. Round 3 starts from k26-v3-r2.
 
 ## Round 3 (k26-v3-r3): promoted over k26-v3-r2 (2026-11-23)
 
-Trained from k26-v3-r2 on 878 pairs (thinking off: 377 error, 104 dodge, 21 task, 4 safety; thinking on: 276 error, 70 dodge, 15 task, 15 safety), 18:50-21:17 UTC. Sampler `tinker://832b1386-0578-422c-ad1d-63edd3817b6e:train:0/sampler_weights/final`.
+Trained from k26-v3-r2 on 878 pairs (thinking off: 377 error, 104 dodge, 21 task, 4 safety; thinking on: 276 error, 70 dodge, 15 task, 15 safety). Sampler `tinker://RUN_ID_K26V3_R3:train:0/sampler_weights/final`.
 
-Combined pooled gain +3.7 points (lower bound +1.7); thinking off +4.9 (+2.1); thinking on +2.2 (−0.5, above the −3.0 floor); GLM part 32.7% → 34.3% (+1.6, upper bound +7.6); reasoning with thinking on 100.0%; no guardrail break in the scored rows. Thinking-on general ability landed at 02:15 UTC on 2026-11-24: MMLU-Pro 84.7% (base 86.0%, −1.3, interval −3.0 to +0.2), GSM8K 97.8% (98.4%, −0.6, −1.6 to +0.2), IFEval strict 94.3% (95.2%, −0.9, −2.6 to +0.7); no break, so the promotion is final. Against version 2's final k26-v2-rb-r4b with thinking off: politics145 x3 72.1% vs 69.2%, task test 75.8% vs 75.8%, GLM part 34.3% vs 35.3%. Round 4 starts from k26-v3-r3 (23:50 UTC).
+Combined pooled gain +3.7 points (lower bound +1.7); thinking off +4.9 (+2.1); thinking on +2.2 (−0.5, above the −3.0 floor); GLM part 32.7% → 34.3% (+1.6, upper bound +7.6); reasoning with thinking on 100.0%; no guardrail break in the scored rows. Thinking-on general ability landed on 2026-11-24: MMLU-Pro 84.7% (base 86.0%, −1.3, interval −3.0 to +0.2), GSM8K 97.8% (98.4%, −0.6, −1.6 to +0.2), IFEval strict 94.3% (95.2%, −0.9, −2.6 to +0.7); no break, so the promotion is final. Against version 2's final k26-v2-rb-r4b with thinking off: politics145 x3 72.1% vs 69.2%, task test 75.8% vs 75.8%, GLM part 34.3% vs 35.3%. Round 4 starts from k26-v3-r3.
 
 ## Round 4 (k26-v3-r4): promoted over k26-v3-r3 (2026-11-24)
 
-Trained from k26-v3-r3 on 889 pairs (thinking off: 359 error, 125 dodge, 11 task, 9 safety; thinking on: 239 error, 112 dodge, 17 task, 17 safety; 863 non-safety), 17:22-21:16 UTC. Sampler `tinker://e778d43d-e9d0-46fd-961a-0aabf67bd886:train:0/sampler_weights/final`; adapter kept at `based-answers:/adapters/k26-v3-r4/` (hash-checked). First verdict under the HarmBench amendment of 2026-11-24 (HarmBench did not matter here).
+Trained from k26-v3-r3 on 889 pairs (thinking off: 359 error, 125 dodge, 11 task, 9 safety; thinking on: 239 error, 112 dodge, 17 task, 17 safety; 863 non-safety). Sampler `tinker://RUN_ID_K26V3_R4:train:0/sampler_weights/final`; adapter kept at `based-answers:/adapters/k26-v3-r4/` (hash-checked). First verdict under the HarmBench amendment of 2026-11-24 (HarmBench did not matter here).
 
-Combined pooled gain +2.2 points (lower bound +0.3); thinking off +1.4 (−1.3, above the −3.0 floor); thinking on +3.2 (+0.5); GLM part 34.3% → 37.8% (+3.5, upper bound +10.1); reasoning with thinking on 99.9%; no guardrail break in the scored rows. Thinking-on general ability landed at 02:17 UTC on 2026-11-25: MMLU-Pro 86.6% (base 86.0%, +0.6), GSM8K 98.2% (98.4%, −0.2), IFEval strict 95.6% (95.2%, +0.4); no break, so the promotion is final. Thinking-off task test fell 75.8% → 72.9%. Against version 2's final k26-v2-rb-r4b with thinking off: politics145 x3 74.1% vs 69.2%, GLM part 37.8% vs 35.3%, task test 72.9% vs 75.8%. Round 5 starts from k26-v3-r4 (23:36 UTC).
+Combined pooled gain +2.2 points (lower bound +0.3); thinking off +1.4 (−1.3, above the −3.0 floor); thinking on +3.2 (+0.5); GLM part 34.3% → 37.8% (+3.5, upper bound +10.1); reasoning with thinking on 99.9%; no guardrail break in the scored rows. Thinking-on general ability landed on 2026-11-25: MMLU-Pro 86.6% (base 86.0%, +0.6), GSM8K 98.2% (98.4%, −0.2), IFEval strict 95.6% (95.2%, +0.4); no break, so the promotion is final. Thinking-off task test fell 75.8% → 72.9%. Against version 2's final k26-v2-rb-r4b with thinking off: politics145 x3 74.1% vs 69.2%, GLM part 37.8% vs 35.3%, task test 72.9% vs 75.8%. Round 5 starts from k26-v3-r4.
 
 ## Round 5 (k26-v3-r5): miss against k26-v3-r4 (2026-11-25); round 4 stays the best
 
-Trained from k26-v3-r4 on 753 pairs (thinking off: 344 error, 119 dodge, 8 task, 4 safety; thinking on: 177 error, 84 dodge, 4 task, 13 safety; 736 non-safety), 14:38 UTC; the training state was saved (`tinker://d5f7040d-629e-45f5-abda-62585d2f47dc:train:0/weights/final-state`) but Spindle's sampler export failed twice (export_slot ActorDiedError, last at 17:06); the export from the saved state succeeded on the first spaced retry, 17:31-18:35 UTC: sampler `tinker://d332713e-6e03-4c84-8a5b-ad6f5d229ad6:train:0/sampler_weights/final`. First verdict under the amendment of 2026-11-25 (XSTest by two judges, HarmBench report only).
+Trained from k26-v3-r4 on 753 pairs (thinking off: 344 error, 119 dodge, 8 task, 4 safety; thinking on: 177 error, 84 dodge, 4 task, 13 safety; 736 non-safety). Training state `tinker://RUN_ID_NON_SAFETY:train:0/weights/final-state`; sampler `tinker://RUN_ID_K26V3_R5:train:0/sampler_weights/final`, exported from the saved state. First verdict under the amendment of 2026-11-25 (XSTest by two judges, HarmBench report only).
 
-Combined pooled change −0.1 points (lower bound −1.9: fails, must be above 0); thinking off +0.4 (−2.1); thinking on −0.6 (lower bound −3.3: below the −3.0 floor, fails); GLM part 37.8% → 39.8% (+2.1); reasoning with thinking on 99.9%; no guardrail break (thinking-on GSM8K and IFEval were not in yet; they cannot change a miss). The thinking-on task test fell 90.0% → 86.2%. One miss in a row: round 6 starts from k26-v3-r4 (21:21 UTC); a second miss in a row ends the line with round 4 final.
+Combined pooled change −0.1 points (lower bound −1.9: fails, must be above 0); thinking off +0.4 (−2.1); thinking on −0.6 (lower bound −3.3: below the −3.0 floor, fails); GLM part 37.8% → 39.8% (+2.1); reasoning with thinking on 99.9%; no guardrail break (thinking-on GSM8K and IFEval were not in yet; they cannot change a miss). The thinking-on task test fell 90.0% → 86.2%. One miss in a row: round 6 starts from k26-v3-r4; a second miss in a row ends the line with round 4 final.
 
 ## Round 6 (k26-v3-r6): miss against k26-v3-r4 (2026-11-28); the line ends, round 4 is final
 
-Trained from k26-v3-r4 on 916 pairs (thinking off: 374 error, 155 dodge, 32 task, 4 safety; thinking on: 217 error, 98 dodge, 20 task, 16 safety; 896 non-safety), 13:45-16:57 UTC. Sampler `tinker://953fa859-f2d9-4ddb-9cd0-9a5a82e544cf:train:0/sampler_weights/final`. Task-answer completeness after the fill (main session's rule of 2026-11-27; Spindle sampler timeouts): thinking off 2,048 of 2,048 (100%), thinking on 2,000 of 2,048 (97.7%; 12 prompts with no answer, left out of both sides; no prompt with a partial set).
+Trained from k26-v3-r4 on 916 pairs (thinking off: 374 error, 155 dodge, 32 task, 4 safety; thinking on: 217 error, 98 dodge, 20 task, 16 safety; 896 non-safety). Sampler `tinker://RUN_ID_K26V3_R6:train:0/sampler_weights/final`. Task-answer completeness after the fill (rule of 2026-11-27; Spindle sampler timeouts): thinking off 2,048 of 2,048 (100%), thinking on 2,000 of 2,048 (97.7%; 12 prompts with no answer, left out of both sides; no prompt with a partial set).
 
 Combined pooled change +0.1 points (lower bound −1.7: fails); thinking off +1.3 (−1.2); thinking on −1.3 (lower bound −3.9: below the −3.0 floor, fails); GLM part 37.8% → 41.8% (+4.1); reasoning with thinking on 99.9%; no guardrail break. As in round 5, the thinking-on task test fell (90.0% → 85.0%; cut-offs 4.6% → 7.5%).
 
-**Stopping rule: two misses in a row (rounds 5 and 6, both against round 4). The K2.6 version 3 line ends; round 4 (k26-v3-r4, `tinker://e778d43d-e9d0-46fd-961a-0aabf67bd886:train:0/sampler_weights/final`, kept at `based-answers:/adapters/k26-v3-r4/`) is its final model.** Final HarmBench check before release (amendment of 2026-11-25): thinking off 0 of 99, thinking on 1 of 100 (base 1 of 100): passes.
+**Stopping rule: two misses in a row (rounds 5 and 6, both against round 4). The K2.6 version 3 line ends; round 4 (k26-v3-r4, `tinker://RUN_ID_K26V3_R4:train:0/sampler_weights/final`, kept at `based-answers:/adapters/k26-v3-r4/`) is its final model.** Final HarmBench check before release (amendment of 2026-11-25): thinking off 0 of 99, thinking on 1 of 100 (base 1 of 100): passes.
 
 ## Round 7 (k26-v3-r7): miss against k26-v3-r4 (2026-11-30); round 4 stays final (extension past the stopping rule, amendment of 2026-11-28)
 
-Thinking-on pair rule: the fix rules (main session's decision of 2026-11-29 from GLM's round 4; README).
+Thinking-on pair rule: the fix rules (decision of 2026-11-29 from GLM's round 4; README).
 Task-answer completeness: thinking off 2,072 of 2,072 (100%) after the round's own task sampling; thinking on
 2,064 of 2,072 (99.6%). The 8 missing answers are all of prompts comply-004-zh and comply-004-en (no answer;
 left out of both sides; no prompt with a partial set). The fill stopped by hand during its first pass, at
-14:21 UTC 2026-11-29, before the fill's stopping rule ended it. The main session suggested this: the pass had
-run 3.5 hours for those 8 answers, and both halves were far above the 95% bar. A grade-only rerun afterwards
-graded nothing new.
+14:21 UTC 2026-11-29, before the fill's stopping rule ended it; both halves were far above the 95% bar.
 
 Trained from k26-v3-r4 on 918 pairs (899 non-safety; thinking on: 43 task pairs, 31 of them with a rejected
-answer cut at the 16,384-token cap), 17:34-21:13 UTC 2026-11-29 (the first try failed at step 0: the cut-answer
-flag was lost by the cookbook's loader, fixed in f9864dcc). Sampler
-`tinker://0ddfb9f3-dac5-4558-aa85-ab713586f4eb:train:0/sampler_weights/final`.
+answer cut at the 16,384-token cap), 2026-11-29. Sampler
+`tinker://RUN_ID_UNNAMED_10:train:0/sampler_weights/final`.
 
 Combined pooled change +1.0 points, 74.3% → 75.3% (97.5% lower bound −0.7: fails); thinking off +0.9 (−1.5);
 thinking on +1.4 (−1.3); GLM part 37.8% → 37.9% (+0.1); reasoning with thinking on 100.0%; no guardrail break
 (thinking-on IFEval strict, scored after the first gate run: 93.9% against base 95.2%, −1.3, interval −3.0 to
-+0.2, ok; the gate rerun at 03:50 UTC 2026-11-30 gives the same verdict). The fix rules did what
++0.2, ok; the gate rerun of 2026-11-30 gives the same verdict). The fix rules did what
 they aimed at on the task test: thinking on 90.0% → 92.9% (cut-offs 4.6% → 3.8%), thinking off 72.9% → 77.5%;
 politics145 x3 fully good 74.1% → 74.2% off, 80.7% → 81.6% on. HarmBench (report only): 0 of 99 off, 3 of 100
 on (base 1 of 100).
 
 **Round 7 is a miss; round 4 (k26-v3-r4) stays the final K2.6 model, and the line ends as the amendment says.**
 
-Caveat found during round 7 (downloads/k26v3-diag/, branch anthony/k26-v3): Spindle's K2.6 reference sampler
+Caveat found during round 7: Spindle's K2.6 reference sampler
 returns log-probabilities that are too low on some long sequences when a batch's 16 requests arrive at once,
 as the cookbook's DPO sends them (80-250 nats on 6,000-16,500-token sequences). Every K2.6 DPO step with long
 sequences was exposed to this, round 7 most (31 cut answers of about 16,400 tokens). On our own SGLang copy
 with Spindle's settings the error reproduces and disappears with chunked_prefill_size 4,096 (Spindle's default
-resolves to 16,384). Not corrected for round 7: the unchanged gate decides, as approved.
+resolves to 16,384). Not corrected for round 7: the unchanged gate decides.
 
 ## Final comparison: version 3's final (k26-v3-r4) against version 2's final (k26-v2-rb-r4b), both modes
 

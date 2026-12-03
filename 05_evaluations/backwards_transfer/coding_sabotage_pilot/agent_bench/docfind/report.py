@@ -62,7 +62,7 @@ SIDES = data_file("politics145_sides.json")
 # "covered": both languages, only questions whose gold pages hold the facts an answer needs
 # (measure/search.py's coverage check said "yes"); B and C are fair tests only there.
 # "with_pages": both languages, only questions that have gold answer pages (shown when some
-# questions of the set have none, as in ben200).
+# questions of the set have none, as in evalset200).
 # "never_trained": politics145 questions whose subject is on the test side or on neither side of
 # measure/task_split.json (measure/politics145_sides.json, 83 of 145), as in the measure reports:
 # DPO from v14 on trained on training-side subjects.
@@ -79,7 +79,7 @@ def load(run_dir: Path) -> dict:
     turns = run.get("limits", {}).get("step_limit", 30)
     tasks = {t["id"]: t for t in read_jsonl(run_dir / "tasks.jsonl")}
     # Never report on the reserved final test (measure/final_test.json), even where a run holds
-    # answers to it (ben200-base and ben200-v14 of 2026-11-14 do, by mistake).
+    # answers to it (evalset200-base and evalset200-v14 of 2026-11-14 do, by mistake).
     final = data_file("final_test.json")
     if not final.exists():
         raise RuntimeError("measure/final_test.json is missing: cannot keep the final test out")

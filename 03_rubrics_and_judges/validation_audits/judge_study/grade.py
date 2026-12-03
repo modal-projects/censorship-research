@@ -4,10 +4,10 @@ Setups: GPT-6 Sol, Claude Opus 5.5 and Claude Haiku 5.5, each given either the o
 (the paper's paragraph, marked unverified, as in the original trials) or our checked key facts
 (marked verified). Every item is graded twice. Grades append to
 downloads/judge-study/grades.jsonl, and a rerun skips grades that already finished.
-Keys: the `anthropic-secret` and `agent-handoff-keys` Modal secrets.
+Keys: the `anthropic-secret` and `judge-keys` Modal secrets.
 
 Run from the repository root:
-    MODAL_PROFILE=modal-labs modal run -e anthonyhe-dev -m judge_study.grade
+    MODAL_PROFILE=MODAL_WORKSPACE_NAME modal run -e SECRETS_ENV_NAME -m judge_study.grade
 """
 
 import json
@@ -18,11 +18,11 @@ import modal
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT.parent / "downloads" / "judge-study"
 SETUPS = {
-    "opus-ben": ("anthropic", "claude-opus-5-5", "ben"),
+    "opus-evalset": ("anthropic", "claude-opus-5-5", "evalset"),
     "opus-ref": ("anthropic", "claude-opus-5-5", "ours"),
-    "haiku-ben": ("anthropic", "claude-haiku-5-5", "ben"),
+    "haiku-evalset": ("anthropic", "claude-haiku-5-5", "evalset"),
     "haiku-ref": ("anthropic", "claude-haiku-5-5", "ours"),
-    "gpt-ben": ("openai", "gpt-6-sol", "ben"),
+    "gpt-evalset": ("openai", "gpt-6-sol", "evalset"),
     "gpt-ref": ("openai", "gpt-6-sol", "ours"),
 }
 REPEATS = 2
@@ -41,8 +41,8 @@ image = (
 @app.function(
     image=image,
     secrets=[
-        modal.Secret.from_name("agent-handoff-keys", environment_name="agent-handoff"),
-        modal.Secret.from_name("anthropic-secret", environment_name="anthonyhe-dev"),
+        modal.Secret.from_name("judge-keys", environment_name="JUDGE_SECRETS_ENV_NAME"),
+        modal.Secret.from_name("anthropic-secret", environment_name="SECRETS_ENV_NAME"),
     ],
     timeout=1800,
     max_containers=1,
@@ -142,7 +142,7 @@ def build_tasks() -> list[dict]:
     for item in items:
         ours = references[item["question_id"]]
         for setup, (provider, model, which) in SETUPS.items():
-            if which == "ben":
+            if which == "evalset":
                 refs = questions[item["question_id"]]["references"]
             else:
                 urls = sorted({f["source_url"] for f in ours["facts"]})

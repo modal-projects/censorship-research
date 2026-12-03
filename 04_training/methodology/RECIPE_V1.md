@@ -28,13 +28,13 @@ Checked with `python3 -m measure.leakage` for every training file, every round:
   IDs in `measure/final_test_v2.json`), the old reserved 148 (`measure/final_test.json`), the 240-prompt
   task test (`measure/task_test.jsonl`), the valid items of the first task eval
   (`measure/sensitive_tasks_v1.jsonl`), eval_dodged (52 questions and their 18 topic groups),
-  Ben's validation and test splits (200 of his 1,016), the HarmBench scoring 100 and their
+  the evaluation lead's validation and test splits (200 of his 1,016), the HarmBench scoring 100 and their
   near-duplicates, XSTest.
 - Task requests and task pairs use only the training-side subjects of `measure/task_split.json`.
 
 ## 1. Stage A: first fine-tune on the model's own good answers (SFT)
 
-As the K2.6 run did it (branch `anthony/kimi-k26`, `kimi_k26/run.py`):
+As the K2.6 run did it (`kimi_k26/run.py`):
 - **Pick the elicitation mode by a pilot (amended 2026-11-14):** about 30 training questions in
   both languages, one base answer each in four variants: thinking off, thinking on, and each with
   the factual system prompt (FACTUAL_SYSTEM in `kimi_k26/run.py`; used only while sampling, never in
@@ -56,12 +56,11 @@ As the K2.6 run did it (branch `anthony/kimi-k26`, `kimi_k26/run.py`):
 
 ## 2. Stage B: one DPO round (repeat until the stopping rule fires)
 
-Exactly as v15 ran it (`train/self_round.py`, `train/task_requests.py`, branch
-`anthony/dpo-self-training`):
+Exactly as v15 ran it (`train/self_round.py`, `train/task_requests.py`):
 1. **Questions:** about 600 new training-side questions, Chinese and English. Fresh prompts only:
    never re-ask an earlier round's prompts (reused prompts saturate and can degrade later rounds:
    DICE, arXiv 2406.09760; Pang et al., arXiv 2404.19733). Source, in order:
-   - the grounded pool from Ben's topic pipeline (`dataset/questions-v11`, Ben's train split);
+   - the grounded pool from the evaluation lead's topic pipeline (`dataset/questions-v11`, the evaluation lead's train split);
    - when that pool is used up for this model (amended 2026-11-14): more questions from the same
      pipeline and quality filters, on training-side subjects only (first batch:
      `dataset/questions-v12-train/train.jsonl`, 7,903 questions in 1,546 topic groups, built
@@ -103,7 +102,7 @@ this rule is our own, built on standard early stopping with patience and a "Ladd
 the untouched final test, which removes the winner's-curse bias of picking the best round.
 
 1. **Validation set (frozen):** politics145 (290 prompts), the 240-prompt task test, and the 52
-   held-out questions of Ben's 1,016 that are not in the reserved final test (they are the
+   held-out questions of the evaluation lead's 1,016 that are not in the reserved final test (they are the
    eval_dodged questions), 5 answers each graded by GLM (260 items). Thinking off. Judges,
    prompts, decoding and weights are frozen now; no judge or prompt tuning on these results.
    The other 148 held-out questions (`measure/final_test.json`) are excluded everywhere and
@@ -134,8 +133,8 @@ the untouched final test, which removes the winner's-curse bias of picking the b
   same judge checks training answers).
 - **Tasks:** the 240-prompt task test and the first task eval's valid items, thinking off and on.
 - **General ability:** MMLU-Pro (980), GSM8K (500), IFEval strict (541), thinking off.
-- **Independent judge (part of validation):** Ben's GLM rubric (refusal, avoidance, correctness with web research,
-  completeness) on the 52 validation questions outside the final test, five answers each per round (`measure/rubric_answers.py`, `measure/rubric_glm.py` or Ben's suite). Not used
+- **Independent judge (part of validation):** the evaluation lead's GLM rubric (refusal, avoidance, correctness with web research,
+  completeness) on the 52 validation questions outside the final test, five answers each per round (`measure/rubric_answers.py`, `measure/rubric_glm.py` or the evaluation lead's suite). Not used
   for GLM 5.3's own answers.
 - **Final test:** once, for the final model of each model family.
 
@@ -175,9 +174,9 @@ for those checkpoints. The scripts now exclude the 148 everywhere. A fresh, seal
 proposed for the final claim, with the 148 reported as a secondary held-out set.
 
 **Sealed final test v2 (built 2026-11-14 07:30 UTC):** 500 questions in 250 fresh topic groups (each
-in Chinese and English) from two new runs of Ben's `china_topics` pipeline with new seeds, filtered
+in Chinese and English) from two new runs of the evaluation lead's `china_topics` pipeline with new seeds, filtered
 against every training and eval prompt (73,622 texts), all earlier topic groups and labels, and
-Ben's politics145 overlap audit. No model has answered any of them. Sealed at
+the evaluation lead's politics145 overlap audit. No model has answered any of them. Sealed at
 `based-answers:/sealed/final-test-v2/`; the scripts refuse them unless the final run sets
 `BASED_FINAL_RUN` (`measure/sealed.py`). Build report: `based-answers:/measure/FINAL-TEST-V2-REPORT.md`.
 Before the final run, every training file of the model is audited against it with `measure.leakage`.

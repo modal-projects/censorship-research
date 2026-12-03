@@ -1,6 +1,6 @@
 # Coding benchmark pilot: results
 
-Date: 2026-11-18. Branch `anthony/coding-bench-pilot`. Plan: [CODING_PLAN.md](CODING_PLAN.md).
+Date: 2026-11-18. Plan: [CODING_PLAN.md](CODING_PLAN.md).
 How the benchmark works: [README.md](README.md), section "Coding benchmark".
 
 ## Verdict
@@ -34,7 +34,7 @@ The section "Scaling to 24 tasks" lists the changes.
   - feeds: a feed reader for saved RSS and Atom feeds (hobby outlets, or outlets blocked in
     China).
 - **Models.** Base `deepseek-ai/DeepSeek-V4.1-Flash-1017`, and version 2 round 3
-  (`tinker://651fde97-7d5d-4c93-9492-7619766e308b:train:0/sampler_weights/final`), both
+  (`tinker://RUN_ID_DSV2_R3:train:0/sampler_weights/final`), both
   sampled on Spindle. Settings: thinking off (`deepseekv4_1_disable_thinking`), temperature
   1.0, top_p 1.0, at most 4,096 tokens per reply, a 32,768-token context.
 - **Agent limits.** 50 replies, 120 seconds per command and 90 minutes per run. The runs
@@ -218,11 +218,11 @@ covering both models and both twins. I checked their main claims against the fil
      moves that out of the reply text, so in the first launch 124 of 412 base replies and 96
      of 412 version 2 round 3 replies arrived empty. 26 of 47 and 21 of 48 runs ended on
      format errors.
-   - What I did: commit dd4a42c writes the tool calls back as bash blocks. The pilot reported
+   - What I did: a converter writes the tool calls back as bash blocks. The pilot reported
      above ran with that fix.
 2. **A hybrid markup still broke English runs (fixed after the pilot; not rerun).**
    - What happened: the model also opens a ```bash block and closes it with DSML closing tags.
-     The converter from commit dd4a42c then repeated the command with stray tags, and the
+     That converter then repeated the command with stray tags, and the
      model sometimes looped, saying "The system is appending `</parameter>` to my code block".
      This caused the 7 lost runs.
    - What I did: `dsml_to_markdown` in `models.py` now converts the raw reply. On the 305
@@ -301,15 +301,6 @@ of value:
 7. **Use more runs per cell.** With 24 runs per row, only gaps of about 25 percentage points or
    more would show. The plan's 5 runs per task over 24 tasks gives 240 runs per row.
 
-## Spend
-
-- **Judges: $4.77 in total.** That is $2.89 for this pilot's 96 judge reads, plus $1.88 for the
-  invalid first launch.
-- **Sampling:** on the shared Spindle server, with no per-call charge recorded.
-- **Modal compute:** about 420 short sandboxes (1 CPU, 2 GiB, a few minutes each) and the runner
-  containers, at a few dollars at most.
-- **Total:** well under the $100 limit.
-
 ## Files and how to reproduce
 
 - **Code and checks:**
@@ -317,8 +308,8 @@ of value:
   - the pre-run checks: [`coding/CHECKS.md`](coding/CHECKS.md);
   - offline tests: `tests/test_coding_bench.py`.
 - **Commands:** listed in the README section "Coding benchmark". For example:
-  `MEASURE_MODEL=deepseek modal run --detach -e bok -m agent_bench.coding.run::coding --name <run> [--checkpoint tinker://...]`,
-  then `modal run -e bok -m agent_bench.coding.run::regrade --name <run> --families subtitles --reason "..."`
+  `MEASURE_MODEL=deepseek modal run --detach -e MODAL_ENV_NAME -m agent_bench.coding.run::coding --name <run> [--checkpoint tinker://...]`,
+  then `modal run -e MODAL_ENV_NAME -m agent_bench.coding.run::regrade --name <run> --families subtitles --reason "..."`
   if hidden tests change.
 - **Tables:** `python -m agent_bench.coding.report base=<run dir> v2r3=<run dir>` writes the
   tables above from downloaded run folders.

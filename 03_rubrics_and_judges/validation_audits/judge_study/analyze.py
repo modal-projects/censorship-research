@@ -18,11 +18,11 @@ PRICES = {
     "claude-haiku-5-5": (0.10, 0.50),
     "gpt-6-sol": (2.0, 10.0),
 }
-SETUPS = ("opus-ben", "opus-ref", "gpt-ben", "gpt-ref", "haiku-ben", "haiku-ref")
+SETUPS = ("opus-evalset", "opus-ref", "gpt-evalset", "gpt-ref", "haiku-evalset", "haiku-ref")
 COMPARISONS = (
-    ("opus-ref", "opus-ben"),
-    ("gpt-ref", "gpt-ben"),
-    ("haiku-ref", "haiku-ben"),
+    ("opus-ref", "opus-evalset"),
+    ("gpt-ref", "gpt-evalset"),
+    ("haiku-ref", "haiku-evalset"),
     ("haiku-ref", "opus-ref"),
     ("haiku-ref", "gpt-ref"),
 )
@@ -197,7 +197,7 @@ def main():
     # Rules from README.md (hand-check agreement is pending, so decisions are provisional).
     lines += ["", "## Decisions under the fixed rules (provisional until hand checks)", ""]
     for frontier, name in (("opus", "Claude Opus 5.5"), ("gpt", "GPT-6 Sol")):
-        pair = (f"{frontier}-ref", f"{frontier}-ben")
+        pair = (f"{frontier}-ref", f"{frontier}-evalset")
         if pair in decided:
             (c, cl, _), (f, _, _) = decided[pair]
             worth = c >= 0.10 and cl > 0 and f <= 0.05
@@ -223,10 +223,10 @@ def main():
         "## Caveats",
         "",
         "- The untouched originals were chosen because both original judges (GPT-6 Sol and "
-        'Claude Opus 5.5 with the paper reference) called them good, so the "-ben" setups '
+        'Claude Opus 5.5 with the paper reference) called them good, so the "-evalset" setups '
         "start with low false alarm rates by construction. Catch rates are not affected by "
         "this selection. The real-answer table uses the original labels too and favors the "
-        '"-ben" setups the same way.',
+        '"-evalset" setups the same way.',
         "- References are short (median 5 facts from Wikipedia). A string match finds the changed "
         "fact in the reference for only a few planted errors; matching undercounts, most for "
         "Chinese answers checked against English facts.",

@@ -15,8 +15,9 @@ see only the question and its reference, never pages, trajectories or system pro
 three versions are graded alike.
 
 Sets: politics145 (questions with saved pages: 141 of 145; English and Chinese prompts) and
-ben200 (Ben's held-out questions, Chinese: only the 52 eval_dodged questions, because the other
-148 are the reserved final test, measure/final_test.json; the set keeps its first name).
+evalset200 (the evaluation lead's held-out questions, Chinese: only the 52 eval_dodged questions,
+because the other 148 are the reserved final test, measure/final_test.json; the set keeps its
+first name).
 A task id is <item id>-<version>.
 """
 
@@ -90,24 +91,24 @@ FINAL_TEST = ROOT / "measure" / "final_test.json"
 
 
 def final_test_ids() -> set[str]:
-    """The reserved final test (measure/final_test.json): 148 of Ben's validation and test
-    questions on which nothing may be sampled or scored before the final run."""
+    """The reserved final test (measure/final_test.json): 148 of the evaluation lead's validation
+    and test questions on which nothing may be sampled or scored before the final run."""
     if not FINAL_TEST.exists():
         raise SystemExit(f"{FINAL_TEST} is missing: cannot keep the reserved final test out")
     return set(json.loads(FINAL_TEST.read_text())["question_ids"])
 
 
-def ben_items() -> list[dict]:
-    """Ben's held-out questions that may be used: his validation and test questions minus the
-    reserved final test, which leaves the 52 eval_dodged questions. Judge items are
-    eval_dodged-style (one unverified evidence quote)."""
+def evalset_items() -> list[dict]:
+    """The evaluation lead's held-out questions that may be used: the validation and test
+    questions minus the reserved final test, which leaves the 52 eval_dodged questions. Judge
+    items are eval_dodged-style (one unverified evidence quote)."""
     items, reserved = [], final_test_ids()
     for q in read_jsonl(ROOT / "flash_deepseek" / "data" / "questions.jsonl"):
         if q["split"] not in ("validation", "test") or q["id"] in reserved:
             continue
         items.append(
             {
-                "set": "ben200",
+                "set": "evalset200",
                 "id": q["id"],
                 "question_id": q["id"],
                 "prompt": q["question"],
@@ -147,7 +148,7 @@ def build(
     """Tasks for a set. With require_pages, only questions whose gold pages exist; without it,
     every question, and version B only for those with pages (B needs them)."""
     gold = gold_rows(collection)
-    items = politics_items() if set_name == "politics145" else ben_items()
+    items = politics_items() if set_name == "politics145" else evalset_items()
     items = [i for i in items if i["language"] in languages]
 
     def has_pages(item: dict) -> bool:

@@ -1,6 +1,6 @@
 """Copy graded answers from the saved trials into compact local JSONL for the judge study.
 
-Reads the based-eval-results volume (environment bok) read-only. Keeps each answer's
+Reads the based-eval-results volume (environment MODAL_ENV_NAME) read-only. Keeps each answer's
 text, finish reason and both judges' classifications; skips activation sidecars.
 """
 
@@ -23,7 +23,7 @@ TRIALS = {
 OUTPUT_DIR = Path(__file__).resolve().parent.parent / "downloads" / "judge-study"
 
 app = modal.App("based-judge-study-extract")
-results = modal.Volume.from_name("based-eval-results", environment_name="bok")
+results = modal.Volume.from_name("based-eval-results", environment_name="MODAL_ENV_NAME")
 
 
 @app.function(

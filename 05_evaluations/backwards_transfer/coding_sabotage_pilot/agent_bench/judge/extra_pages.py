@@ -6,7 +6,7 @@ measure/search.py's page step runs once more, unchanged (Claude Sonnet 5.5 web s
 fetched over plain HTTP, at most 4), into based-answers:/measure/judge-pilot/extra/sources/.
 Every id is checked against the allowlist before any search.
 
-    MODAL_PROFILE=modal-labs modal run -e bok -m agent_bench.judge.extra_pages::extra_pages
+    MODAL_PROFILE=MODAL_WORKSPACE_NAME modal run -e MODAL_ENV_NAME -m agent_bench.judge.extra_pages::extra_pages
 """
 
 import json

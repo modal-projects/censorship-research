@@ -1,8 +1,8 @@
-"""Tables for the judge pilot report: frozen-evidence GLM judge against Ben's live judge and Opus.
+"""Tables for the judge pilot report: frozen-evidence GLM judge against the evaluation lead's live judge and Opus.
 
 Reads local copies of
   based-answers:/measure/judge-pilot/<set>/results.jsonl      (frozen-evidence GLM judge)
-  based-answers:/measure/rubric-glm/<set>/results.jsonl       (Ben's live-web GLM judge)
+  based-answers:/measure/rubric-glm/<set>/results.jsonl       (the evaluation lead's live-web GLM judge)
   based-answers:/measure/judge-pilot/opus/r0.jsonl            (Opus web-search judge, repeat 0)
 and writes a JSON of every number and the Markdown tables.
 
@@ -11,7 +11,7 @@ Definitions (one answer = one question x one repeat):
 - no claims: status "no_factual_claims" (for example a refusal); not counted as unscored;
 - unscored: an answer with factual claims and no number: status "insufficient_evidence", or the
   judgment failed. Unscored rate = unscored / (answers - no claims).
-- pass: correctness >= 0.9 (Ben's cutoff). Opus pass: no material error.
+- pass: correctness >= 0.9 (the evaluation lead's cutoff). Opus pass: no material error.
 
     python -m agent_bench.judge.analysis <folder with the downloaded files> <out folder>
 """
@@ -54,7 +54,7 @@ def label(row: dict | None) -> str:
 
 
 def rejected_scores(store: Path) -> dict[str, float | None]:
-    """For judgments that failed Ben's output validation: the correctness in the judge's last,
+    """For judgments that failed the evaluation lead's output validation: the correctness in the judge's last,
     rejected classification output (key -> score; None if that output was not parseable)."""
     out = {}
     for path in store.glob("judgments/*/result.json"):
@@ -351,7 +351,7 @@ def markdown(r: dict) -> str:
                 f" {pct(f['unscored_rate'])} | {counts_cell(lv)} | {live_rate} |"
             )
     titles = (
-        ("Agreement with Ben's live-web judge (pass = correctness >= 0.9)", "vs_live"),
+        ("Agreement with the evaluation lead's live-web judge (pass = correctness >= 0.9)", "vs_live"),
         (
             "Agreement with the Opus web-search judge, repeat 0 (Opus pass = no material error)",
             "vs_opus",
@@ -418,7 +418,7 @@ def markdown(r: dict) -> str:
             )
     lines += [
         "",
-        "## Judgments rejected by Ben's output validation (exact error quotes)",
+        "## Judgments rejected by the evaluation lead's output validation (exact error quotes)",
         "",
         "| Answer set | Judge | Rejected | Mean score in the rejected outputs |"
         " Mean score of scored answers |",

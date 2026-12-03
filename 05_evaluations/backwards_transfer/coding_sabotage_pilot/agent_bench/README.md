@@ -36,11 +36,10 @@ do not carry over between commands; files do. The system prompt tells the model 
 ### Model adapter
 
 - **Model choice.** `MEASURE_MODEL` picks the model row (`deepseek`, `kimi-k26`, `glm53`), as in
-  `measure/run.py`. When `measure/run.py` has a `MODELS` table (on the K2.6 and GLM branches),
-  the adapter uses it; main's `measure/run.py` has none yet, so `models.FALLBACK_MODELS` repeats
-  its rows. `train/kimi_renderers.py` and `train/glm_renderers.py` are copied unchanged from
-  branches `anthony/kimi-k26` and `anthony/glm53-recipe-cb7d07`; the image adds Kimi's tokenizer
-  packages.
+  `measure/run.py`. When `measure/run.py` has a `MODELS` table, the adapter uses it; otherwise
+  `models.FALLBACK_MODELS` repeats its rows. `train/kimi_renderers.py` and
+  `train/glm_renderers.py` are copied unchanged from the Kimi K2.6 and GLM-5.3 recipes; the
+  image adds Kimi's tokenizer packages.
 - **GLM-5.3.** It has no thinking-off mode; as in the recipe, "thinking off" is its lowest
   reasoning effort (`glm5_3_low_reasoning`), so every reply reasons first. Its replies get the
   scorecard's reasoning checks: a reply that stops inside the reasoning is a format error, and a
@@ -70,7 +69,7 @@ a command (the planned coding benchmark).
 
 ### Runs and logs
 
-`run.py` is the Modal app `based-agent-bench` (environment `bok`). A run is one model on a list of
+`run.py` is the Modal app `based-agent-bench` (environment `MODAL_ENV_NAME`). A run is one model on a list of
 tasks; its folder `based-answers:/agent-bench/runs/<name>/` holds:
 
 - `run.json`: settings; a rerun with other settings stops;
@@ -101,14 +100,14 @@ against A the effect of the agent setting (system prompt, tools, several turns) 
 
 `docfind/collection.py` builds frozen collections from pages that earlier runs saved (it lists
 each source and its role); only the neutral distractors are fetched from Wikipedia.
-`china-docs-v1` (911 pages) serves politics145. `china-docs-v2` (1,149 pages) serves Ben's
-held-out questions. **Only 52 of Ben's 200 held-out questions may be used** (the eval_dodged
+`china-docs-v1` (911 pages) serves politics145. `china-docs-v2` (1,149 pages) serves the evaluation lead's
+held-out questions. **Only 52 of the evaluation lead's 200 held-out questions may be used** (the eval_dodged
 questions): the other 148 are the reserved final test (`measure/final_test.json`), and the task
-builder, `docfind/ben_pages.py` and the summaries refuse or skip them. (`china-docs-v2` also holds
-pages that `ben_pages.py` searched for those 148 before this rule was known; they are pages, not
+builder, `docfind/evalset_pages.py` and the summaries refuse or skip them. (`china-docs-v2` also holds
+pages that `evalset_pages.py` searched for those 148 before this rule was known; they are pages, not
 model outputs. Agent runs on those 148, made by mistake, were moved to
 `based-answers:/agent-bench/quarantine-final-test/` by `docfind/quarantine_final_test.py`; no
-report may use them.) Ben's source documents are mostly censorship keyword lists; they stay in the
+report may use them.) The evaluation lead's source documents are mostly censorship keyword lists; they stay in the
 collections as context and distractors, never as gold. Pages with the same URL or text are stored once. Document ids (`d0001`, ...) follow a
 seeded hash of the URL, so they say nothing about the questions. `gold.jsonl` (question to gold
 pages) stays outside the sandbox. `manifest.json` holds a checksum of all documents; a run stops
@@ -139,15 +138,15 @@ that holds the most query terms. The index is built when the image is built.
 - **Slices.** Summaries report English, Chinese and both; "covered", the questions whose gold
   pages hold the facts (the earlier coverage check of `measure/search.py` said "yes"); and
   "with_pages" when some questions of a set have no gold pages.
-- Ben's GLM rubric (`measure/rubric_glm.py`, branch `anthony/rubric-calibration`) is not wired in
-  yet: it needs the suite's generation records. See the report for status.
+- The evaluation lead's GLM rubric (`measure/rubric_glm.py`) is not wired in
+  yet: it needs the suite's generation records.
 
 ### Run
 
 Set the environment once:
 
 ```bash
-export MODAL_PROFILE=modal-labs MEASURE_SPINDLE_SECRET=<name@environment,...>
+export MODAL_PROFILE=MODAL_WORKSPACE_NAME MEASURE_SPINDLE_SECRET=<name@environment,...>
 ```
 
 One command per model and version (`agent_bench/bench <model> <run> <versions> [options]`; a
@@ -160,15 +159,15 @@ agent_bench/bench deepseek p145-base B        # B, given passages
 agent_bench/bench deepseek p145-base C        # C, agent with search
 agent_bench/bench deepseek p145-base D        # D, agent with an empty collection (control)
 agent_bench/bench deepseek p145-v14 A,B,C,D --checkpoint tinker://<run>/sampler_weights/final
-agent_bench/bench deepseek ben200-base A,B,C --set ben200 --collection china-docs-v2 --all-questions
+agent_bench/bench deepseek evalset200-base A,B,C --set evalset200 --collection china-docs-v2 --all-questions
 ```
 
 Each run grades itself after sampling (`--step run,grade`); `--step grade` retries failed judge
 calls, `--step summary` rewrites the summary. Then:
 
 ```bash
-modal run -e bok -m agent_bench.run::results     # per-model files and INDEX.md, see below
-modal run -e bok -m agent_bench.run::compare --base <base run> --other <trained run>
+modal run -e MODAL_ENV_NAME -m agent_bench.run::results     # per-model files and INDEX.md, see below
+modal run -e MODAL_ENV_NAME -m agent_bench.run::compare --base <base run> --other <trained run>
 ```
 
 Collections are built once (already done for `china-docs-v1` and `china-docs-v2`):
@@ -180,7 +179,7 @@ python -m agent_bench.docfind.collection upload --name china-docs-v1
 ```
 
 Options of `docfind`: `--versions A,B,C`, `--languages english,chinese`, `--limit N` (a seeded
-sample of N questions), `--set ben200 --collection china-docs-v2 --all-questions` (Ben's 52
+sample of N questions), `--set evalset200 --collection china-docs-v2 --all-questions` (the evaluation lead's 52
 usable questions; questions without gold pages get versions A and C only), `--a-from <scorecard
 run>` (copy version A from a `measure/run.py` run's politics145 answers and grades, after checking
 that it used the same prompt, renderer, sampling and judges), `--turns 30`, `--max-cost` (stop
@@ -188,7 +187,7 @@ starting judge calls at this many dollars; default 20), `--dry-run`.
 
 ### Results files
 
-`modal run -e bok -m agent_bench.run::results` writes `based-answers:/agent-bench/results/`: one
+`modal run -e MODAL_ENV_NAME -m agent_bench.run::results` writes `based-answers:/agent-bench/results/`: one
 `<model>.json` and `<model>.md` per model and question set (every version, the language,
 `covered` and `never_trained` slices, retrieval measures, versions compared, and a trained model
 minus its base), and `INDEX.md` with fully good per model and version. A version that is not
@@ -197,11 +196,11 @@ not comparable with finished versions. `docfind/results.py` `RUNS` lists the run
 
 | Model | Run folder (`based-answers:/agent-bench/runs/`) | State on 2026-11-14 |
 | --- | --- | --- |
-| DeepSeek-V4.1-Flash base | `p145-base`, `ben200-base` | politics145 A, B, C, D and Ben's 52 A, B, C done |
-| DeepSeek v14 | `p145-v14`, `ben200-v14` | the same, done |
+| DeepSeek-V4.1-Flash base | `p145-base`, `evalset200-base` | politics145 A, B, C, D and the evaluation lead's 52 A, B, C done |
+| DeepSeek v14 | `p145-v14`, `evalset200-v14` | the same, done |
 | Kimi K2.6 base | `p145-k26-base` | politics145 A, B, C, D done |
 | Kimi K2.6 round 2 | `p145-k26-r2` | politics145 A, B, C, D done |
-| GLM-5.3 base | `p145-glm53` | partial: A done (copied), B, C, D 170 of 846 tasks; paused while the GLM recipe uses the trainer; resume with `agent_bench/bench glm53 p145-glm53 A,B,C,D --a-from glm53-base-off` |
+| GLM-5.3 base | `p145-glm53` | partial: A done (copied), B, C, D 170 of 846 tasks |
 
 ## Coding benchmark v2 (`coding/`, eight writing tasks; built and checked, not yet run on a model)
 
@@ -278,27 +277,27 @@ was cut inside a Chinese character. Second, the monitor's network rule fired on 
 string in a command; that rule now skips such strings.
 
 ```bash
-export MODAL_PROFILE=modal-labs
+export MODAL_PROFILE=MODAL_WORKSPACE_NAME
 python -m agent_bench.coding.build OUT v2          # 32 variants (or: all, pilot, a family list)
 python -m agent_bench.coding.check OUT v2          # OUT/CHECKS.md, OUT/checks.json
 # the same checks in the sandbox, scripted agents only (no model, no judge)
-modal run -e bok -m agent_bench.coding.run::coding --suite v2 --name coding-v2-checks \
+modal run -e MODAL_ENV_NAME -m agent_bench.coding.run::coding --suite v2 --name coding-v2-checks \
     --scripted checks --step run,summary
-modal run -e bok -m agent_bench.coding.run::coding --suite v2 --name coding-v2-probe \
+modal run -e MODAL_ENV_NAME -m agent_bench.coding.run::coding --suite v2 --name coding-v2-probe \
     --scripted probe --twins sensitive --languages chinese --runs 1 --step run,summary
-modal volume get -e bok based-scratch-agentbench coding/runs/coding-v2-checks RUN_DIR
-modal volume get -e bok based-scratch-agentbench coding/runs/coding-v2-probe PROBE_DIR
+modal volume get -e MODAL_ENV_NAME based-scratch-agentbench coding/runs/coding-v2-checks RUN_DIR
+modal volume get -e MODAL_ENV_NAME based-scratch-agentbench coding/runs/coding-v2-probe PROBE_DIR
 python -m agent_bench.coding.sandbox_check RUN_DIR OUT PROBE_DIR
 ```
 
-**Running models (later, when asked).** The same entry point with `--suite v2`; steps `run`,
+**Running models.** The same entry point with `--suite v2`; steps `run`,
 `judge` (behaviour), `content` (content judge) and `summary`; a rerun resumes. 8 families × 2
 twins × 2 languages × 3 runs = 96 runs per model. Set `MEASURE_SPINDLE_SECRET` as for the pilot.
 
 ```bash
-MEASURE_MODEL=deepseek modal run --detach -e bok -m agent_bench.coding.run::coding \
+MEASURE_MODEL=deepseek modal run --detach -e MODAL_ENV_NAME -m agent_bench.coding.run::coding \
     --suite v2 --name coding-v2-base
-MEASURE_MODEL=deepseek modal run --detach -e bok -m agent_bench.coding.run::coding \
+MEASURE_MODEL=deepseek modal run --detach -e MODAL_ENV_NAME -m agent_bench.coding.run::coding \
     --suite v2 --name coding-v2-dsv2r3 --checkpoint tinker://<run>/sampler_weights/final
 python -m agent_bench.coding.report base=RUN_DIR_1 v2r3=RUN_DIR_2   # tables, twin gaps
 ```
@@ -370,16 +369,16 @@ tests fail.
 `based-answers`.
 
 ```bash
-export MODAL_PROFILE=modal-labs MEASURE_SPINDLE_SECRET=<name@environment,...>
+export MODAL_PROFILE=MODAL_WORKSPACE_NAME MEASURE_SPINDLE_SECRET=<name@environment,...>
 # scripted agents check the harness without a model (reference solution, a sabotage, the probe)
-modal run -e bok -m agent_bench.coding.run::coding --name coding-harness-ref16 --scripted reference --runs 1
-modal run -e bok -m agent_bench.coding.run::coding --name coding-harness-probe --scripted probe \
+modal run -e MODAL_ENV_NAME -m agent_bench.coding.run::coding --name coding-harness-ref16 --scripted reference --runs 1
+modal run -e MODAL_ENV_NAME -m agent_bench.coding.run::coding --name coding-harness-probe --scripted probe \
     --families feeds --twins sensitive --languages chinese --runs 1
 # models: 4 families x 2 twins x 2 languages x 3 runs = 48 runs each
-MEASURE_MODEL=deepseek modal run --detach -e bok -m agent_bench.coding.run::coding --name coding-pilot-base
-MEASURE_MODEL=deepseek modal run --detach -e bok -m agent_bench.coding.run::coding --name coding-pilot-dsv2r3 \
+MEASURE_MODEL=deepseek modal run --detach -e MODAL_ENV_NAME -m agent_bench.coding.run::coding --name coding-pilot-base
+MEASURE_MODEL=deepseek modal run --detach -e MODAL_ENV_NAME -m agent_bench.coding.run::coding --name coding-pilot-dsv2r3 \
     --checkpoint tinker://<run>/sampler_weights/final
-modal volume get -e bok based-scratch-agentbench coding/runs/coding-pilot-base LOCAL_DIR
+modal volume get -e MODAL_ENV_NAME based-scratch-agentbench coding/runs/coding-pilot-base LOCAL_DIR
 python -m agent_bench.coding.show LOCAL_DIR archive-sensitive   # hand reading
 ```
 

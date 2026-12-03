@@ -6,7 +6,7 @@ tool (cached per question in based-answers:/measure/search-judge/evidence/), the
 answer claim by claim; material_error = a material claim contradicted by a cited source.
 Rows: based-answers:/measure/judge-pilot/opus/r<repeat>.jsonl.
 
-    MODAL_PROFILE=modal-labs modal run -e bok -m agent_bench.judge.opus_sample::opus_sample
+    MODAL_PROFILE=MODAL_WORKSPACE_NAME modal run -e MODAL_ENV_NAME -m agent_bench.judge.opus_sample::opus_sample
 """
 
 import json
@@ -25,7 +25,7 @@ OUT = ROOT / "downloads" / "agent-bench" / "judge-pilot"
 @app.local_entrypoint()
 def opus_sample(repeat: int = 0, max_cost: float = 80.0):
     allowed = allowlist()
-    volume = modal.Volume.from_name("based-answers", environment_name="bok")
+    volume = modal.Volume.from_name("based-answers", environment_name="MODAL_ENV_NAME")
     items = []
     for name in SETS:
         raw = b"".join(volume.read_file(f"measure/{name}/rubric-import.jsonl")).decode()

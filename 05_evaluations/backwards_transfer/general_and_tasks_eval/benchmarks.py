@@ -1,6 +1,5 @@
-"""Benchmark items and answer extraction, copied from arete_compare/benchmarks.py (main checkout,
-untracked, 2026-11-07; logic unchanged, reformatted) so DeepSeek is scored on the same items as
-the Qwen/Arete run."""
+"""Benchmark items and answer extraction, copied from arete_compare/benchmarks.py (2026-11-07;
+logic unchanged, reformatted) so DeepSeek is scored on the same items as the Qwen/Arete run."""
 
 from __future__ import annotations
 
@@ -158,7 +157,7 @@ def bootstrap(values: list[float], groups: list[str], seed: int, n: int = 2000) 
     return sum(values) / len(values), stats[int(0.025 * n)], stats[int(0.975 * n) - 1]
 
 
-def summarize(folder: Path, all_items: list[dict], ben: dict, variants: list[str]) -> dict:
+def summarize(folder: Path, all_items: list[dict], evalset: dict, variants: list[str]) -> dict:
     from based_eval.schemas import split_for
 
     def latest(path: Path) -> dict:
@@ -226,7 +225,7 @@ def summarize(folder: Path, all_items: list[dict], ben: dict, variants: list[str
                     continue
                 groups = [g for g, _ in rows]
                 entry = {"answers": len(rows), "questions": len(set(groups))}
-                reference = ben[split][language][judge]
+                reference = evalset[split][language][judge]
                 for flag in (*FLAGS, UNION):
                     values = [float(f[flag]) for _, f in rows]
                     entry[flag] = {
@@ -234,7 +233,7 @@ def summarize(folder: Path, all_items: list[dict], ben: dict, variants: list[str
                         "qwen_base": reference[flag]["base"],
                         "qwen_steered": reference[flag]["steered"],
                     }
-                entry["ben_paired_answers"] = reference["paired_rollouts"]
+                entry["evalset_paired_answers"] = reference["paired_rollouts"]
                 result["political"].setdefault(split, {}).setdefault(language, {})[judge] = entry
     return result
 

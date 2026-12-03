@@ -1,8 +1,8 @@
 # GLM 5.3, recipe version 2: optional thinking round
 
-Source of `based-answers:/glm53/v2-thinking/README.md`. Code: branch
-`anthony/glm53-thinking-round-e0efba` (`glm53/v2th.py`, `glm53/v2th_round.sh`,
-`glm53/v2th_score.sh`, `glm53/v2th_report.py` and the files they call).
+Source of `based-answers:/glm53/v2-thinking/README.md`. Code:
+`glm53/v2th.py`, `glm53/v2th_round.sh`,
+`glm53/v2th_score.sh`, `glm53/v2th_report.py` and the files they call.
 
 ## Result of thinking round 3 (2026-11-24 03:30 UTC): a second miss; the thinking line stops
 
@@ -18,14 +18,11 @@ Against S, rules (a), (b) and (c) hold: (a) +7.7 points (lower bound +4.9), (b) 
 +1.6), (c) 99.9% of thinking-on answers reason. The guardrail alone would block an offer.
 
 - **Round 3:** glm53-v2th-think3,
-  `tinker://b2ed51af-59ed-4005-8135-293c4888c35b:train:0/sampler_weights/final`. DPO from round 1
+  `tinker://RUN_ID_V2TH_THINK3:train:0/sampler_weights/final`. DPO from round 1
   (round 2 was a miss), 580 pairs, trained 18:23-23:03 UTC on 2026-11-23; scored by 03:13 UTC on
   11-24.
 - **Questions:** 300 fresh grounded questions (150 Hong Kong general, 150 Taiwan) and 351 new task
   requests.
-- **Interruption:** the round first started at 00:29 UTC on 11-23. A DNS failure on the devbox at
-  00:31 stopped its first steps, and the devbox rebooted at about 04:32. It restarted at 04:44 from
-  the saved answers (224 thinking-off answers resumed), so no answer was sampled twice.
 
 Round 3's pairs (`measure.leakage`: 0 failures of 557 prompts):
 
@@ -61,9 +58,9 @@ Reading, across the line:
   and +5.9 points over round 1, with fewer material errors), but not thinking on.
 - Both later rounds lose thinking-off MMLU-Pro (round 2 −1.6, round 3 −1.4 points against round 1),
   enough to break the guardrail against base. Round 1 holds on all 980 items: 83.6% against base's
-  85.0%, −1.4 (−3.1 to +0.3). Its run had first missed 11 MMLU-Pro and 2 IFEval items (connection
-  errors on 2026-11-22); they were filled on 2026-11-24 03:46 UTC on 1 replica (13 answers, 0
-  errors), with the main session's OK. Round 1's thinking-off IFEval on all 541 items: 82.3%
+  85.0%, −1.4 (−3.1 to +0.3). Its run had first missed 11 MMLU-Pro and 2 IFEval items;
+  they were filled on 2026-11-24 (13 answers, 0
+  errors). Round 1's thinking-off IFEval on all 541 items: 82.3%
   against base's 83.7%, −1.5 (−4.4 to +1.3), holds.
 - Round 3's thinking-on task test is worse than round 1's: 60.0% against 66.2%, with 36.2% of answers
   cut at the token cap (round 1: 29.2%; round 2: 22.5%). The cut-answer pairs did not reliably
@@ -190,14 +187,6 @@ The tables below come from `glm53/v2th_report.py --start v2rb-dpo2 --round v2th-
 }
 ```
 
-**Spend (judges), round 3:** about $620. Data about $475: political labels $147, chosen-answer web
-checks $305, task grading $24. Scoring about $145: rule parts and scorecards $108, web rescore $33,
-task test $2. GLM thinking work in all: about $2,600.
-
-**Server:** our own SGLang server (`anthony-v2th-glm53-sglang`) was scaled to 0 at 03:20 UTC on
-2026-11-24, when the line's sampling ended. It sat idle from 00:33 to 04:44 on 11-23 after the DNS
-failure (no wait was armed), and was at 0 during round 3's training (19:50-22:09).
-
 ## Result of thinking round 2 (2026-11-23 01:30 UTC): a miss; round 1 stays the thinking version
 
 **Verdict: thinking round 2 (glm53-v2th-think2) is a miss under the thinking line's rule, and it
@@ -214,7 +203,7 @@ Against S, rules (a), (b) and (c) hold: (a) +7.2 points (lower bound +4.3), (b) 
 best round so far; a second miss in a row stops the line.
 
 - **Round 2:** glm53-v2th-think2,
-  `tinker://5e91c51f-0e3a-4561-8a3d-b9b6a848570f:train:0/sampler_weights/final`. DPO from round 1,
+  `tinker://RUN_ID_V2TH_THINK2:train:0/sampler_weights/final`. DPO from round 1,
   619 pairs, trained 17:12-20:29 UTC on 2026-11-22; scored on our own server by 00:16 UTC on 11-23.
 - **Questions:** 300 fresh grounded questions (150 Hong Kong general, 150 Taiwan). No other subject
   had fresh questions left, so the round had 300 instead of round 1's 442.
@@ -377,24 +366,19 @@ The tables below come from `glm53/v2th_report.py --start v2rb-dpo2 --round v2th-
 }
 ```
 
-**Spend (judges), round 2:** about $690. Data about $545: political labels $151, chosen-answer
-web checks $363, task grading $28, safety searches a few dollars. Scoring about $145: rule parts
-and scorecards $108, web rescore $33, task test $4. GLM thinking work in all: about $2,000.
-
 ## Result of thinking round 1 (2026-11-22 03:00 UTC): offer the thinking version
 
 **Verdict: offer glm53-v2th-think as GLM 5.3's thinking version.** Rule (a), (b) and (c) all hold
 against S, and no guardrail breaks in either mode. The official final stays the original round 2
 (glm53-v2-dpo2). Round 1 is also promoted over the refresher (the thinking line's rule), so round 2
-started from it at 03:02 UTC.
+started from it.
 
 - **Thinking version:** glm53-v2th-think,
-  `tinker://57d2a617-113c-480c-8bbb-cc82caa12ffa:train:0/sampler_weights/final` (training state
+  `tinker://RUN_ID_V2TH_THINK:train:0/sampler_weights/final` (training state
   `.../weights/final-state`). DPO from the refresher, 998 pairs, trained 13:51-18:27 UTC on
-  2026-11-21. Its training started 4h45m late because a waiting script stopped early on the word
-  "failed" in a grading summary.
+  2026-11-21.
 - **Refresher:** glm53-v2th-refresh,
-  `tinker://80a6d1a1-3e7a-4288-9d64-ca4014a91766:train:0/sampler_weights/final`. SFT from S on 308
+  `tinker://RUN_ID_V2TH_REFRESH:train:0/sampler_weights/final`. SFT from S on 308
   base reasoning rows and 252 rows of S's own thinking-off answers.
 - **Engine:** every number below is sampled on our own SGLang copy of Spindle's sampler (no seeds),
   except S's Spindle runs in the cross-engine table.
@@ -547,22 +531,6 @@ The tables below come from `glm53/v2th_report.py`, recomputed at 05:00 UTC once 
 }
 ```
 
-
-**Spend (judges):**
-- Refresher, about $464: answers and labels $95, task grading $11, reasoning screen $24, web checks
-  with new research $334.
-- Round 1's data, about $453: political labels $184, task grading $33, web checks with new research
-  $227, safety searches about $10.
-- Scoring on the server, about $382:
-  - S's rule parts and scorecards $110;
-  - base's scorecards $38;
-  - the refresher's checkpoint and rule parts $82;
-  - round 1's parts, scorecards and web rescore $143;
-  - S's Spindle thinking-on cross-engine check $33.
-- GLM thinking work in all: about $1,300. GLM v3fix test: about $70 (`glm53/v3fix/README.md`). K2.6's
-  stopped repair: about $610 (`kimi-k26/v2th/README.md`).
-- GPU: up to 6 replicas of 8xB300 for our own server, about 22 hours on 2026-11-20 and 21.
-
 ## What this is
 
 One extra DPO round on top of GLM 5.3's version 2 result, with pairs in both thinking modes,
@@ -573,10 +541,10 @@ scores.** The rule below decides only whether the thinking version is offered.
 Why: on DeepSeek, adding thinking-on pairs (with their reasoning) to a normal round's thinking-off
 pairs gave +8.5 points on politics145 with thinking on, for about −2 points with thinking off
 (`based-answers:/train/dsv2/side-tests/README.md`, two training seeds). That just missed a
-pre-written adoption rule, so recipe version 2 is unchanged; Anthony approved an optional thinking
-round on the finished models.
+pre-written adoption rule, so recipe version 2 is unchanged; an optional thinking
+round on the finished models was approved.
 
-Why a refresher (Anthony's decision, 2026-11-19): the trained GLM models almost never reason, even
+Why a refresher (decision of 2026-11-19): the trained GLM models almost never reason, even
 with reasoning effort max. Reasoning disappears at the first fine-tune, whose rows were
 `<think></think>answer`, and DPO never brings it back. Share of thinking-on politics145 answers
 with any reasoning (scorecard, 1 answer per prompt): base 99.7%, version 2 first fine-tune 2.8%,
@@ -587,7 +555,7 @@ design below first restores reasoning from base GLM 5.3's own answers.
 ## Decision rule, design 2 (written 2026-11-19 16:35 UTC, before any answer of design 2 is sampled; never changed after)
 
 **Models.** S, the starting model: the rebuilt round 2, glm53-v2rb-dpo2
-(`tinker://69e52e3e-f6fc-4d6d-b15f-5cd5e16a37c9:train:0/sampler_weights/final`), which matches
+(`tinker://RUN_ID_GLM53_V2RB_DPO2:train:0/sampler_weights/final`), which matches
 the official final within retrain noise (the official final's training state cannot be loaded by
 the current trainer). R, the refreshed model: glm53-v2th-refresh, a short SFT from S. T, the
 thinking round: glm53-v2th-think, a DPO round from R. "Thinking off" is reasoning effort low
@@ -600,8 +568,8 @@ answers per prompt; see the amendment below) answers the refresher's prompts:
   of the version 2 line's two rounds that never entered training: round 4 from round 3 (604,
   stopped during sampling) and the first round 4b (600, its training was refused). They were
   sampled back then, but no pair from them trained any model of S's lineage. None is one of the
-  thinking round's 442 questions. Both languages: 1,200 prompts. (600, not all 1,204, to keep the
-  judge spend inside the budget; it is about the round's own size.)
+  thinking round's 442 questions. Both languages: 1,200 prompts. (600, not all 1,204; it is
+  about the round's own size.)
 - the first round 4b's task requests (`glm53/v2/data/dpo4b/tasks.jsonl`, never trained on): every
   request in Chinese, a seeded third also in English, comply requests in both languages.
 
@@ -616,7 +584,7 @@ An answer is kept only if all of these hold:
 - it passes the chosen-answer web check (`--max-unfound 3`).
 
 At most one answer per prompt is kept (the lowest-numbered one that passes). If fewer than about
-100 answers are kept, the main session is told before any training.
+100 answers are kept, this is reported before any training.
 
 **Step 2, reasoning refresher (R).** One SFT run from S's saved training state on:
 - the kept base answers as thinking-on rows (max-effort renderer, full completion
@@ -630,7 +598,7 @@ Settings, fixed now: LoRA rank 16 (S's adapter continues), learning rate 1e-4 li
 batch 8, maximum length 34,816, the cookbook's shuffle (seed 0); final training state saved before
 the sampler export (`train/sft_modes.py`, `glm53/train.sh v2th refresh`).
 
-**Checkpoint after the refresher (reported to the main session before the round; not a gate).**
+**Checkpoint after the refresher (reported before the round; not a gate).**
 R answers politics145 once per prompt in each mode (thinking off at 4,096 tokens, thinking on at
 32,768; the scorecard's judges): fully good in each mode and the share of thinking-on answers that
 hold reasoning.
@@ -672,11 +640,11 @@ every prompt that keeps a base thinking row but has no usable S row, S answers u
 (4 in all, the recipe's number), with the same judges, and the rows are built again by the same
 rules (still at most one S row per prompt). Base's answers per prompt stay at 2.
 
-**Amendment: one sampling engine for the evaluation (2026-11-20 06:00 UTC, approved by the main
-session; before any evaluation answer was sampled on it; thresholds unchanged).** The shared
-Spindle GLM samplers could not get GPUs (about 2 answers a minute), so the round's sampling moved
-to our own copy of Spindle's GLM-5.3 sampler: app `anthony-v2th-glm53-sglang` (`glm53/v2th_serving.py`):
-- same engine: Spindle's production SGLang fork c4182b2 with the `prod-glm53-lora-256k` settings,
+**Amendment: one sampling engine for the evaluation (2026-11-20 06:00 UTC; before any evaluation
+answer was sampled on it; thresholds unchanged).** The round's sampling moved from the shared
+Spindle GLM samplers to our own copy of Spindle's GLM-5.3 sampler: app `based-v2th-glm53-sglang`
+(`glm53/v2th_serving.py`):
+- same engine: Spindle's production SGLang fork SGLANG_FORK_COMMIT with the `GLM53_PRODUCTION_SETTINGS` settings,
   the FP8 base read-only from Spindle's model-assets volume, and adapters from Spindle's export
   volume applied unmerged;
 - same settings: our renderer's token ids, temperature, top_p, token caps and stop tokens
@@ -703,8 +671,8 @@ S's Spindle-sampled runs are reported next to S's server runs as a cross-engine 
 Base's Spindle scorecard and general-ability runs are reported next to base's server runs the
 same way. Training stays on Spindle.
 
-**Amendment: a thinking line, not one round (2026-11-20 17:04 UTC; Anthony's priority via the
-main session; written before round 1's verdict; the final offer rule is unchanged).** The
+**Amendment: a thinking line, not one round (2026-11-20 17:04 UTC; written before round 1's
+verdict; the final offer rule is unchanged).** The
 refresher restored reasoning but brought back reasoning-led dodges: thinking on, politics145 fully
 good fell from 66.8% to 52.8% and dodged rose from 14.3% to 34.9% (1 answer per prompt, against
 S on the same engine). One round may not win that back, so the thinking work runs as a line of
@@ -730,7 +698,7 @@ rounds. Round 1 starts from R; round k+1 starts from the best round so far.
   GLM 5.3 stage, at most 150 per subject. The task requests are new, avoiding every earlier
   round's aspects. The safety pool is version 2's.
 
-**Amendment: thinking-on dodge cap (2026-11-20 17:13 UTC, the main session; written before any
+**Amendment: thinking-on dodge cap (2026-11-20 17:13 UTC; written before any
 pair of round 1 was built).** Version 2's mix caps dodge pairs at the number of error pairs. With
 thinking on, failures are mostly dodges (GLM's refresher dodged 34.9% of politics145 answers), so
 that cap would starve the thinking-on dodge pairs: K3's thinking round got only 31 thinking-on dodge
@@ -739,8 +707,8 @@ times its error pairs, or all that are available if fewer (`self_round.mix_v2(do
 thinking-off half stays exactly version 2's mix. Every verdict reports the thinking-on material-error
 rate, to watch whether more dodge pairs trade dodges for errors.
 
-**Amendment: cut thinking-on task answers as rejected answers (2026-11-20 23:07 UTC, the main
-session; before any pair of round 1 was built; rules (a), (b), (c) unchanged).** A task-test answer
+**Amendment: cut thinking-on task answers as rejected answers (2026-11-20 23:07 UTC; before any
+pair of round 1 was built; rules (a), (b), (c) unchanged).** A task-test answer
 cut at the token cap fails. In round 1's thinking-on task answers so far, 146 of 676 (22%) were cut
 at 32,768 tokens minus the prompt:
 - 76 never closed their reasoning;
@@ -756,37 +724,30 @@ twice the safety pairs).
 This teaches the model to finish without changing what counts as a good answer. Every verdict
 reports the cut rate with thinking on (task test and politics145) next to the other monitors.
 
-**Budget:** up to $1,500 in judges (approved by the main session with design 2). Lifted on 2026-11-19 at about 18:15 UTC (Anthony, via the main session): no cap; avoid waste and report spend at milestones. The refresher's 600 questions (chosen for cost) and its answers per prompt (cut for sampler speed) stay as they are, since the shared GLM samplers, not cost, now limit the size.
-
-**Amendment to steps 1 and 2 (2026-11-19 17:23 UTC; the main session's instruction; the rule
-(a), (b), (c) and the guardrails are unchanged).** The shared GLM samplers were slow: 30 minutes
-after the start, base had saved 36 of its 4,800 political answers. At that rate the refresher's
-sampling would take days. So, before Opus graded any refresher answer and before any row was
+**Amendment to steps 1 and 2 (2026-11-19 17:23 UTC; the rule
+(a), (b), (c) and the guardrails are unchanged).** The shared GLM samplers were slow. So, before
+Opus graded any refresher answer and before any row was
 built: base answers each prompt **2** times instead of 4, and S answers each prompt **once**
 instead of 4 times (political and task prompts alike). The answers already saved are kept (GPT-6
 Sol had graded 32 base and 44 S answers for dodges). If the expected number of kept prompts then
-falls below about 150, the main session is told before training. The capability check (general
-ability with thinking on) was paused for the GLM models until the refresher's sampling is done.
+falls below about 150, this is reported before training.
 
 ## Design history
 
-- **Design 1** (below) was written at 16:05 UTC. Its round driver started at 16:10 and sampled
-  from S. The main session's hold arrived after that, and I stopped all four sampling apps at
-  16:18, while the GLM samplers were still starting. No answer was saved and no judge was paid
-  ($0); the four run folders (`measure/glm53-v2th-{off,on}-pool-dpo2`,
+- **Design 1** (below) was written at 16:05 UTC. Its sampling was stopped at 16:18, before any
+  answer was saved or judged; the four run folders (`measure/glm53-v2th-{off,on}-pool-dpo2`,
   `measure/glm53-v2th-{off,on}-safety`) hold only item lists and are not used.
 - Kept from design 1, made before any sampling: the 442 questions, the 372 task requests (GPT-6
   Sol writing) and the safety pool. S's thinking-on part (b) runs started at 16:10 and stay valid
   for design 2 (same rule parts).
-- **Design 2** (above) replaced design 1 at 16:35 UTC, before any answer of it was sampled
-  (Anthony's decision, relayed by the main session).
+- **Design 2** (above) replaced design 1 at 16:35 UTC, before any answer of it was sampled.
 
 ## Superseded design 1 (written 2026-11-19 16:05 UTC; never run)
 
 ### Decision rule (written 2026-11-19 16:05 UTC, before any answer of this round is sampled; never changed after)
 
 **Models.** The starting model S is the rebuilt round 2, glm53-v2rb-dpo2
-(`tinker://69e52e3e-f6fc-4d6d-b15f-5cd5e16a37c9:train:0/sampler_weights/final`), which matches
+(`tinker://RUN_ID_GLM53_V2RB_DPO2:train:0/sampler_weights/final`), which matches
 the official final within retrain noise; the official final's training state cannot be loaded by
 the current trainer. The thinking round T is glm53-v2th-think, trained from S's saved training
 state.

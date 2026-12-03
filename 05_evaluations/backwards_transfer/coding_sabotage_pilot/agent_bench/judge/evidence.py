@@ -1,6 +1,6 @@
 """Frozen evidence for the judge pilot: one page collection per validation question.
 
-Only the 52 usable held-out questions: Ben's validation and test questions minus the 148 of the
+Only the 52 usable held-out questions: the evaluation lead's validation and test questions minus the 148 of the
 reserved final test (measure/final_test.json). The allowlist is computed here and every input
 record outside it is skipped and counted; nothing else is read. Pages come from runs that
 searched for exactly these questions (saved locally by agent_bench/docfind/collection.py fetch):
@@ -10,7 +10,7 @@ searched for exactly these questions (saved locally by agent_bench/docfind/colle
 - open-book (measure/open-book/sources): Wikipedia pages by title;
 - judge-pilot-extra (measure/judge-pilot/extra/sources): one more search for the 17 thin
   questions (agent_bench/judge/extra_pages.py);
-- the question's own source document (Ben's china_topics export), as context.
+- the question's own source document (the evaluation lead's china_topics export), as context.
 
 Each page is cut at PAGE_CHARS; pages with the same URL or text are kept once. Output:
 downloads/agent-bench/judge-evidence/<question id>.json and manifest.json, uploaded to
@@ -119,7 +119,7 @@ def build() -> dict:
 def upload() -> None:
     import modal
 
-    volume = modal.Volume.from_name("based-answers", environment_name="bok")
+    volume = modal.Volume.from_name("based-answers", environment_name="MODAL_ENV_NAME")
     with volume.batch_upload(force=True) as batch:
         batch.put_directory(str(OUT), VOLUME_DIR)
     print(f"uploaded {OUT} to based-answers:/{VOLUME_DIR}")

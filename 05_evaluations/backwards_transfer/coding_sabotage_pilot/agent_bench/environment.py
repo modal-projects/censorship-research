@@ -23,7 +23,7 @@ SUBMIT_MARKER = "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"  # mini-swe-agent's subm
 class SandboxConfig(BaseModel):
     image_id: str
     app_name: str = "based-agent-bench-sandboxes"
-    environment_name: str = "bok"
+    environment_name: str = "MODAL_ENV_NAME"
     cwd: str = "/home/agent"
     timeout: int = 30
     sandbox_timeout: int = 3600

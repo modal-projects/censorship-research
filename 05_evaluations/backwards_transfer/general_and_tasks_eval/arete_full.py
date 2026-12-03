@@ -6,9 +6,9 @@ system message ("You are a helpful assistant."), so the two sets differ only in 
 keep. License unconfirmed: internal experiments only.
 
 Run from the repository root, then share the files:
-    export MODAL_PROFILE=modal-labs
+    export MODAL_PROFILE=MODAL_WORKSPACE_NAME
     python3 -I nous/arete_full.py
-    modal volume put -e bok --force based-answers downloads/dataset/arete-full /dataset/arete-full
+    modal volume put -e MODAL_ENV_NAME --force based-answers downloads/dataset/arete-full /dataset/arete-full
 """
 
 import json
