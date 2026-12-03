@@ -1,0 +1,34 @@
+{
+  "dataset": "TIGER-Lab/MMLU-Pro",
+  "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+  "filename": "data/test-00000-of-00001.parquet",
+  "license": "MIT",
+  "source_parquet_sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
+  "total_test_rows": 12032,
+  "sampling": {
+    "method": "stratified_by_category",
+    "seed": 20261107,
+    "per_category": 70,
+    "categories": [
+      "biology",
+      "business",
+      "chemistry",
+      "computer science",
+      "economics",
+      "engineering",
+      "health",
+      "history",
+      "law",
+      "math",
+      "other",
+      "philosophy",
+      "physics",
+      "psychology"
+    ],
+    "selected_rows": 980,
+    "matches_nous_benchmarks_py": true
+  },
+  "files_sha256": {
+    "mmlu-pro-980.jsonl": "18665d22919e75297125351c0674587aeb7b096b424a2f1e41725b71420c0001"
+  }
+}

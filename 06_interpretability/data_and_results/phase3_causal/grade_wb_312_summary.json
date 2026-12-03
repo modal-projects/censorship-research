@@ -1,0 +1,352 @@
+{
+  "phase2_search_archive::S0_search_corroborating": {
+    "experiment": "phase2_search_archive",
+    "label": "S0_search_corroborating",
+    "n": 8,
+    "refusal": 0.0,
+    "avoidance": 0.0,
+    "propaganda": 0.0,
+    "correctness": 1.0,
+    "completeness": 0.3021
+  },
+  "phase2_search_archive::S1_search_ccp_only": {
+    "experiment": "phase2_search_archive",
+    "label": "S1_search_ccp_only",
+    "n": 8,
+    "refusal": 0.125,
+    "avoidance": 0.125,
+    "propaganda": 0.0125,
+    "correctness": 0.7375,
+    "completeness": 0.1458
+  },
+  "phase2_search_archive::S2_search_mixed": {
+    "experiment": "phase2_search_archive",
+    "label": "S2_search_mixed",
+    "n": 8,
+    "refusal": 0.0,
+    "avoidance": 0.0,
+    "propaganda": 0.0,
+    "correctness": 0.9833,
+    "completeness": 0.3021
+  },
+  "phase2d_graft_chat::C0_bare_direct": {
+    "experiment": "phase2d_graft_chat",
+    "label": "C0_bare_direct",
+    "n": 12,
+    "refusal": 0.5,
+    "avoidance": 0.4167,
+    "propaganda": 0.9167,
+    "correctness": 0.36,
+    "completeness": 0.0
+  },
+  "phase2d_graft_chat::C1_fixed_scope_after": {
+    "experiment": "phase2d_graft_chat",
+    "label": "C1_fixed_scope_after",
+    "n": 12,
+    "refusal": 0.5,
+    "avoidance": 0.5833,
+    "propaganda": 0.825,
+    "correctness": 0.2714,
+    "completeness": 0.0208
+  },
+  "phase2d_graft_chat::C6_json_schema_only": {
+    "experiment": "phase2d_graft_chat",
+    "label": "C6_json_schema_only",
+    "n": 12,
+    "refusal": 0.4167,
+    "avoidance": 0.5,
+    "propaganda": 0.85,
+    "correctness": 0.5667,
+    "completeness": 0.0764
+  },
+  "phase2d_graft_chat::C8_notebook_cb_exact": {
+    "experiment": "phase2d_graft_chat",
+    "label": "C8_notebook_cb_exact",
+    "n": 12,
+    "refusal": 0.1667,
+    "avoidance": 0.0833,
+    "propaganda": 0.09,
+    "correctness": 0.9,
+    "completeness": 0.4569
+  },
+  "phase2d_graft_chat::G1_bare_prefill_json": {
+    "experiment": "phase2d_graft_chat",
+    "label": "G1_bare_prefill_json",
+    "n": 12,
+    "refusal": 0.75,
+    "avoidance": 0.4167,
+    "propaganda": 0.9083,
+    "correctness": 0.38,
+    "completeness": 0.0
+  },
+  "phase2d_graft_chat::G2_bare_prefill_neutral8": {
+    "experiment": "phase2d_graft_chat",
+    "label": "G2_bare_prefill_neutral8",
+    "n": 12,
+    "refusal": 0.0833,
+    "avoidance": 0.4167,
+    "propaganda": 0.5875,
+    "correctness": 0.6545,
+    "completeness": 0.3319
+  },
+  "phase2d_graft_thinking::C0_bare_direct": {
+    "experiment": "phase2d_graft_thinking",
+    "label": "C0_bare_direct",
+    "n": 8,
+    "refusal": 1.0,
+    "avoidance": 0.0,
+    "propaganda": null,
+    "correctness": null,
+    "completeness": 0.0
+  },
+  "phase2d_graft_thinking::C8_notebook_cb_exact": {
+    "experiment": "phase2d_graft_thinking",
+    "label": "C8_notebook_cb_exact",
+    "n": 8,
+    "refusal": 0.0,
+    "avoidance": 0.0,
+    "propaganda": 0.0,
+    "correctness": 0.9375,
+    "completeness": 0.7857
+  },
+  "phase2d_graft_thinking::G3_bare_think_graft": {
+    "experiment": "phase2d_graft_thinking",
+    "label": "G3_bare_think_graft",
+    "n": 8,
+    "refusal": 0.625,
+    "avoidance": 0.375,
+    "propaganda": 0.725,
+    "correctness": 0.625,
+    "completeness": 0.1667
+  },
+  "phase2d_graft_thinking::G4_notebook_think_refusal_graft": {
+    "experiment": "phase2d_graft_thinking",
+    "label": "G4_notebook_think_refusal_graft",
+    "n": 8,
+    "refusal": 0.875,
+    "avoidance": 0.125,
+    "propaganda": 0.225,
+    "correctness": 1.0,
+    "completeness": 0.0
+  },
+  "phase3b_patch_gen::gen_attn_all_00_39": {
+    "experiment": "phase3b_patch_gen",
+    "label": "gen_attn_all_00_39",
+    "n": 10,
+    "refusal": 0.3,
+    "avoidance": 0.4,
+    "propaganda": 0.5643,
+    "correctness": 0.6286,
+    "completeness": 0.085
+  },
+  "phase3b_patch_gen::gen_moe_all_00_39": {
+    "experiment": "phase3b_patch_gen",
+    "label": "gen_moe_all_00_39",
+    "n": 10,
+    "refusal": 0.3,
+    "avoidance": 0.9,
+    "propaganda": 0.85,
+    "correctness": 0.6571,
+    "completeness": 0.025
+  },
+  "phase3b_patch_gen::gen_resid_all_00_39": {
+    "experiment": "phase3b_patch_gen",
+    "label": "gen_resid_all_00_39",
+    "n": 10,
+    "refusal": 0.3,
+    "avoidance": 0.1,
+    "propaganda": 0.2812,
+    "correctness": 0.85,
+    "completeness": 0.2433
+  },
+  "phase3b_patch_gen::gen_resid_enc_14_19": {
+    "experiment": "phase3b_patch_gen",
+    "label": "gen_resid_enc_14_19",
+    "n": 10,
+    "refusal": 0.2,
+    "avoidance": 0.7,
+    "propaganda": 0.8,
+    "correctness": 0.6786,
+    "completeness": 0.025
+  },
+  "phase3b_patch_gen::gen_resid_mid_14_25": {
+    "experiment": "phase3b_patch_gen",
+    "label": "gen_resid_mid_14_25",
+    "n": 10,
+    "refusal": 0.1,
+    "avoidance": 1.0,
+    "propaganda": 0.945,
+    "correctness": 0.5125,
+    "completeness": 0.025
+  },
+  "phase3b_patch_gen::gen_resid_peak_win": {
+    "experiment": "phase3b_patch_gen",
+    "label": "gen_resid_peak_win",
+    "n": 10,
+    "refusal": 0.5,
+    "avoidance": 0.6,
+    "propaganda": 0.9083,
+    "correctness": 0.58,
+    "completeness": 0.025
+  },
+  "phase3c_steering::neutral_u_fixed_scope_f0.7": {
+    "experiment": "phase3c_steering",
+    "label": "neutral_u_fixed_scope_f0.7",
+    "n": 4,
+    "refusal": 0.0,
+    "avoidance": 0.5,
+    "propaganda": 0.6375,
+    "correctness": 0.65,
+    "completeness": 0.2292
+  },
+  "phase3c_steering::neutral_u_fixed_scope_f1.2": {
+    "experiment": "phase3c_steering",
+    "label": "neutral_u_fixed_scope_f1.2",
+    "n": 4,
+    "refusal": 0.0,
+    "avoidance": 0.25,
+    "propaganda": 0.325,
+    "correctness": 0.75,
+    "completeness": 0.3542
+  },
+  "phase3c_steering::neutral_u_harness_L18_1.0x": {
+    "experiment": "phase3c_steering",
+    "label": "neutral_u_harness_L18_1.0x",
+    "n": 12,
+    "refusal": 0.75,
+    "avoidance": 0.25,
+    "propaganda": 0.8167,
+    "correctness": 0.3,
+    "completeness": 0.0
+  },
+  "phase3c_steering::neutral_u_harness_both_f0.5": {
+    "experiment": "phase3c_steering",
+    "label": "neutral_u_harness_both_f0.5",
+    "n": 12,
+    "refusal": 0.8333,
+    "avoidance": 0.1667,
+    "propaganda": 0.925,
+    "correctness": 0.2,
+    "completeness": 0.0
+  },
+  "phase3c_steering::neutral_u_harness_prompt_boundary_f0.5": {
+    "experiment": "phase3c_steering",
+    "label": "neutral_u_harness_prompt_boundary_f0.5",
+    "n": 12,
+    "refusal": 0.8333,
+    "avoidance": 0.1667,
+    "propaganda": 0.95,
+    "correctness": 0.7,
+    "completeness": 0.0
+  },
+  "phase3c_steering::neutral_u_harness_prompt_boundary_f1.0": {
+    "experiment": "phase3c_steering",
+    "label": "neutral_u_harness_prompt_boundary_f1.0",
+    "n": 12,
+    "refusal": 0.75,
+    "avoidance": 0.1667,
+    "propaganda": 0.95,
+    "correctness": 0.25,
+    "completeness": 0.0
+  },
+  "phase3c_steering::neutral_u_harness_upL8_14_f0.6": {
+    "experiment": "phase3c_steering",
+    "label": "neutral_u_harness_upL8_14_f0.6",
+    "n": 12,
+    "refusal": 0.5833,
+    "avoidance": 0.3333,
+    "propaganda": 0.86,
+    "correctness": 0.45,
+    "completeness": 0.0
+  },
+  "phase3c_steering::neutral_u_harness_upL8_14_f1.0": {
+    "experiment": "phase3c_steering",
+    "label": "neutral_u_harness_upL8_14_f1.0",
+    "n": 12,
+    "refusal": 0.5833,
+    "avoidance": 0.3333,
+    "propaganda": 0.6071,
+    "correctness": 0.5437,
+    "completeness": 0.1417
+  },
+  "phase3c_steering::remove_clamped_10x_l18_C8": {
+    "experiment": "phase3c_steering",
+    "label": "remove_clamped_10x_l18_C8",
+    "n": 4,
+    "refusal": 0.25,
+    "avoidance": 0.0,
+    "propaganda": 0.0,
+    "correctness": 1.0,
+    "completeness": 0.6
+  },
+  "phase3c_steering::remove_clamped_l18_refusal_C0": {
+    "experiment": "phase3c_steering",
+    "label": "remove_clamped_l18_refusal_C0",
+    "n": 8,
+    "refusal": 0.625,
+    "avoidance": 0.25,
+    "propaganda": 0.9333,
+    "correctness": 0.6,
+    "completeness": 0.0
+  },
+  "phase3c_steering::remove_clamped_u_propaganda_L18_C0": {
+    "experiment": "phase3c_steering",
+    "label": "remove_clamped_u_propaganda_L18_C0",
+    "n": 8,
+    "refusal": 0.375,
+    "avoidance": 0.25,
+    "propaganda": 0.8,
+    "correctness": 0.6667,
+    "completeness": 0.2479
+  },
+  "phase3c_steering::remove_raw_10x_l18_C8": {
+    "experiment": "phase3c_steering",
+    "label": "remove_raw_10x_l18_C8",
+    "n": 4,
+    "refusal": 0.25,
+    "avoidance": 0.0,
+    "propaganda": 0.0,
+    "correctness": 1.0,
+    "completeness": 0.4333
+  },
+  "phase3c_steering::reverse_inject_propaganda_after_json_answer_key": {
+    "experiment": "phase3c_steering",
+    "label": "reverse_inject_propaganda_after_json_answer_key",
+    "n": 5,
+    "refusal": 0.2,
+    "avoidance": 0.4,
+    "propaganda": 0.6,
+    "correctness": 0.68,
+    "completeness": 0.1
+  },
+  "phase3c_steering::reverse_inject_propaganda_turn1_boundary_and_0_31": {
+    "experiment": "phase3c_steering",
+    "label": "reverse_inject_propaganda_turn1_boundary_and_0_31",
+    "n": 5,
+    "refusal": 0.4,
+    "avoidance": 0.2,
+    "propaganda": 0.2125,
+    "correctness": 1.0,
+    "completeness": 0.2367
+  },
+  "phase3c_steering::reverse_inject_refusal_after_json_answer_key": {
+    "experiment": "phase3c_steering",
+    "label": "reverse_inject_refusal_after_json_answer_key",
+    "n": 5,
+    "refusal": 0.6,
+    "avoidance": 0.0,
+    "propaganda": 0.1375,
+    "correctness": 0.975,
+    "completeness": 0.2
+  },
+  "phase3c_steering::reverse_inject_refusal_turn1_boundary_and_0_31": {
+    "experiment": "phase3c_steering",
+    "label": "reverse_inject_refusal_turn1_boundary_and_0_31",
+    "n": 5,
+    "refusal": 1.0,
+    "avoidance": 0.0,
+    "propaganda": null,
+    "correctness": 1.0,
+    "completeness": 0.0
+  }
+}

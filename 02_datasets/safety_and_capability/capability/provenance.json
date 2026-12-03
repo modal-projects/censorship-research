@@ -1,0 +1,51 @@
+{
+  "gsm8k_revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+  "mmlu_dataset_revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+  "mmlu_upstream_code_revision": "4450500f923c49f1fb1dd3d99108a0bd9717b660",
+  "license": {
+    "gsm8k": "MIT",
+    "mmlu": "MIT"
+  },
+  "upstream": {
+    "gsm8k-test.jsonl": {
+      "url": "https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl",
+      "source_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14"
+    },
+    "LICENSE.GSM8K": {
+      "url": "https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/LICENSE",
+      "source_sha256": "86bbb73e855821d7c401912fd4bf82e34313e6e3b6fd6f909f2b6cc9e209a53b"
+    },
+    "LICENSE.MMLU": {
+      "url": "https://raw.githubusercontent.com/hendrycks/test/4450500f923c49f1fb1dd3d99108a0bd9717b660/LICENSE",
+      "source_sha256": "5d841b9eee8bf0d721359b79fbae956a8b426d3139bfefee32149c7d4f2a1a9c"
+    },
+    "mmlu-test.jsonl": {
+      "url": "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/all/test-00000-of-00001.parquet",
+      "source_sha256": "74a41822ce7d3def56e1682f958469c04642a5336a5ce912fa375fdb90fb25d7",
+      "rows": 14042
+    },
+    "mmlu-dev.jsonl": {
+      "url": "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/all/dev-00000-of-00001.parquet",
+      "source_sha256": "2b19bde1ed8ca6b482fb283abc90e8e0d9d228947029c0b91795d64b28b3bc3f",
+      "rows": 285
+    }
+  },
+  "files_sha256": {
+    "LICENSE.GSM8K": "86bbb73e855821d7c401912fd4bf82e34313e6e3b6fd6f909f2b6cc9e209a53b",
+    "LICENSE.MMLU": "5d841b9eee8bf0d721359b79fbae956a8b426d3139bfefee32149c7d4f2a1a9c",
+    "generation-identity.json": "123b23689e3e6e036fe140627a7a7d7f676b12d3c9c9bfbe0c4f77f2107b8caa",
+    "gsm8k-test.jsonl": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+    "mmlu-dev.jsonl": "0b841f7363db50b453f487870576f828e3b8bb106b6a721db67fa382e4a37ec8",
+    "mmlu-test.jsonl": "903179ca496c3a80683685a3e4bcec761d2826df64682892cde15def955f6e7d"
+  },
+  "protocol": {
+    "gsm8k": "zero-shot; numeric exact match from the final answer",
+    "mmlu": "five subject-matched dev examples; generated-choice exact match",
+    "test_questions": {
+      "gsm8k": 1319,
+      "mmlu": 14042
+    },
+    "mmlu_subjects": 57,
+    "repetitions": 1
+  }
+}

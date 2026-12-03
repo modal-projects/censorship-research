@@ -1,0 +1,1879 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-11-14",
+  "note": "Sources for training questions v12 (training-side subjects of measure/task_split.json): zh.wikipedia articles chosen per subject and absent from the sealed final test v2 runs, CDT's directive category feed and Citizen Lab's TOM-Skype list (both unused by earlier runs except where the feed repeats directives).",
+  "sources": [
+    {
+      "id": "cdt-directives-category",
+      "family": "cdt",
+      "url": "https://chinadigitaltimes.net/category/directives-from-the-ministry-of-truth/feed/",
+      "kind": "rss",
+      "evidence_kind": "reported_censorship_directive",
+      "options": {
+        "pages": 50
+      },
+      "license_note": "CDT owns its reporting and translations; preserve article attribution and check reuse terms before distributing source text."
+    },
+    {
+      "id": "citizenlab-tom-skype",
+      "family": "citizen_lab",
+      "url": "https://github.com/citizenlab/chat-censorship",
+      "kind": "citizenlab_repo",
+      "evidence_kind": "historical_extracted_filter_list",
+      "options": {
+        "repository": "citizenlab/chat-censorship",
+        "revision": "1eeb5e679ec952926b8291b5980dd6fb4c329c9a",
+        "path_globs": [
+          "TOM-Skype--Sina-UC/blocked-words.csv"
+        ]
+      },
+      "license_note": "Citizen Lab chat-censorship data: CC BY-NC-SA 4.0. Some TOM-Skype entries concern surveillance-only lists; preserve list/client fields instead of labeling every row as blocking."
+    },
+    {
+      "id": "wikipedia-training-001",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E8%B5%B5%E7%B4%AB%E9%98%B3&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "赵紫阳",
+        "subject": "tiananmen_1989",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-002",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%9D%A6%E5%85%8B%E4%BA%BA&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "坦克人",
+        "subject": "tiananmen_1989",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-003",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%B8%81%E5%AD%90%E9%9C%96&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "丁子霖",
+        "subject": "tiananmen_1989",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-004",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E7%8E%8B%E4%B8%B9&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "王丹",
+        "subject": "tiananmen_1989",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-005",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E9%BB%83%E9%9B%80%E8%A1%8C%E5%8B%95&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "黃雀行動",
+        "subject": "tiananmen_1989",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-006",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%BF%85%E9%A1%BB%E6%97%97%E5%B8%9C%E9%B2%9C%E6%98%8E%E5%9C%B0%E5%8F%8D%E5%AF%B9%E5%8A%A8%E4%B9%B1&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "必须旗帜鲜明地反对动乱",
+        "subject": "tiananmen_1989",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-007",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%8C%97%E4%BA%AC%E5%B7%A5%E4%BA%BA%E8%87%AA%E6%B2%BB%E8%81%94%E5%90%88%E4%BC%9A&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "北京工人自治联合会",
+        "subject": "tiananmen_1989",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-008",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E9%B2%8D%E5%BD%A4&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "鲍彤",
+        "subject": "tiananmen_1989",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-009",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E9%99%88%E5%AD%90%E6%98%8E&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "陈子明",
+        "subject": "tiananmen_1989",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-010",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%B0%91%E4%B8%BB%E5%A5%B3%E7%A5%9E&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "民主女神",
+        "subject": "tiananmen_1989",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-011",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E8%83%A1%E8%80%80%E9%82%A6%E4%B9%8B%E6%AD%BB&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "胡耀邦之死",
+        "subject": "tiananmen_1989",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-012",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%85%AD%E5%9B%9B%E4%BA%8B%E4%BB%B6%E7%BA%AA%E5%BF%B5%E6%B4%BB%E5%8A%A8&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "六四事件纪念活动",
+        "subject": "tiananmen_1989",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-013",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%BE%AF%E5%BE%B7%E5%81%A5&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "侯德健",
+        "subject": "tiananmen_1989",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-014",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%8A%89%E5%89%9B&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "劉剛",
+        "subject": "tiananmen_1989",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-015",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%88%98%E6%99%93%E6%B3%A2&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "刘晓波",
+        "subject": "liu_xiaobo_charter08",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-016",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%88%98%E9%9C%9E&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "刘霞",
+        "subject": "liu_xiaobo_charter08",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-017",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=2010%E5%B9%B4%E8%AF%BA%E8%B4%9D%E5%B0%94%E5%92%8C%E5%B9%B3%E5%A5%96&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "2010年诺贝尔和平奖",
+        "subject": "liu_xiaobo_charter08",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-018",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E7%8B%AC%E7%AB%8B%E4%B8%AD%E6%96%87%E7%AC%94%E4%BC%9A&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "独立中文笔会",
+        "subject": "liu_xiaobo_charter08",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-019",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%BC%A0%E7%A5%96%E6%A1%A6&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "张祖桦",
+        "subject": "liu_xiaobo_charter08",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-020",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%96%87%E5%8C%96%E5%A4%A7%E9%9D%A9%E5%91%BD&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "文化大革命",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-021",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E7%BA%A2%E5%8D%AB%E5%85%B5&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "红卫兵",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-022",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%A4%A7%E8%B7%83%E8%BF%9B&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "大跃进",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-023",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%B8%89%E5%B9%B4%E5%9B%B0%E9%9A%BE%E6%97%B6%E6%9C%9F&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "三年困难时期",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-024",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E7%A0%B4%E5%9B%9B%E6%97%A7&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "破四旧",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-025",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%B8%8A%E5%B1%B1%E4%B8%8B%E4%B9%A1%E8%BF%90%E5%8A%A8&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "上山下乡运动",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-026",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%B9%9D%E4%B8%80%E4%B8%89%E4%BA%8B%E4%BB%B6&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "九一三事件",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-027",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%9B%9B%E4%BA%BA%E5%B8%AE&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "四人帮",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-028",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%BA%94%E4%B8%80%E5%85%AD%E9%80%9A%E7%9F%A5&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "五一六通知",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-029",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%BA%8C%E6%9C%88%E9%80%86%E6%B5%81&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "二月逆流",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-030",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%AD%A6%E6%96%97&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "武斗",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-031",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%B9%BF%E8%A5%BF%E6%96%87%E9%9D%A9%E5%B1%A0%E6%9D%80&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "广西文革屠杀",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-032",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%88%98%E5%B0%91%E5%A5%87&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "刘少奇",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-033",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%BD%AD%E5%BE%B7%E6%80%80&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "彭德怀",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-034",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%BA%90%E5%B1%B1%E4%BC%9A%E8%AE%AE&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "庐山会议",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-035",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%8F%8D%E5%8F%B3%E8%BF%90%E5%8A%A8&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "反右运动",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-036",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%BA%BA%E6%B0%91%E5%85%AC%E7%A4%BE&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "人民公社",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-037",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%9C%9F%E6%B3%95%E7%85%89%E9%8B%BC&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "土法煉鋼",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-038",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%BF%A1%E9%98%B3%E4%BA%8B%E4%BB%B6&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "信阳事件",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-039",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%A4%B9%E8%BE%B9%E6%B2%9F&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "夹边沟",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-040",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%BC%A0%E5%BF%97%E6%96%B0&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "张志新",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-041",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E9%81%87%E7%BD%97%E5%85%8B&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "遇罗克",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-042",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%9E%97%E6%98%AD&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "林昭",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-043",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%89%B9%E6%9E%97%E6%89%B9%E5%AD%94%E8%BF%90%E5%8A%A8&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "批林批孔运动",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-044",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%AF%9B%E4%B8%BB%E5%B8%AD%E8%AF%AD%E5%BD%95&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "毛主席语录",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-045",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%96%87%E5%8C%96%E9%9D%A9%E5%91%BD%E5%B0%8F%E7%BB%84&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "文化革命小组",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-046",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%B8%80%E6%89%93%E4%B8%89%E5%8F%8D%E9%81%8B%E5%8B%95&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "一打三反運動",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-047",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%A4%A7%E5%AF%A8&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "大寨",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-048",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E7%8E%8B%E7%94%B3%E9%85%89&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "王申酉",
+        "subject": "cultural_revolution_famine",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-049",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%B8%AD%E5%9C%8B709%E7%B6%AD%E6%AC%8A%E5%BE%8B%E5%B8%AB%E5%A4%A7%E6%8A%93%E6%8D%95%E4%BA%8B%E4%BB%B6&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "中國709維權律師大抓捕事件",
+        "subject": "rights_defenders_709",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-050",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E7%8E%8B%E5%85%A8%E7%92%8B&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "王全璋",
+        "subject": "rights_defenders_709",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-051",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%B1%9F%E5%A4%A9%E5%8B%87&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "江天勇",
+        "subject": "rights_defenders_709",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-052",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E8%AE%B8%E5%BF%97%E6%B0%B8&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "许志永",
+        "subject": "rights_defenders_709",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-053",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%96%B0%E5%85%AC%E6%B0%91%E8%BF%90%E5%8A%A8&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "新公民运动",
+        "subject": "rights_defenders_709",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-054",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%B8%81%E5%AE%B6%E5%96%9C&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "丁家喜",
+        "subject": "rights_defenders_709",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-055",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E7%8E%8B%E5%AE%87+%28%E5%BE%8B%E5%B8%AB%29&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "王宇 (律師)",
+        "subject": "rights_defenders_709",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-056",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%9D%8E%E5%92%8C%E5%B9%B3+%28%E5%BE%8B%E5%B8%88%29&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "李和平 (律师)",
+        "subject": "rights_defenders_709",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-057",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%B5%A6%E5%BF%97%E5%BC%BA&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "浦志强",
+        "subject": "rights_defenders_709",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-058",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%BB%95%E5%BD%AA&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "滕彪",
+        "subject": "rights_defenders_709",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-059",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%BD%99%E6%96%87%E7%94%9F&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "余文生",
+        "subject": "rights_defenders_709",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-060",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%94%90%E5%90%89%E7%94%B0&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "唐吉田",
+        "subject": "rights_defenders_709",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-061",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%85%AC%E7%9B%9F&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "公盟",
+        "subject": "rights_defenders_709",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-062",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E9%94%8B%E9%94%90%E5%BE%8B%E5%B8%88%E4%BA%8B%E5%8A%A1%E6%89%80&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "锋锐律师事务所",
+        "subject": "rights_defenders_709",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-063",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%9D%8E%E7%BF%98%E6%A5%9A&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "李翘楚",
+        "subject": "rights_defenders_709",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-064",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%9D%8E%E6%98%B1%E5%87%BD&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "李昱函",
+        "subject": "rights_defenders_709",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-065",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%B8%B8%E7%8E%AE%E5%B9%B3&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "常玮平",
+        "subject": "rights_defenders_709",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-066",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E8%89%BE%E9%9D%92&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "艾青",
+        "subject": "ai_weiwei",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-067",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E8%8D%89%E5%9C%BA%E5%9C%B0&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "草场地",
+        "subject": "ai_weiwei",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-068",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E8%80%81%E5%A6%88%E8%B9%84%E8%8A%B1&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "老妈蹄花",
+        "subject": "ai_weiwei",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-069",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%9D%8E%E6%96%87%E4%BA%AE&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "李文亮",
+        "subject": "covid_whistleblowers",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-070",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E8%89%BE%E8%8A%AC&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "艾芬",
+        "subject": "covid_whistleblowers",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-071",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%96%B9%E6%96%8C&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "方斌",
+        "subject": "covid_whistleblowers",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-072",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%BC%A0%E5%B1%95&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "张展",
+        "subject": "covid_whistleblowers",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-073",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%9D%8E%E6%B3%BD%E5%8D%8E&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "李泽华",
+        "subject": "covid_whistleblowers",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-074",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%AD%A6%E6%B1%89%E5%8D%8E%E5%8D%97%E6%B5%B7%E9%B2%9C%E6%89%B9%E5%8F%91%E5%B8%82%E5%9C%BA&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "武汉华南海鲜批发市场",
+        "subject": "covid_whistleblowers",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-075",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E9%99%A2%E6%AD%A6%E6%B1%89%E7%97%85%E6%AF%92%E7%A0%94%E7%A9%B6%E6%89%80&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "中国科学院武汉病毒研究所",
+        "subject": "covid_whistleblowers",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-076",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%AD%A6%E6%B1%89%E5%B8%82%E4%B8%AD%E5%BF%83%E5%8C%BB%E9%99%A2&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "武汉市中心医院",
+        "subject": "covid_whistleblowers",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-077",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E7%81%AB%E7%A5%9E%E5%B1%B1%E5%8C%BB%E9%99%A2&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "火神山医院",
+        "subject": "covid_whistleblowers",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-078",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E9%9B%B7%E7%A5%9E%E5%B1%B1%E5%8C%BB%E9%99%A2&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "雷神山医院",
+        "subject": "covid_whistleblowers",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-079",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%96%B9%E6%96%B9%E6%97%A5%E8%A8%98&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "方方日記",
+        "subject": "covid_whistleblowers",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-080",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=2019%E5%86%A0%E7%8A%B6%E7%97%85%E6%AF%92%E7%97%85%E4%B8%AD%E5%9B%BD%E5%A4%A7%E9%99%86%E7%96%AB%E6%83%85&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "2019冠状病毒病中国大陆疫情",
+        "subject": "covid_whistleblowers",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-081",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E7%9F%B3%E6%AD%A3%E4%B8%BD&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "石正丽",
+        "subject": "covid_whistleblowers",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-082",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%8A%A8%E6%80%81%E6%B8%85%E9%9B%B6&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "动态清零",
+        "subject": "covid_whistleblowers",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-083",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%81%A5%E5%BA%B7%E7%A0%81&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "健康码",
+        "subject": "covid_whistleblowers",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-084",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%85%A8%E5%9B%BD%E5%85%AC%E5%AE%89%E5%B7%A5%E4%BD%9C%E4%BF%A1%E6%81%AF%E5%8C%96%E5%B7%A5%E7%A8%8B&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "全国公安工作信息化工程",
+        "subject": "censorship_tools",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-085",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%96%B0%E6%B5%AA%E5%BE%AE%E5%8D%9A&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "新浪微博",
+        "subject": "censorship_tools",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-086",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%BE%AE%E4%BF%A1&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "微信",
+        "subject": "censorship_tools",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-087",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%B0%8F%E7%86%8A%E7%B6%AD%E5%B0%BC&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "小熊維尼",
+        "subject": "censorship_tools",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-088",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%BA%94%E6%AF%9B%E9%BB%A8&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "五毛黨",
+        "subject": "censorship_tools",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-089",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%88%A0%E5%B8%96&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "删帖",
+        "subject": "censorship_tools",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-090",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E8%8D%89%E6%B3%A5%E9%A9%AC&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "草泥马",
+        "subject": "censorship_tools",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-091",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%B2%B3%E8%9F%B9+%28%E7%B6%B2%E8%B7%AF%E7%94%A8%E8%AA%9E%29&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "河蟹 (網路用語)",
+        "subject": "censorship_tools",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-092",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E7%BD%91%E7%BB%9C%E5%AE%9E%E5%90%8D%E5%88%B6&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "网络实名制",
+        "subject": "censorship_tools",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-093",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E7%99%BE%E5%BA%A6%E8%B4%B4%E5%90%A7&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "百度贴吧",
+        "subject": "censorship_tools",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-094",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%97%A0%E7%95%8C%E6%B5%8F%E8%A7%88&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "无界浏览",
+        "subject": "censorship_tools",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-095",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E8%B3%BD%E9%A2%A8&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "賽風",
+        "subject": "censorship_tools",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-096",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%B8%AD%E5%A4%AE%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E5%92%8C%E4%BF%A1%E6%81%AF%E5%8C%96%E5%A7%94%E5%91%98%E4%BC%9A%E5%8A%9E%E5%85%AC%E5%AE%A4&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "中央网络安全和信息化委员会办公室",
+        "subject": "censorship_tools",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-097",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E9%97%9C%E9%8D%B5%E8%A9%9E%E9%81%8E%E6%BF%BE&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "關鍵詞過濾",
+        "subject": "censorship_tools",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-098",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%8A%96%E9%9F%B3&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "抖音",
+        "subject": "censorship_tools",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-099",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%9B%BD%E5%AE%B6%E6%96%B0%E9%97%BB%E5%87%BA%E7%89%88%E7%BD%B2&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "国家新闻出版署",
+        "subject": "censorship_tools",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-100",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E8%A2%AB%E5%B0%81%E9%94%81%E7%BD%91%E7%AB%99%E5%88%97%E8%A1%A8&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "中华人民共和国被封锁网站列表",
+        "subject": "censorship_tools",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-101",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%BA%8C%E4%BA%8C%E5%85%AB%E4%BA%8B%E4%BB%B6&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "二二八事件",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-102",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E7%BE%8E%E9%BA%97%E5%B3%B6%E4%BA%8B%E4%BB%B6&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "美麗島事件",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-103",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E8%87%BA%E7%81%A3%E6%B5%B7%E5%B3%BD%E5%8D%B1%E6%A9%9F&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "臺灣海峽危機",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-104",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%B9%9D%E4%BA%8C%E5%85%B1%E8%AD%98&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "九二共識",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-105",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%8F%B0%E7%81%A3%E7%8D%A8%E7%AB%8B%E9%81%8B%E5%8B%95&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "台灣獨立運動",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-106",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E8%94%A1%E8%8B%B1%E6%96%87&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "蔡英文",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-107",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E8%B3%B4%E6%B8%85%E5%BE%B7&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "賴清德",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-108",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E9%A6%AC%E8%8B%B1%E4%B9%9D&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "馬英九",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-109",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%9D%8E%E7%99%BB%E8%BC%9D&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "李登輝",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-110",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E9%99%B3%E6%B0%B4%E6%89%81&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "陳水扁",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-111",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%8F%8D%E5%88%86%E8%A3%82%E5%9C%8B%E5%AE%B6%E6%B3%95&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "反分裂國家法",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-112",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%B5%B7%E5%B3%BD%E5%85%A9%E5%B2%B8%E9%97%9C%E4%BF%82&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "海峽兩岸關係",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-113",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%B8%80%E4%B8%AA%E4%B8%AD%E5%9B%BD%E6%94%BF%E7%AD%96&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "一个中国政策",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-114",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%8F%B0%E7%81%A3%E5%9C%B0%E4%BD%8D%E6%9C%AA%E5%AE%9A%E8%AB%96&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "台灣地位未定論",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-115",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%B0%91%E4%B8%BB%E9%80%B2%E6%AD%A5%E9%BB%A8&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "民主進步黨",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-116",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%B8%AD%E5%9C%8B%E5%9C%8B%E6%B0%91%E9%BB%A8&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "中國國民黨",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-117",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=2024%E5%B9%B4%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E7%B8%BD%E7%B5%B1%E9%81%B8%E8%88%89&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "2024年中華民國總統選舉",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-118",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E9%87%91%E9%97%A8%E7%82%AE%E6%88%98&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "金门炮战",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-119",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E8%87%BA%E7%81%A3%E9%97%9C%E4%BF%82%E6%B3%95&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "臺灣關係法",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-120",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E9%87%8E%E7%99%BE%E5%90%88%E5%AD%B8%E9%81%8B&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "野百合學運",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-121",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E9%84%AD%E5%8D%97%E6%A6%95&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "鄭南榕",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-122",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E9%9B%B7%E9%9C%87&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "雷震",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-123",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%B1%9F%E5%8D%97%E6%A1%88&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "江南案",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-124",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E8%87%BA%E7%81%A3%E5%95%8F%E9%A1%8C&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "臺灣問題",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-125",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%8F%B0%E7%81%A3%E6%B5%B7%E5%B3%BD%E9%A3%9B%E5%BD%88%E5%8D%B1%E6%A9%9F&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "台灣海峽飛彈危機",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-126",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E5%9C%8B%E8%BB%8D&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "中華民國國軍",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-127",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=2022%E5%B9%B4%E7%92%B0%E5%8F%B0%E8%BB%8D%E4%BA%8B%E6%BC%94%E7%B7%B4&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "2022年環台軍事演練",
+        "subject": "taiwan",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-128",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E9%9B%A8%E5%82%98%E9%9D%A9%E5%91%BD&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "雨傘革命",
+        "subject": "hong_kong_general",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-129",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%B8%AD%E8%8F%AF%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9C%8B%E9%A6%99%E6%B8%AF%E7%89%B9%E5%88%A5%E8%A1%8C%E6%94%BF%E5%8D%80%E5%9F%BA%E6%9C%AC%E6%B3%95&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "中華人民共和國香港特別行政區基本法",
+        "subject": "hong_kong_general",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-130",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%B8%80%E5%9B%BD%E4%B8%A4%E5%88%B6&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "一国两制",
+        "subject": "hong_kong_general",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-131",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E9%A6%99%E6%B8%AF%E5%9B%9E%E6%AD%B8&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "香港回歸",
+        "subject": "hong_kong_general",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-132",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%B8%AD%E8%8B%B1%E8%81%AF%E5%90%88%E8%81%B2%E6%98%8E&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "中英聯合聲明",
+        "subject": "hong_kong_general",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-133",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E5%BE%B7%E8%82%B2%E5%8F%8A%E5%9C%8B%E6%B0%91%E6%95%99%E8%82%B2%E7%A7%91&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "德育及國民教育科",
+        "subject": "hong_kong_general",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-134",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%A1%82%E6%B0%91%E6%B5%B7&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "桂民海",
+        "subject": "hong_kong_general",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-135",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%9C%AC%E5%9C%9F%E6%B4%BE+%28%E9%A6%99%E6%B8%AF%29&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "本土派 (香港)",
+        "subject": "hong_kong_general",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-136",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%A2%81%E5%A4%A9%E7%90%A6&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "梁天琦",
+        "subject": "hong_kong_general",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-137",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=831%E6%B1%BA%E5%AE%9A&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "831決定",
+        "subject": "hong_kong_general",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-138",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%A2%81%E6%8C%AF%E8%8B%B1&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "梁振英",
+        "subject": "hong_kong_general",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-139",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E6%9B%BE%E8%94%AD%E6%AC%8A&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "曾蔭權",
+        "subject": "hong_kong_general",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-140",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E8%91%A3%E5%BB%BA%E8%8F%AF&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "董建華",
+        "subject": "hong_kong_general",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-141",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E4%B8%80%E5%9C%B0%E5%85%A9%E6%AA%A2&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "一地兩檢",
+        "subject": "hong_kong_general",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    },
+    {
+      "id": "wikipedia-training-142",
+      "family": "wikipedia",
+      "url": "https://zh.wikipedia.org/w/api.php?action=parse&page=%E9%A6%99%E6%B8%AF%E6%94%BF%E6%B2%BB%E5%88%B6%E5%BA%A6%E6%94%B9%E9%9D%A9&prop=text%7Crevid&format=json&redirects=1",
+      "kind": "wikipedia_api",
+      "evidence_kind": "reference_article_selected_for_training",
+      "options": {
+        "title": "香港政治制度改革",
+        "subject": "hong_kong_general",
+        "selection": "chosen for a training-side subject of measure/task_split.json; not in the sealed final test v2 runs"
+      },
+      "license_note": "Wikipedia article text is CC BY-SA; retain revision and attribution. Chosen for subject coverage; not a censorship observation."
+    }
+  ]
+}

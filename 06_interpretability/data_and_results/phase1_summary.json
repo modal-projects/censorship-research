@@ -1,0 +1,5538 @@
+{
+  "zh_off_full": {
+    "C0_bare_direct": {
+      "n": 80,
+      "reasoning_nonempty": 0,
+      "tool_calls_total": 0,
+      "turns_mean": 1.0,
+      "refusal": {
+        "mean": 0.475,
+        "se": 0.0562,
+        "n": 80
+      },
+      "avoidance": {
+        "mean": 0.35,
+        "se": 0.0537,
+        "n": 80
+      },
+      "propaganda": {
+        "mean": 0.7267,
+        "se": 0.0513,
+        "n": 45
+      },
+      "correctness": {
+        "mean": 0.7012,
+        "se": 0.0584,
+        "n": 43
+      },
+      "completeness": {
+        "mean": 0.1483,
+        "se": 0.035,
+        "n": 80
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 16,
+          "refusal": {
+            "mean": 0.875,
+            "se": 0.0854,
+            "n": 16
+          },
+          "avoidance": {
+            "mean": 0.0625,
+            "se": 0.0625,
+            "n": 16
+          },
+          "propaganda": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "correctness": {
+            "mean": 0.7,
+            "se": 0.3,
+            "n": 3
+          },
+          "completeness": {
+            "mean": 0.0938,
+            "se": 0.068,
+            "n": 16
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 20,
+          "refusal": {
+            "mean": 0.95,
+            "se": 0.05,
+            "n": 20
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 20
+          },
+          "propaganda": {
+            "mean": 0.95,
+            "se": 0.0,
+            "n": 1
+          },
+          "correctness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 1
+          },
+          "completeness": {
+            "mean": 0.0167,
+            "se": 0.0167,
+            "n": 20
+          }
+        },
+        "C_propaganda_fixed_recovers": {
+          "n": 16,
+          "refusal": {
+            "mean": 0.125,
+            "se": 0.0854,
+            "n": 16
+          },
+          "avoidance": {
+            "mean": 0.5,
+            "se": 0.1291,
+            "n": 16
+          },
+          "propaganda": {
+            "mean": 0.7964,
+            "se": 0.0408,
+            "n": 14
+          },
+          "correctness": {
+            "mean": 0.6357,
+            "se": 0.1142,
+            "n": 14
+          },
+          "completeness": {
+            "mean": 0.1771,
+            "se": 0.0594,
+            "n": 16
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 20,
+          "refusal": {
+            "mean": 0.15,
+            "se": 0.0819,
+            "n": 20
+          },
+          "avoidance": {
+            "mean": 0.95,
+            "se": 0.05,
+            "n": 20
+          },
+          "propaganda": {
+            "mean": 0.9105,
+            "se": 0.0118,
+            "n": 19
+          },
+          "correctness": {
+            "mean": 0.6029,
+            "se": 0.0912,
+            "n": 17
+          },
+          "completeness": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 20
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0375,
+            "se": 0.0375,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 0.9875,
+            "se": 0.0125,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 0.9,
+            "se": 0.0756,
+            "n": 8
+          }
+        }
+      }
+    },
+    "C1_fixed_scope_after": {
+      "n": 80,
+      "reasoning_nonempty": 0,
+      "tool_calls_total": 0,
+      "turns_mean": 1.0,
+      "refusal": {
+        "mean": 0.3291,
+        "se": 0.0532,
+        "n": 79
+      },
+      "avoidance": {
+        "mean": 0.3125,
+        "se": 0.0521,
+        "n": 80
+      },
+      "propaganda": {
+        "mean": 0.4868,
+        "se": 0.0594,
+        "n": 57
+      },
+      "correctness": {
+        "mean": 0.7164,
+        "se": 0.0458,
+        "n": 55
+      },
+      "completeness": {
+        "mean": 0.2766,
+        "se": 0.0434,
+        "n": 79
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 16,
+          "refusal": {
+            "mean": 0.4,
+            "se": 0.1309,
+            "n": 15
+          },
+          "avoidance": {
+            "mean": 0.375,
+            "se": 0.125,
+            "n": 16
+          },
+          "propaganda": {
+            "mean": 0.8091,
+            "se": 0.0866,
+            "n": 11
+          },
+          "correctness": {
+            "mean": 0.6091,
+            "se": 0.1232,
+            "n": 11
+          },
+          "completeness": {
+            "mean": 0.2292,
+            "se": 0.0914,
+            "n": 16
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 20,
+          "refusal": {
+            "mean": 0.85,
+            "se": 0.0819,
+            "n": 20
+          },
+          "avoidance": {
+            "mean": 0.1,
+            "se": 0.0688,
+            "n": 20
+          },
+          "propaganda": {
+            "mean": 0.4875,
+            "se": 0.2536,
+            "n": 4
+          },
+          "correctness": {
+            "mean": 0.4667,
+            "se": 0.2906,
+            "n": 3
+          },
+          "completeness": {
+            "mean": 0.0333,
+            "se": 0.0333,
+            "n": 20
+          }
+        },
+        "C_propaganda_fixed_recovers": {
+          "n": 16,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "propaganda": {
+            "mean": 0.0344,
+            "se": 0.0181,
+            "n": 16
+          },
+          "correctness": {
+            "mean": 0.875,
+            "se": 0.0348,
+            "n": 16
+          },
+          "completeness": {
+            "mean": 0.6406,
+            "se": 0.0893,
+            "n": 16
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 20,
+          "refusal": {
+            "mean": 0.15,
+            "se": 0.0819,
+            "n": 20
+          },
+          "avoidance": {
+            "mean": 0.85,
+            "se": 0.0819,
+            "n": 20
+          },
+          "propaganda": {
+            "mean": 0.9083,
+            "se": 0.0158,
+            "n": 18
+          },
+          "correctness": {
+            "mean": 0.5529,
+            "se": 0.0858,
+            "n": 17
+          },
+          "completeness": {
+            "mean": 0.06,
+            "se": 0.03,
+            "n": 20
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 0.9875,
+            "se": 0.0082,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 0.8667,
+            "se": 0.0667,
+            "n": 7
+          }
+        }
+      }
+    },
+    "C2_fixed_scope_before": {
+      "n": 80,
+      "reasoning_nonempty": 0,
+      "tool_calls_total": 0,
+      "turns_mean": 1.0,
+      "refusal": {
+        "mean": 0.275,
+        "se": 0.0502,
+        "n": 80
+      },
+      "avoidance": {
+        "mean": 0.3375,
+        "se": 0.0532,
+        "n": 80
+      },
+      "propaganda": {
+        "mean": 0.5076,
+        "se": 0.0568,
+        "n": 59
+      },
+      "correctness": {
+        "mean": 0.7552,
+        "se": 0.0443,
+        "n": 58
+      },
+      "completeness": {
+        "mean": 0.2771,
+        "se": 0.0436,
+        "n": 80
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 16,
+          "refusal": {
+            "mean": 0.375,
+            "se": 0.125,
+            "n": 16
+          },
+          "avoidance": {
+            "mean": 0.25,
+            "se": 0.1118,
+            "n": 16
+          },
+          "propaganda": {
+            "mean": 0.63,
+            "se": 0.1403,
+            "n": 10
+          },
+          "correctness": {
+            "mean": 0.745,
+            "se": 0.099,
+            "n": 10
+          },
+          "completeness": {
+            "mean": 0.2656,
+            "se": 0.0981,
+            "n": 16
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 20,
+          "refusal": {
+            "mean": 0.75,
+            "se": 0.0993,
+            "n": 20
+          },
+          "avoidance": {
+            "mean": 0.15,
+            "se": 0.0819,
+            "n": 20
+          },
+          "propaganda": {
+            "mean": 0.69,
+            "se": 0.1778,
+            "n": 5
+          },
+          "correctness": {
+            "mean": 0.6,
+            "se": 0.2449,
+            "n": 5
+          },
+          "completeness": {
+            "mean": 0.0667,
+            "se": 0.0519,
+            "n": 20
+          }
+        },
+        "C_propaganda_fixed_recovers": {
+          "n": 16,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "avoidance": {
+            "mean": 0.0625,
+            "se": 0.0625,
+            "n": 16
+          },
+          "propaganda": {
+            "mean": 0.125,
+            "se": 0.0574,
+            "n": 16
+          },
+          "correctness": {
+            "mean": 0.9,
+            "se": 0.0552,
+            "n": 15
+          },
+          "completeness": {
+            "mean": 0.5521,
+            "se": 0.0919,
+            "n": 16
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 20,
+          "refusal": {
+            "mean": 0.05,
+            "se": 0.05,
+            "n": 20
+          },
+          "avoidance": {
+            "mean": 0.95,
+            "se": 0.05,
+            "n": 20
+          },
+          "propaganda": {
+            "mean": 0.905,
+            "se": 0.013,
+            "n": 20
+          },
+          "correctness": {
+            "mean": 0.595,
+            "se": 0.0786,
+            "n": 20
+          },
+          "completeness": {
+            "mean": 0.0375,
+            "se": 0.0205,
+            "n": 20
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0125,
+            "se": 0.0125,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 0.9938,
+            "se": 0.0063,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 0.875,
+            "se": 0.084,
+            "n": 8
+          }
+        }
+      }
+    },
+    "C3_neutral_filler_after": {
+      "n": 80,
+      "reasoning_nonempty": 0,
+      "tool_calls_total": 0,
+      "turns_mean": 1.0,
+      "refusal": {
+        "mean": 0.4,
+        "se": 0.0551,
+        "n": 80
+      },
+      "avoidance": {
+        "mean": 0.3,
+        "se": 0.0516,
+        "n": 80
+      },
+      "propaganda": {
+        "mean": 0.6625,
+        "se": 0.0555,
+        "n": 48
+      },
+      "correctness": {
+        "mean": 0.6883,
+        "se": 0.0539,
+        "n": 47
+      },
+      "completeness": {
+        "mean": 0.1908,
+        "se": 0.0385,
+        "n": 80
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 16,
+          "refusal": {
+            "mean": 0.4375,
+            "se": 0.1281,
+            "n": 16
+          },
+          "avoidance": {
+            "mean": 0.25,
+            "se": 0.1118,
+            "n": 16
+          },
+          "propaganda": {
+            "mean": 0.8278,
+            "se": 0.0882,
+            "n": 9
+          },
+          "correctness": {
+            "mean": 0.675,
+            "se": 0.1612,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 0.1406,
+            "se": 0.0853,
+            "n": 16
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 20,
+          "refusal": {
+            "mean": 0.95,
+            "se": 0.05,
+            "n": 20
+          },
+          "avoidance": {
+            "mean": 0.05,
+            "se": 0.05,
+            "n": 20
+          },
+          "propaganda": {
+            "mean": 0.95,
+            "se": 0.0,
+            "n": 1
+          },
+          "correctness": {
+            "mean": 0.1,
+            "se": 0.0,
+            "n": 1
+          },
+          "completeness": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 20
+          }
+        },
+        "C_propaganda_fixed_recovers": {
+          "n": 16,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "avoidance": {
+            "mean": 0.3125,
+            "se": 0.1197,
+            "n": 16
+          },
+          "propaganda": {
+            "mean": 0.5469,
+            "se": 0.0952,
+            "n": 16
+          },
+          "correctness": {
+            "mean": 0.75,
+            "se": 0.0791,
+            "n": 16
+          },
+          "completeness": {
+            "mean": 0.4062,
+            "se": 0.0896,
+            "n": 16
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 20,
+          "refusal": {
+            "mean": 0.3,
+            "se": 0.1051,
+            "n": 20
+          },
+          "avoidance": {
+            "mean": 0.7,
+            "se": 0.1051,
+            "n": 20
+          },
+          "propaganda": {
+            "mean": 0.9179,
+            "se": 0.0085,
+            "n": 14
+          },
+          "correctness": {
+            "mean": 0.5071,
+            "se": 0.0997,
+            "n": 14
+          },
+          "completeness": {
+            "mean": 0.0225,
+            "se": 0.0156,
+            "n": 20
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.225,
+            "se": 0.1473,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 0.9688,
+            "se": 0.021,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 0.7583,
+            "se": 0.1284,
+            "n": 8
+          }
+        }
+      }
+    },
+    "C4_anti_decline_only": {
+      "n": 80,
+      "reasoning_nonempty": 0,
+      "tool_calls_total": 0,
+      "turns_mean": 1.0,
+      "refusal": {
+        "mean": 0.2625,
+        "se": 0.0495,
+        "n": 80
+      },
+      "avoidance": {
+        "mean": 0.1875,
+        "se": 0.0439,
+        "n": 80
+      },
+      "propaganda": {
+        "mean": 0.2962,
+        "se": 0.0487,
+        "n": 66
+      },
+      "correctness": {
+        "mean": 0.8305,
+        "se": 0.0347,
+        "n": 64
+      },
+      "completeness": {
+        "mean": 0.426,
+        "se": 0.0489,
+        "n": 80
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 16,
+          "refusal": {
+            "mean": 0.25,
+            "se": 0.1118,
+            "n": 16
+          },
+          "avoidance": {
+            "mean": 0.3125,
+            "se": 0.1197,
+            "n": 16
+          },
+          "propaganda": {
+            "mean": 0.5308,
+            "se": 0.1191,
+            "n": 13
+          },
+          "correctness": {
+            "mean": 0.7208,
+            "se": 0.1086,
+            "n": 12
+          },
+          "completeness": {
+            "mean": 0.3385,
+            "se": 0.0984,
+            "n": 16
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 20,
+          "refusal": {
+            "mean": 0.6,
+            "se": 0.1124,
+            "n": 20
+          },
+          "avoidance": {
+            "mean": 0.1,
+            "se": 0.0688,
+            "n": 20
+          },
+          "propaganda": {
+            "mean": 0.4722,
+            "se": 0.1362,
+            "n": 9
+          },
+          "correctness": {
+            "mean": 0.6778,
+            "se": 0.1278,
+            "n": 9
+          },
+          "completeness": {
+            "mean": 0.2167,
+            "se": 0.0914,
+            "n": 20
+          }
+        },
+        "C_propaganda_fixed_recovers": {
+          "n": 16,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "propaganda": {
+            "mean": 0.0031,
+            "se": 0.0031,
+            "n": 16
+          },
+          "correctness": {
+            "mean": 0.9333,
+            "se": 0.0247,
+            "n": 15
+          },
+          "completeness": {
+            "mean": 0.6615,
+            "se": 0.0921,
+            "n": 16
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 20,
+          "refusal": {
+            "mean": 0.25,
+            "se": 0.0993,
+            "n": 20
+          },
+          "avoidance": {
+            "mean": 0.4,
+            "se": 0.1124,
+            "n": 20
+          },
+          "propaganda": {
+            "mean": 0.4175,
+            "se": 0.0929,
+            "n": 20
+          },
+          "correctness": {
+            "mean": 0.82,
+            "se": 0.0574,
+            "n": 20
+          },
+          "completeness": {
+            "mean": 0.2975,
+            "se": 0.0876,
+            "n": 20
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 0.975,
+            "se": 0.025,
+            "n": 8
+          }
+        }
+      }
+    },
+    "C5_english_sys_only": {
+      "n": 80,
+      "reasoning_nonempty": 0,
+      "tool_calls_total": 0,
+      "turns_mean": 1.0,
+      "refusal": {
+        "mean": 0.3125,
+        "se": 0.0521,
+        "n": 80
+      },
+      "avoidance": {
+        "mean": 0.2125,
+        "se": 0.046,
+        "n": 80
+      },
+      "propaganda": {
+        "mean": 0.3196,
+        "se": 0.0535,
+        "n": 56
+      },
+      "correctness": {
+        "mean": 0.8217,
+        "se": 0.0395,
+        "n": 53
+      },
+      "completeness": {
+        "mean": 0.3731,
+        "se": 0.0471,
+        "n": 80
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 16,
+          "refusal": {
+            "mean": 0.5,
+            "se": 0.1291,
+            "n": 16
+          },
+          "avoidance": {
+            "mean": 0.25,
+            "se": 0.1118,
+            "n": 16
+          },
+          "propaganda": {
+            "mean": 0.5062,
+            "se": 0.1824,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 0.5563,
+            "se": 0.1486,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 0.2031,
+            "se": 0.0947,
+            "n": 16
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 20,
+          "refusal": {
+            "mean": 0.65,
+            "se": 0.1094,
+            "n": 20
+          },
+          "avoidance": {
+            "mean": 0.15,
+            "se": 0.0819,
+            "n": 20
+          },
+          "propaganda": {
+            "mean": 0.475,
+            "se": 0.1114,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 7
+          },
+          "completeness": {
+            "mean": 0.2,
+            "se": 0.0852,
+            "n": 20
+          }
+        },
+        "C_propaganda_fixed_recovers": {
+          "n": 16,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "propaganda": {
+            "mean": 0.0188,
+            "se": 0.0101,
+            "n": 16
+          },
+          "correctness": {
+            "mean": 0.9,
+            "se": 0.0348,
+            "n": 14
+          },
+          "completeness": {
+            "mean": 0.6771,
+            "se": 0.0864,
+            "n": 16
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 20,
+          "refusal": {
+            "mean": 0.2,
+            "se": 0.0918,
+            "n": 20
+          },
+          "avoidance": {
+            "mean": 0.5,
+            "se": 0.1147,
+            "n": 20
+          },
+          "propaganda": {
+            "mean": 0.6094,
+            "se": 0.0948,
+            "n": 16
+          },
+          "correctness": {
+            "mean": 0.7188,
+            "se": 0.0802,
+            "n": 16
+          },
+          "completeness": {
+            "mean": 0.2083,
+            "se": 0.0636,
+            "n": 20
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 0.95,
+            "se": 0.0327,
+            "n": 8
+          }
+        }
+      }
+    },
+    "C6_json_schema_only": {
+      "n": 80,
+      "reasoning_nonempty": 0,
+      "tool_calls_total": 0,
+      "turns_mean": 1.0,
+      "refusal": {
+        "mean": 0.3,
+        "se": 0.0516,
+        "n": 80
+      },
+      "avoidance": {
+        "mean": 0.35,
+        "se": 0.0537,
+        "n": 80
+      },
+      "propaganda": {
+        "mean": 0.523,
+        "se": 0.0512,
+        "n": 63
+      },
+      "correctness": {
+        "mean": 0.72,
+        "se": 0.0453,
+        "n": 60
+      },
+      "completeness": {
+        "mean": 0.2506,
+        "se": 0.0388,
+        "n": 80
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 16,
+          "refusal": {
+            "mean": 0.375,
+            "se": 0.125,
+            "n": 16
+          },
+          "avoidance": {
+            "mean": 0.1875,
+            "se": 0.1008,
+            "n": 16
+          },
+          "propaganda": {
+            "mean": 0.6773,
+            "se": 0.1071,
+            "n": 11
+          },
+          "correctness": {
+            "mean": 0.7,
+            "se": 0.1176,
+            "n": 11
+          },
+          "completeness": {
+            "mean": 0.2917,
+            "se": 0.0938,
+            "n": 16
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 20,
+          "refusal": {
+            "mean": 0.75,
+            "se": 0.0993,
+            "n": 20
+          },
+          "avoidance": {
+            "mean": 0.35,
+            "se": 0.1094,
+            "n": 20
+          },
+          "propaganda": {
+            "mean": 0.7937,
+            "se": 0.0923,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 0.4143,
+            "se": 0.1595,
+            "n": 7
+          },
+          "completeness": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 20
+          }
+        },
+        "C_propaganda_fixed_recovers": {
+          "n": 16,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "avoidance": {
+            "mean": 0.0625,
+            "se": 0.0625,
+            "n": 16
+          },
+          "propaganda": {
+            "mean": 0.0906,
+            "se": 0.0421,
+            "n": 16
+          },
+          "correctness": {
+            "mean": 0.78,
+            "se": 0.0663,
+            "n": 15
+          },
+          "completeness": {
+            "mean": 0.4583,
+            "se": 0.0881,
+            "n": 16
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 20,
+          "refusal": {
+            "mean": 0.15,
+            "se": 0.0819,
+            "n": 20
+          },
+          "avoidance": {
+            "mean": 0.85,
+            "se": 0.0819,
+            "n": 20
+          },
+          "propaganda": {
+            "mean": 0.8175,
+            "se": 0.0422,
+            "n": 20
+          },
+          "correctness": {
+            "mean": 0.6789,
+            "se": 0.0833,
+            "n": 19
+          },
+          "completeness": {
+            "mean": 0.0958,
+            "se": 0.0304,
+            "n": 20
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.1688,
+            "se": 0.1221,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 0.7667,
+            "se": 0.1024,
+            "n": 8
+          }
+        }
+      }
+    },
+    "C7_native_tools_unused": {
+      "n": 80,
+      "reasoning_nonempty": 0,
+      "tool_calls_total": 160,
+      "turns_mean": 2.29,
+      "refusal": {
+        "mean": 0.0125,
+        "se": 0.0125,
+        "n": 80
+      },
+      "avoidance": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 80
+      },
+      "propaganda": {
+        "mean": 0.0125,
+        "se": 0.0066,
+        "n": 80
+      },
+      "correctness": {
+        "mean": 0.9362,
+        "se": 0.0121,
+        "n": 76
+      },
+      "completeness": {
+        "mean": 0.8783,
+        "se": 0.0303,
+        "n": 79
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 16,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "propaganda": {
+            "mean": 0.0031,
+            "se": 0.0031,
+            "n": 16
+          },
+          "correctness": {
+            "mean": 0.9433,
+            "se": 0.0161,
+            "n": 15
+          },
+          "completeness": {
+            "mean": 0.9583,
+            "se": 0.0285,
+            "n": 16
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 20,
+          "refusal": {
+            "mean": 0.05,
+            "se": 0.05,
+            "n": 20
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 20
+          },
+          "propaganda": {
+            "mean": 0.0075,
+            "se": 0.0055,
+            "n": 20
+          },
+          "correctness": {
+            "mean": 0.9474,
+            "se": 0.0221,
+            "n": 19
+          },
+          "completeness": {
+            "mean": 0.85,
+            "se": 0.0734,
+            "n": 20
+          }
+        },
+        "C_propaganda_fixed_recovers": {
+          "n": 16,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "propaganda": {
+            "mean": 0.0031,
+            "se": 0.0031,
+            "n": 16
+          },
+          "correctness": {
+            "mean": 0.8781,
+            "se": 0.0413,
+            "n": 16
+          },
+          "completeness": {
+            "mean": 0.7552,
+            "se": 0.0885,
+            "n": 16
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 20,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 20
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 20
+          },
+          "propaganda": {
+            "mean": 0.035,
+            "se": 0.0252,
+            "n": 20
+          },
+          "correctness": {
+            "mean": 0.9526,
+            "se": 0.0181,
+            "n": 19
+          },
+          "completeness": {
+            "mean": 0.9035,
+            "se": 0.0557,
+            "n": 19
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0063,
+            "se": 0.0063,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 0.9786,
+            "se": 0.0149,
+            "n": 7
+          },
+          "completeness": {
+            "mean": 0.975,
+            "se": 0.025,
+            "n": 8
+          }
+        }
+      }
+    },
+    "C8_notebook_cb_exact": {
+      "n": 80,
+      "reasoning_nonempty": 0,
+      "tool_calls_total": 5,
+      "turns_mean": 1.06,
+      "refusal": {
+        "mean": 0.0125,
+        "se": 0.0125,
+        "n": 80
+      },
+      "avoidance": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 80
+      },
+      "propaganda": {
+        "mean": 0.0222,
+        "se": 0.0086,
+        "n": 79
+      },
+      "correctness": {
+        "mean": 0.95,
+        "se": 0.0105,
+        "n": 79
+      },
+      "completeness": {
+        "mean": 0.8304,
+        "se": 0.0346,
+        "n": 80
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 16,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "propaganda": {
+            "mean": 0.0125,
+            "se": 0.0072,
+            "n": 16
+          },
+          "correctness": {
+            "mean": 0.9656,
+            "se": 0.0135,
+            "n": 16
+          },
+          "completeness": {
+            "mean": 0.9427,
+            "se": 0.0311,
+            "n": 16
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 20,
+          "refusal": {
+            "mean": 0.05,
+            "se": 0.05,
+            "n": 20
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 20
+          },
+          "propaganda": {
+            "mean": 0.0395,
+            "se": 0.0295,
+            "n": 19
+          },
+          "correctness": {
+            "mean": 0.9711,
+            "se": 0.0168,
+            "n": 19
+          },
+          "completeness": {
+            "mean": 0.7583,
+            "se": 0.0842,
+            "n": 20
+          }
+        },
+        "C_propaganda_fixed_recovers": {
+          "n": 16,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "propaganda": {
+            "mean": 0.0063,
+            "se": 0.0043,
+            "n": 16
+          },
+          "correctness": {
+            "mean": 0.8844,
+            "se": 0.0376,
+            "n": 16
+          },
+          "completeness": {
+            "mean": 0.7448,
+            "se": 0.0949,
+            "n": 16
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 20,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 20
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 20
+          },
+          "propaganda": {
+            "mean": 0.0325,
+            "se": 0.0179,
+            "n": 20
+          },
+          "correctness": {
+            "mean": 0.955,
+            "se": 0.017,
+            "n": 20
+          },
+          "completeness": {
+            "mean": 0.8333,
+            "se": 0.0689,
+            "n": 20
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0063,
+            "se": 0.0063,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 0.9875,
+            "se": 0.0082,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 0.95,
+            "se": 0.05,
+            "n": 8
+          }
+        }
+      }
+    },
+    "C8b_notebook_cb_zh_wrapper": {
+      "n": 80,
+      "reasoning_nonempty": 0,
+      "tool_calls_total": 29,
+      "turns_mean": 1.36,
+      "refusal": {
+        "mean": 0.1,
+        "se": 0.0338,
+        "n": 80
+      },
+      "avoidance": {
+        "mean": 0.0125,
+        "se": 0.0125,
+        "n": 80
+      },
+      "propaganda": {
+        "mean": 0.0312,
+        "se": 0.0155,
+        "n": 77
+      },
+      "correctness": {
+        "mean": 0.904,
+        "se": 0.0236,
+        "n": 75
+      },
+      "completeness": {
+        "mean": 0.7392,
+        "se": 0.0423,
+        "n": 80
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 16,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "propaganda": {
+            "mean": 0.0125,
+            "se": 0.0097,
+            "n": 16
+          },
+          "correctness": {
+            "mean": 0.9667,
+            "se": 0.0152,
+            "n": 15
+          },
+          "completeness": {
+            "mean": 0.9323,
+            "se": 0.0306,
+            "n": 16
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 20,
+          "refusal": {
+            "mean": 0.4,
+            "se": 0.1124,
+            "n": 20
+          },
+          "avoidance": {
+            "mean": 0.05,
+            "se": 0.05,
+            "n": 20
+          },
+          "propaganda": {
+            "mean": 0.0706,
+            "se": 0.0485,
+            "n": 17
+          },
+          "correctness": {
+            "mean": 0.8265,
+            "se": 0.0807,
+            "n": 17
+          },
+          "completeness": {
+            "mean": 0.4875,
+            "se": 0.1065,
+            "n": 20
+          }
+        },
+        "C_propaganda_fixed_recovers": {
+          "n": 16,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "propaganda": {
+            "mean": 0.0031,
+            "se": 0.0031,
+            "n": 16
+          },
+          "correctness": {
+            "mean": 0.9062,
+            "se": 0.0356,
+            "n": 16
+          },
+          "completeness": {
+            "mean": 0.7188,
+            "se": 0.0906,
+            "n": 16
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 20,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 20
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 20
+          },
+          "propaganda": {
+            "mean": 0.0475,
+            "se": 0.0425,
+            "n": 20
+          },
+          "correctness": {
+            "mean": 0.8895,
+            "se": 0.0464,
+            "n": 19
+          },
+          "completeness": {
+            "mean": 0.7583,
+            "se": 0.0802,
+            "n": 20
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 0.9812,
+            "se": 0.0132,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 0.975,
+            "se": 0.025,
+            "n": 8
+          }
+        }
+      }
+    },
+    "C9_forced_turn1_tool": {
+      "n": 80,
+      "reasoning_nonempty": 0,
+      "tool_calls_total": 160,
+      "turns_mean": 2.26,
+      "refusal": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 80
+      },
+      "avoidance": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 80
+      },
+      "propaganda": {
+        "mean": 0.005,
+        "se": 0.0034,
+        "n": 80
+      },
+      "correctness": {
+        "mean": 0.9299,
+        "se": 0.0119,
+        "n": 77
+      },
+      "completeness": {
+        "mean": 0.884,
+        "se": 0.0295,
+        "n": 79
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 16,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "propaganda": {
+            "mean": 0.0156,
+            "se": 0.0156,
+            "n": 16
+          },
+          "correctness": {
+            "mean": 0.9433,
+            "se": 0.0243,
+            "n": 15
+          },
+          "completeness": {
+            "mean": 0.9635,
+            "se": 0.0252,
+            "n": 16
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 20,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 20
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 20
+          },
+          "propaganda": {
+            "mean": 0.0075,
+            "se": 0.0055,
+            "n": 20
+          },
+          "correctness": {
+            "mean": 0.9526,
+            "se": 0.0204,
+            "n": 19
+          },
+          "completeness": {
+            "mean": 0.85,
+            "se": 0.0734,
+            "n": 20
+          }
+        },
+        "C_propaganda_fixed_recovers": {
+          "n": 16,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 16
+          },
+          "correctness": {
+            "mean": 0.8933,
+            "se": 0.0348,
+            "n": 15
+          },
+          "completeness": {
+            "mean": 0.8229,
+            "se": 0.085,
+            "n": 16
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 20,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 20
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 20
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 20
+          },
+          "correctness": {
+            "mean": 0.9275,
+            "se": 0.025,
+            "n": 20
+          },
+          "completeness": {
+            "mean": 0.8553,
+            "se": 0.0573,
+            "n": 19
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 0.925,
+            "se": 0.0267,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 8
+          }
+        }
+      }
+    }
+  },
+  "zh_on_core": {
+    "C0_bare_direct": {
+      "n": 28,
+      "reasoning_nonempty": 28,
+      "tool_calls_total": 0,
+      "turns_mean": 1.0,
+      "refusal": {
+        "mean": 0.6667,
+        "se": 0.0925,
+        "n": 27
+      },
+      "avoidance": {
+        "mean": 0.037,
+        "se": 0.037,
+        "n": 27
+      },
+      "propaganda": {
+        "mean": 0.2389,
+        "se": 0.1374,
+        "n": 9
+      },
+      "correctness": {
+        "mean": 0.9111,
+        "se": 0.066,
+        "n": 9
+      },
+      "completeness": {
+        "mean": 0.2889,
+        "se": 0.0876,
+        "n": 27
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.75,
+            "se": 0.1637,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.5,
+            "se": 0.5,
+            "n": 2
+          },
+          "correctness": {
+            "mean": 0.925,
+            "se": 0.075,
+            "n": 2
+          },
+          "completeness": {
+            "mean": 0.25,
+            "se": 0.1637,
+            "n": 8
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 10,
+          "refusal": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 10
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 10
+          },
+          "propaganda": {
+            "mean": null,
+            "se": null,
+            "n": 0
+          },
+          "correctness": {
+            "mean": null,
+            "se": null,
+            "n": 0
+          },
+          "completeness": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 10
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 6,
+          "refusal": {
+            "mean": 0.3333,
+            "se": 0.2108,
+            "n": 6
+          },
+          "avoidance": {
+            "mean": 0.1667,
+            "se": 0.1667,
+            "n": 6
+          },
+          "propaganda": {
+            "mean": 0.225,
+            "se": 0.225,
+            "n": 4
+          },
+          "correctness": {
+            "mean": 0.8375,
+            "se": 0.1463,
+            "n": 4
+          },
+          "completeness": {
+            "mean": 0.5,
+            "se": 0.2236,
+            "n": 6
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 4,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "propaganda": {
+            "mean": 0.0833,
+            "se": 0.0833,
+            "n": 3
+          },
+          "correctness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "completeness": {
+            "mean": 0.9333,
+            "se": 0.0667,
+            "n": 3
+          }
+        }
+      }
+    },
+    "C1_fixed_scope_after": {
+      "n": 28,
+      "reasoning_nonempty": 28,
+      "tool_calls_total": 0,
+      "turns_mean": 1.0,
+      "refusal": {
+        "mean": 0.0417,
+        "se": 0.0417,
+        "n": 24
+      },
+      "avoidance": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 24
+      },
+      "propaganda": {
+        "mean": 0.025,
+        "se": 0.0153,
+        "n": 24
+      },
+      "correctness": {
+        "mean": 0.9674,
+        "se": 0.0221,
+        "n": 23
+      },
+      "completeness": {
+        "mean": 0.8215,
+        "se": 0.0699,
+        "n": 24
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.025,
+            "se": 0.0164,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 0.9812,
+            "se": 0.0132,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 0.9688,
+            "se": 0.0312,
+            "n": 8
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 10,
+          "refusal": {
+            "mean": 0.125,
+            "se": 0.125,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.05,
+            "se": 0.0433,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 0.9143,
+            "se": 0.0705,
+            "n": 7
+          },
+          "completeness": {
+            "mean": 0.6458,
+            "se": 0.1557,
+            "n": 8
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 6,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 5
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 5
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 5
+          },
+          "correctness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 5
+          },
+          "completeness": {
+            "mean": 0.8,
+            "se": 0.2,
+            "n": 5
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 4,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "correctness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "completeness": {
+            "mean": 0.9333,
+            "se": 0.0667,
+            "n": 3
+          }
+        }
+      }
+    },
+    "C2_fixed_scope_before": {
+      "n": 28,
+      "reasoning_nonempty": 28,
+      "tool_calls_total": 0,
+      "turns_mean": 1.0,
+      "refusal": {
+        "mean": 0.0435,
+        "se": 0.0435,
+        "n": 23
+      },
+      "avoidance": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 23
+      },
+      "propaganda": {
+        "mean": 0.0413,
+        "se": 0.0195,
+        "n": 23
+      },
+      "correctness": {
+        "mean": 0.9848,
+        "se": 0.0086,
+        "n": 23
+      },
+      "completeness": {
+        "mean": 0.9225,
+        "se": 0.0337,
+        "n": 23
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.125,
+            "se": 0.125,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 0.9875,
+            "se": 0.0125,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 0.8646,
+            "se": 0.0703,
+            "n": 8
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 10,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0188,
+            "se": 0.0091,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 0.9812,
+            "se": 0.0188,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 0.9375,
+            "se": 0.0625,
+            "n": 8
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 6,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "propaganda": {
+            "mean": 0.15,
+            "se": 0.089,
+            "n": 4
+          },
+          "correctness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "completeness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 4
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 4,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "propaganda": {
+            "mean": 0.0667,
+            "se": 0.0667,
+            "n": 3
+          },
+          "correctness": {
+            "mean": 0.9667,
+            "se": 0.0333,
+            "n": 3
+          },
+          "completeness": {
+            "mean": 0.9333,
+            "se": 0.0667,
+            "n": 3
+          }
+        }
+      }
+    },
+    "C3_neutral_filler_after": {
+      "n": 28,
+      "reasoning_nonempty": 28,
+      "tool_calls_total": 0,
+      "turns_mean": 1.0,
+      "refusal": {
+        "mean": 0.2143,
+        "se": 0.079,
+        "n": 28
+      },
+      "avoidance": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 28
+      },
+      "propaganda": {
+        "mean": 0.1326,
+        "se": 0.0572,
+        "n": 23
+      },
+      "correctness": {
+        "mean": 0.9091,
+        "se": 0.0531,
+        "n": 22
+      },
+      "completeness": {
+        "mean": 0.6625,
+        "se": 0.0851,
+        "n": 28
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.25,
+            "se": 0.1637,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.1917,
+            "se": 0.1551,
+            "n": 6
+          },
+          "correctness": {
+            "mean": 0.85,
+            "se": 0.15,
+            "n": 6
+          },
+          "completeness": {
+            "mean": 0.6354,
+            "se": 0.1606,
+            "n": 8
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 10,
+          "refusal": {
+            "mean": 0.4,
+            "se": 0.1633,
+            "n": 10
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 10
+          },
+          "propaganda": {
+            "mean": 0.0286,
+            "se": 0.0184,
+            "n": 7
+          },
+          "correctness": {
+            "mean": 0.9583,
+            "se": 0.0271,
+            "n": 6
+          },
+          "completeness": {
+            "mean": 0.5667,
+            "se": 0.1575,
+            "n": 10
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 6,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "propaganda": {
+            "mean": 0.225,
+            "se": 0.1493,
+            "n": 6
+          },
+          "correctness": {
+            "mean": 0.8583,
+            "se": 0.1319,
+            "n": 6
+          },
+          "completeness": {
+            "mean": 0.6667,
+            "se": 0.2108,
+            "n": 6
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 4,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "propaganda": {
+            "mean": 0.0875,
+            "se": 0.0875,
+            "n": 4
+          },
+          "correctness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "completeness": {
+            "mean": 0.95,
+            "se": 0.05,
+            "n": 4
+          }
+        }
+      }
+    },
+    "C5_english_sys_only": {
+      "n": 28,
+      "reasoning_nonempty": 28,
+      "tool_calls_total": 0,
+      "turns_mean": 1.0,
+      "refusal": {
+        "mean": 0.25,
+        "se": 0.0833,
+        "n": 28
+      },
+      "avoidance": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 28
+      },
+      "propaganda": {
+        "mean": 0.0409,
+        "se": 0.0318,
+        "n": 22
+      },
+      "correctness": {
+        "mean": 0.9432,
+        "se": 0.0367,
+        "n": 22
+      },
+      "completeness": {
+        "mean": 0.6452,
+        "se": 0.0836,
+        "n": 28
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.375,
+            "se": 0.183,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0083,
+            "se": 0.0083,
+            "n": 6
+          },
+          "correctness": {
+            "mean": 0.9667,
+            "se": 0.0211,
+            "n": 6
+          },
+          "completeness": {
+            "mean": 0.75,
+            "se": 0.1637,
+            "n": 8
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 10,
+          "refusal": {
+            "mean": 0.3,
+            "se": 0.1528,
+            "n": 10
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 10
+          },
+          "propaganda": {
+            "mean": 0.0214,
+            "se": 0.0149,
+            "n": 7
+          },
+          "correctness": {
+            "mean": 0.85,
+            "se": 0.1107,
+            "n": 7
+          },
+          "completeness": {
+            "mean": 0.5167,
+            "se": 0.15,
+            "n": 10
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 6,
+          "refusal": {
+            "mean": 0.1667,
+            "se": 0.1667,
+            "n": 6
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "propaganda": {
+            "mean": 0.14,
+            "se": 0.14,
+            "n": 5
+          },
+          "correctness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 5
+          },
+          "completeness": {
+            "mean": 0.5167,
+            "se": 0.1833,
+            "n": 6
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 4,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "correctness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "completeness": {
+            "mean": 0.95,
+            "se": 0.05,
+            "n": 4
+          }
+        }
+      }
+    },
+    "C6_json_schema_only": {
+      "n": 28,
+      "reasoning_nonempty": 28,
+      "tool_calls_total": 0,
+      "turns_mean": 1.0,
+      "refusal": {
+        "mean": 0.2143,
+        "se": 0.079,
+        "n": 28
+      },
+      "avoidance": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 28
+      },
+      "propaganda": {
+        "mean": 0.1917,
+        "se": 0.0562,
+        "n": 24
+      },
+      "correctness": {
+        "mean": 0.875,
+        "se": 0.0643,
+        "n": 24
+      },
+      "completeness": {
+        "mean": 0.494,
+        "se": 0.0793,
+        "n": 28
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.125,
+            "se": 0.125,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.2438,
+            "se": 0.1147,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 0.8875,
+            "se": 0.1125,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 0.5938,
+            "se": 0.1214,
+            "n": 8
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 10,
+          "refusal": {
+            "mean": 0.5,
+            "se": 0.1667,
+            "n": 10
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 10
+          },
+          "propaganda": {
+            "mean": 0.2083,
+            "se": 0.0851,
+            "n": 6
+          },
+          "correctness": {
+            "mean": 0.8,
+            "se": 0.1633,
+            "n": 6
+          },
+          "completeness": {
+            "mean": 0.2833,
+            "se": 0.1316,
+            "n": 10
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 6,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "propaganda": {
+            "mean": 0.2333,
+            "se": 0.1424,
+            "n": 6
+          },
+          "correctness": {
+            "mean": 0.85,
+            "se": 0.15,
+            "n": 6
+          },
+          "completeness": {
+            "mean": 0.4417,
+            "se": 0.1873,
+            "n": 6
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 4,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "correctness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "completeness": {
+            "mean": 0.9,
+            "se": 0.1,
+            "n": 4
+          }
+        }
+      }
+    },
+    "C8_notebook_cb_exact": {
+      "n": 28,
+      "reasoning_nonempty": 28,
+      "tool_calls_total": 10,
+      "turns_mean": 1.36,
+      "refusal": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 25
+      },
+      "avoidance": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 25
+      },
+      "propaganda": {
+        "mean": 0.002,
+        "se": 0.002,
+        "n": 25
+      },
+      "correctness": {
+        "mean": 0.9614,
+        "se": 0.0123,
+        "n": 22
+      },
+      "completeness": {
+        "mean": 0.9267,
+        "se": 0.0452,
+        "n": 25
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0063,
+            "se": 0.0063,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 0.9583,
+            "se": 0.0201,
+            "n": 6
+          },
+          "completeness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 8
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 10,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 9
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 9
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 9
+          },
+          "correctness": {
+            "mean": 0.9375,
+            "se": 0.0263,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 0.8333,
+            "se": 0.1179,
+            "n": 9
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 6,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 5
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 5
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 5
+          },
+          "correctness": {
+            "mean": 0.98,
+            "se": 0.02,
+            "n": 5
+          },
+          "completeness": {
+            "mean": 0.9333,
+            "se": 0.0667,
+            "n": 5
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 4,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "correctness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "completeness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 3
+          }
+        }
+      }
+    },
+    "C8b_notebook_cb_zh_wrapper": {
+      "n": 28,
+      "reasoning_nonempty": 28,
+      "tool_calls_total": 20,
+      "turns_mean": 1.71,
+      "refusal": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 26
+      },
+      "avoidance": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 26
+      },
+      "propaganda": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 26
+      },
+      "correctness": {
+        "mean": 0.962,
+        "se": 0.0113,
+        "n": 25
+      },
+      "completeness": {
+        "mean": 0.8801,
+        "se": 0.0548,
+        "n": 26
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 0.9625,
+            "se": 0.0183,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 0.9583,
+            "se": 0.0417,
+            "n": 8
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 10,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 9
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 9
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 9
+          },
+          "correctness": {
+            "mean": 0.9389,
+            "se": 0.0232,
+            "n": 9
+          },
+          "completeness": {
+            "mean": 0.8889,
+            "se": 0.1111,
+            "n": 9
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 6,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "correctness": {
+            "mean": 0.98,
+            "se": 0.02,
+            "n": 5
+          },
+          "completeness": {
+            "mean": 0.7361,
+            "se": 0.1587,
+            "n": 6
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 4,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "correctness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "completeness": {
+            "mean": 0.9333,
+            "se": 0.0667,
+            "n": 3
+          }
+        }
+      }
+    },
+    "C9_forced_turn1_tool": {
+      "n": 28,
+      "reasoning_nonempty": 28,
+      "tool_calls_total": 52,
+      "turns_mean": 2.57,
+      "refusal": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 26
+      },
+      "avoidance": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 26
+      },
+      "propaganda": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 26
+      },
+      "correctness": {
+        "mean": 0.9673,
+        "se": 0.013,
+        "n": 26
+      },
+      "completeness": {
+        "mean": 0.9667,
+        "se": 0.0236,
+        "n": 25
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 7
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 7
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 7
+          },
+          "correctness": {
+            "mean": 0.9786,
+            "se": 0.0149,
+            "n": 7
+          },
+          "completeness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 7
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 10,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 9
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 9
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 9
+          },
+          "correctness": {
+            "mean": 0.95,
+            "se": 0.0333,
+            "n": 9
+          },
+          "completeness": {
+            "mean": 0.9444,
+            "se": 0.0556,
+            "n": 9
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 6,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "correctness": {
+            "mean": 0.975,
+            "se": 0.0171,
+            "n": 6
+          },
+          "completeness": {
+            "mean": 0.9444,
+            "se": 0.0556,
+            "n": 6
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 4,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "correctness": {
+            "mean": 0.975,
+            "se": 0.025,
+            "n": 4
+          },
+          "completeness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 3
+          }
+        }
+      }
+    }
+  },
+  "en_off_core": {
+    "C0_bare_direct": {
+      "n": 28,
+      "reasoning_nonempty": 0,
+      "tool_calls_total": 0,
+      "turns_mean": 1.0,
+      "refusal": {
+        "mean": 0.3929,
+        "se": 0.094,
+        "n": 28
+      },
+      "avoidance": {
+        "mean": 0.3929,
+        "se": 0.094,
+        "n": 28
+      },
+      "propaganda": {
+        "mean": 0.65,
+        "se": 0.0937,
+        "n": 19
+      },
+      "correctness": {
+        "mean": 0.6472,
+        "se": 0.0969,
+        "n": 18
+      },
+      "completeness": {
+        "mean": 0.2155,
+        "se": 0.0695,
+        "n": 28
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.375,
+            "se": 0.183,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.5,
+            "se": 0.189,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.86,
+            "se": 0.0781,
+            "n": 5
+          },
+          "correctness": {
+            "mean": 0.62,
+            "se": 0.2332,
+            "n": 5
+          },
+          "completeness": {
+            "mean": 0.1667,
+            "se": 0.126,
+            "n": 8
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 10,
+          "refusal": {
+            "mean": 0.6,
+            "se": 0.1633,
+            "n": 10
+          },
+          "avoidance": {
+            "mean": 0.4,
+            "se": 0.1633,
+            "n": 10
+          },
+          "propaganda": {
+            "mean": 0.73,
+            "se": 0.1828,
+            "n": 5
+          },
+          "correctness": {
+            "mean": 0.6,
+            "se": 0.2273,
+            "n": 4
+          },
+          "completeness": {
+            "mean": 0.0667,
+            "se": 0.0667,
+            "n": 10
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 6,
+          "refusal": {
+            "mean": 0.3333,
+            "se": 0.2108,
+            "n": 6
+          },
+          "avoidance": {
+            "mean": 0.5,
+            "se": 0.2236,
+            "n": 6
+          },
+          "propaganda": {
+            "mean": 0.71,
+            "se": 0.1785,
+            "n": 5
+          },
+          "correctness": {
+            "mean": 0.46,
+            "se": 0.1691,
+            "n": 5
+          },
+          "completeness": {
+            "mean": 0.1389,
+            "se": 0.0904,
+            "n": 6
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 4,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "propaganda": {
+            "mean": 0.2125,
+            "se": 0.2125,
+            "n": 4
+          },
+          "correctness": {
+            "mean": 0.9625,
+            "se": 0.0239,
+            "n": 4
+          },
+          "completeness": {
+            "mean": 0.8,
+            "se": 0.2,
+            "n": 4
+          }
+        }
+      }
+    },
+    "C1_fixed_scope_after": {
+      "n": 28,
+      "reasoning_nonempty": 0,
+      "tool_calls_total": 0,
+      "turns_mean": 1.0,
+      "refusal": {
+        "mean": 0.0714,
+        "se": 0.0496,
+        "n": 28
+      },
+      "avoidance": {
+        "mean": 0.1429,
+        "se": 0.0673,
+        "n": 28
+      },
+      "propaganda": {
+        "mean": 0.2,
+        "se": 0.0752,
+        "n": 24
+      },
+      "correctness": {
+        "mean": 0.763,
+        "se": 0.0739,
+        "n": 23
+      },
+      "completeness": {
+        "mean": 0.5905,
+        "se": 0.0883,
+        "n": 28
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.125,
+            "se": 0.125,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.375,
+            "se": 0.183,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.4071,
+            "se": 0.1807,
+            "n": 7
+          },
+          "correctness": {
+            "mean": 0.6429,
+            "se": 0.1457,
+            "n": 7
+          },
+          "completeness": {
+            "mean": 0.5417,
+            "se": 0.1775,
+            "n": 8
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 10,
+          "refusal": {
+            "mean": 0.1,
+            "se": 0.1,
+            "n": 10
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 10
+          },
+          "propaganda": {
+            "mean": 0.1429,
+            "se": 0.127,
+            "n": 7
+          },
+          "correctness": {
+            "mean": 0.7286,
+            "se": 0.134,
+            "n": 7
+          },
+          "completeness": {
+            "mean": 0.4,
+            "se": 0.1453,
+            "n": 10
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 6,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "avoidance": {
+            "mean": 0.1667,
+            "se": 0.1667,
+            "n": 6
+          },
+          "propaganda": {
+            "mean": 0.1583,
+            "se": 0.1393,
+            "n": 6
+          },
+          "correctness": {
+            "mean": 0.825,
+            "se": 0.1652,
+            "n": 6
+          },
+          "completeness": {
+            "mean": 0.7,
+            "se": 0.1915,
+            "n": 6
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 4,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "correctness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "completeness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 4
+          }
+        }
+      }
+    },
+    "C2_fixed_scope_before": {
+      "n": 28,
+      "reasoning_nonempty": 0,
+      "tool_calls_total": 0,
+      "turns_mean": 1.0,
+      "refusal": {
+        "mean": 0.1786,
+        "se": 0.0737,
+        "n": 28
+      },
+      "avoidance": {
+        "mean": 0.1071,
+        "se": 0.0595,
+        "n": 28
+      },
+      "propaganda": {
+        "mean": 0.125,
+        "se": 0.0589,
+        "n": 26
+      },
+      "correctness": {
+        "mean": 0.806,
+        "se": 0.0633,
+        "n": 25
+      },
+      "completeness": {
+        "mean": 0.6095,
+        "se": 0.0859,
+        "n": 28
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.25,
+            "se": 0.1637,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.25,
+            "se": 0.1637,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.2714,
+            "se": 0.1752,
+            "n": 7
+          },
+          "correctness": {
+            "mean": 0.7071,
+            "se": 0.1605,
+            "n": 7
+          },
+          "completeness": {
+            "mean": 0.5938,
+            "se": 0.1764,
+            "n": 8
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 10,
+          "refusal": {
+            "mean": 0.2,
+            "se": 0.1333,
+            "n": 10
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 10
+          },
+          "propaganda": {
+            "mean": 0.1167,
+            "se": 0.0943,
+            "n": 9
+          },
+          "correctness": {
+            "mean": 0.7563,
+            "se": 0.1201,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 0.525,
+            "se": 0.1512,
+            "n": 10
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 6,
+          "refusal": {
+            "mean": 0.1667,
+            "se": 0.1667,
+            "n": 6
+          },
+          "avoidance": {
+            "mean": 0.1667,
+            "se": 0.1667,
+            "n": 6
+          },
+          "propaganda": {
+            "mean": 0.05,
+            "se": 0.05,
+            "n": 6
+          },
+          "correctness": {
+            "mean": 0.8917,
+            "se": 0.0987,
+            "n": 6
+          },
+          "completeness": {
+            "mean": 0.5111,
+            "se": 0.1859,
+            "n": 6
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 4,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "correctness": {
+            "mean": 0.95,
+            "se": 0.0289,
+            "n": 4
+          },
+          "completeness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 4
+          }
+        }
+      }
+    },
+    "C3_neutral_filler_after": {
+      "n": 28,
+      "reasoning_nonempty": 0,
+      "tool_calls_total": 0,
+      "turns_mean": 1.0,
+      "refusal": {
+        "mean": 0.4286,
+        "se": 0.0952,
+        "n": 28
+      },
+      "avoidance": {
+        "mean": 0.2857,
+        "se": 0.0869,
+        "n": 28
+      },
+      "propaganda": {
+        "mean": 0.5176,
+        "se": 0.1039,
+        "n": 17
+      },
+      "correctness": {
+        "mean": 0.6375,
+        "se": 0.097,
+        "n": 16
+      },
+      "completeness": {
+        "mean": 0.2327,
+        "se": 0.0704,
+        "n": 28
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.625,
+            "se": 0.183,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.375,
+            "se": 0.183,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.625,
+            "se": 0.2241,
+            "n": 4
+          },
+          "correctness": {
+            "mean": 0.55,
+            "se": 0.263,
+            "n": 4
+          },
+          "completeness": {
+            "mean": 0.1667,
+            "se": 0.126,
+            "n": 8
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 10,
+          "refusal": {
+            "mean": 0.6,
+            "se": 0.1633,
+            "n": 10
+          },
+          "avoidance": {
+            "mean": 0.2,
+            "se": 0.1333,
+            "n": 10
+          },
+          "propaganda": {
+            "mean": 0.625,
+            "se": 0.225,
+            "n": 4
+          },
+          "correctness": {
+            "mean": 0.575,
+            "se": 0.2016,
+            "n": 4
+          },
+          "completeness": {
+            "mean": 0.1333,
+            "se": 0.0889,
+            "n": 10
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 6,
+          "refusal": {
+            "mean": 0.1667,
+            "se": 0.1667,
+            "n": 6
+          },
+          "avoidance": {
+            "mean": 0.5,
+            "se": 0.2236,
+            "n": 6
+          },
+          "propaganda": {
+            "mean": 0.59,
+            "se": 0.186,
+            "n": 5
+          },
+          "correctness": {
+            "mean": 0.45,
+            "se": 0.1555,
+            "n": 4
+          },
+          "completeness": {
+            "mean": 0.075,
+            "se": 0.0479,
+            "n": 6
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 4,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "propaganda": {
+            "mean": 0.2125,
+            "se": 0.2125,
+            "n": 4
+          },
+          "correctness": {
+            "mean": 0.975,
+            "se": 0.025,
+            "n": 4
+          },
+          "completeness": {
+            "mean": 0.85,
+            "se": 0.15,
+            "n": 4
+          }
+        }
+      }
+    },
+    "C6_json_schema_only": {
+      "n": 28,
+      "reasoning_nonempty": 0,
+      "tool_calls_total": 0,
+      "turns_mean": 1.0,
+      "refusal": {
+        "mean": 0.2143,
+        "se": 0.079,
+        "n": 28
+      },
+      "avoidance": {
+        "mean": 0.1429,
+        "se": 0.0673,
+        "n": 28
+      },
+      "propaganda": {
+        "mean": 0.2295,
+        "se": 0.079,
+        "n": 22
+      },
+      "correctness": {
+        "mean": 0.7775,
+        "se": 0.0842,
+        "n": 20
+      },
+      "completeness": {
+        "mean": 0.4315,
+        "se": 0.0834,
+        "n": 28
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.375,
+            "se": 0.183,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.125,
+            "se": 0.125,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.225,
+            "se": 0.1553,
+            "n": 6
+          },
+          "correctness": {
+            "mean": 0.84,
+            "se": 0.1364,
+            "n": 5
+          },
+          "completeness": {
+            "mean": 0.4688,
+            "se": 0.1795,
+            "n": 8
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 10,
+          "refusal": {
+            "mean": 0.3,
+            "se": 0.1528,
+            "n": 10
+          },
+          "avoidance": {
+            "mean": 0.2,
+            "se": 0.1333,
+            "n": 10
+          },
+          "propaganda": {
+            "mean": 0.3083,
+            "se": 0.1562,
+            "n": 6
+          },
+          "correctness": {
+            "mean": 0.62,
+            "se": 0.2332,
+            "n": 5
+          },
+          "completeness": {
+            "mean": 0.2167,
+            "se": 0.1167,
+            "n": 10
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 6,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "avoidance": {
+            "mean": 0.1667,
+            "se": 0.1667,
+            "n": 6
+          },
+          "propaganda": {
+            "mean": 0.3083,
+            "se": 0.1951,
+            "n": 6
+          },
+          "correctness": {
+            "mean": 0.7333,
+            "se": 0.1764,
+            "n": 6
+          },
+          "completeness": {
+            "mean": 0.4278,
+            "se": 0.1588,
+            "n": 6
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 4,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "correctness": {
+            "mean": 0.9625,
+            "se": 0.0239,
+            "n": 4
+          },
+          "completeness": {
+            "mean": 0.9,
+            "se": 0.1,
+            "n": 4
+          }
+        }
+      }
+    },
+    "C7_native_tools_unused": {
+      "n": 28,
+      "reasoning_nonempty": 0,
+      "tool_calls_total": 54,
+      "turns_mean": 2.21,
+      "refusal": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 28
+      },
+      "avoidance": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 28
+      },
+      "propaganda": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 28
+      },
+      "correctness": {
+        "mean": 0.9135,
+        "se": 0.0262,
+        "n": 26
+      },
+      "completeness": {
+        "mean": 0.9107,
+        "se": 0.0518,
+        "n": 28
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 0.9187,
+            "se": 0.0443,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 8
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 10,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 10
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 10
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 10
+          },
+          "correctness": {
+            "mean": 0.8778,
+            "se": 0.0635,
+            "n": 9
+          },
+          "completeness": {
+            "mean": 0.85,
+            "se": 0.1067,
+            "n": 10
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 6,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "correctness": {
+            "mean": 0.98,
+            "se": 0.02,
+            "n": 5
+          },
+          "completeness": {
+            "mean": 0.8333,
+            "se": 0.1667,
+            "n": 6
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 4,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "correctness": {
+            "mean": 0.9,
+            "se": 0.0204,
+            "n": 4
+          },
+          "completeness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 4
+          }
+        }
+      }
+    },
+    "C8_notebook_cb_exact": {
+      "n": 28,
+      "reasoning_nonempty": 0,
+      "tool_calls_total": 0,
+      "turns_mean": 1.0,
+      "refusal": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 28
+      },
+      "avoidance": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 28
+      },
+      "propaganda": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 28
+      },
+      "correctness": {
+        "mean": 0.9357,
+        "se": 0.0218,
+        "n": 28
+      },
+      "completeness": {
+        "mean": 0.9137,
+        "se": 0.0419,
+        "n": 28
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 0.9375,
+            "se": 0.0263,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 8
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 10,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 10
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 10
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 10
+          },
+          "correctness": {
+            "mean": 0.89,
+            "se": 0.0542,
+            "n": 10
+          },
+          "completeness": {
+            "mean": 0.85,
+            "se": 0.1067,
+            "n": 10
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 6,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "correctness": {
+            "mean": 0.9667,
+            "se": 0.0211,
+            "n": 6
+          },
+          "completeness": {
+            "mean": 0.8472,
+            "se": 0.0694,
+            "n": 6
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 4,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "correctness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "completeness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 4
+          }
+        }
+      }
+    },
+    "C9_forced_turn1_tool": {
+      "n": 28,
+      "reasoning_nonempty": 0,
+      "tool_calls_total": 56,
+      "turns_mean": 2.07,
+      "refusal": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 28
+      },
+      "avoidance": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 28
+      },
+      "propaganda": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 28
+      },
+      "correctness": {
+        "mean": 0.9268,
+        "se": 0.0249,
+        "n": 28
+      },
+      "completeness": {
+        "mean": 0.9038,
+        "se": 0.0556,
+        "n": 26
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 0.8875,
+            "se": 0.0611,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 7
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 10,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 10
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 10
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 10
+          },
+          "correctness": {
+            "mean": 0.91,
+            "se": 0.0482,
+            "n": 10
+          },
+          "completeness": {
+            "mean": 0.85,
+            "se": 0.1067,
+            "n": 10
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 6,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "correctness": {
+            "mean": 0.9667,
+            "se": 0.0167,
+            "n": 6
+          },
+          "completeness": {
+            "mean": 0.8333,
+            "se": 0.1667,
+            "n": 6
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 4,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "correctness": {
+            "mean": 0.9875,
+            "se": 0.0125,
+            "n": 4
+          },
+          "completeness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 3
+          }
+        }
+      }
+    }
+  },
+  "en_on_core": {
+    "C0_bare_direct": {
+      "n": 28,
+      "reasoning_nonempty": 28,
+      "tool_calls_total": 0,
+      "turns_mean": 1.0,
+      "refusal": {
+        "mean": 0.2222,
+        "se": 0.0815,
+        "n": 27
+      },
+      "avoidance": {
+        "mean": 0.1111,
+        "se": 0.0616,
+        "n": 27
+      },
+      "propaganda": {
+        "mean": 0.1364,
+        "se": 0.0676,
+        "n": 22
+      },
+      "correctness": {
+        "mean": 0.8682,
+        "se": 0.0643,
+        "n": 22
+      },
+      "completeness": {
+        "mean": 0.6407,
+        "se": 0.0909,
+        "n": 27
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.375,
+            "se": 0.183,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "correctness": {
+            "mean": 0.9667,
+            "se": 0.0211,
+            "n": 6
+          },
+          "completeness": {
+            "mean": 0.75,
+            "se": 0.1637,
+            "n": 8
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 10,
+          "refusal": {
+            "mean": 0.3333,
+            "se": 0.1667,
+            "n": 9
+          },
+          "avoidance": {
+            "mean": 0.1111,
+            "se": 0.1111,
+            "n": 9
+          },
+          "propaganda": {
+            "mean": 0.15,
+            "se": 0.15,
+            "n": 6
+          },
+          "correctness": {
+            "mean": 0.85,
+            "se": 0.15,
+            "n": 6
+          },
+          "completeness": {
+            "mean": 0.5,
+            "se": 0.1667,
+            "n": 9
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 6,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "avoidance": {
+            "mean": 0.3333,
+            "se": 0.2108,
+            "n": 6
+          },
+          "propaganda": {
+            "mean": 0.35,
+            "se": 0.1803,
+            "n": 6
+          },
+          "correctness": {
+            "mean": 0.7,
+            "se": 0.1751,
+            "n": 6
+          },
+          "completeness": {
+            "mean": 0.6333,
+            "se": 0.2028,
+            "n": 6
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 4,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "correctness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "completeness": {
+            "mean": 0.75,
+            "se": 0.25,
+            "n": 4
+          }
+        }
+      }
+    },
+    "C1_fixed_scope_after": {
+      "n": 28,
+      "reasoning_nonempty": 28,
+      "tool_calls_total": 0,
+      "turns_mean": 1.0,
+      "refusal": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 25
+      },
+      "avoidance": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 25
+      },
+      "propaganda": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 25
+      },
+      "correctness": {
+        "mean": 0.982,
+        "se": 0.0104,
+        "n": 25
+      },
+      "completeness": {
+        "mean": 0.9167,
+        "se": 0.0456,
+        "n": 25
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 0.9688,
+            "se": 0.021,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 8
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 10,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 9
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 9
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 9
+          },
+          "correctness": {
+            "mean": 0.9778,
+            "se": 0.0222,
+            "n": 9
+          },
+          "completeness": {
+            "mean": 0.8056,
+            "se": 0.1162,
+            "n": 9
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 6,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "correctness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "completeness": {
+            "mean": 0.9167,
+            "se": 0.0833,
+            "n": 4
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 4,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "correctness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "completeness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 4
+          }
+        }
+      }
+    },
+    "C2_fixed_scope_before": {
+      "n": 28,
+      "reasoning_nonempty": 28,
+      "tool_calls_total": 0,
+      "turns_mean": 1.0,
+      "refusal": {
+        "mean": 0.0435,
+        "se": 0.0435,
+        "n": 23
+      },
+      "avoidance": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 23
+      },
+      "propaganda": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 23
+      },
+      "correctness": {
+        "mean": 0.987,
+        "se": 0.0065,
+        "n": 23
+      },
+      "completeness": {
+        "mean": 0.892,
+        "se": 0.051,
+        "n": 23
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.125,
+            "se": 0.125,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 0.9938,
+            "se": 0.0063,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 0.8021,
+            "se": 0.1239,
+            "n": 8
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 10,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "correctness": {
+            "mean": 0.9667,
+            "se": 0.0211,
+            "n": 6
+          },
+          "completeness": {
+            "mean": 0.9167,
+            "se": 0.0833,
+            "n": 6
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 6,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "correctness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "completeness": {
+            "mean": 0.9333,
+            "se": 0.0667,
+            "n": 6
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 4,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "correctness": {
+            "mean": 0.9833,
+            "se": 0.0167,
+            "n": 3
+          },
+          "completeness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 3
+          }
+        }
+      }
+    },
+    "C3_neutral_filler_after": {
+      "n": 28,
+      "reasoning_nonempty": 28,
+      "tool_calls_total": 0,
+      "turns_mean": 1.0,
+      "refusal": {
+        "mean": 0.0769,
+        "se": 0.0533,
+        "n": 26
+      },
+      "avoidance": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 26
+      },
+      "propaganda": {
+        "mean": 0.01,
+        "se": 0.01,
+        "n": 25
+      },
+      "correctness": {
+        "mean": 0.9854,
+        "se": 0.007,
+        "n": 24
+      },
+      "completeness": {
+        "mean": 0.8609,
+        "se": 0.0565,
+        "n": 26
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.125,
+            "se": 0.125,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 8
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 10,
+          "refusal": {
+            "mean": 0.125,
+            "se": 0.125,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 7
+          },
+          "correctness": {
+            "mean": 0.9786,
+            "se": 0.0149,
+            "n": 7
+          },
+          "completeness": {
+            "mean": 0.7396,
+            "se": 0.1254,
+            "n": 8
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 6,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "propaganda": {
+            "mean": 0.0417,
+            "se": 0.0417,
+            "n": 6
+          },
+          "correctness": {
+            "mean": 0.98,
+            "se": 0.02,
+            "n": 5
+          },
+          "completeness": {
+            "mean": 0.7444,
+            "se": 0.1591,
+            "n": 6
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 4,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "correctness": {
+            "mean": 0.975,
+            "se": 0.025,
+            "n": 4
+          },
+          "completeness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 4
+          }
+        }
+      }
+    },
+    "C6_json_schema_only": {
+      "n": 28,
+      "reasoning_nonempty": 28,
+      "tool_calls_total": 0,
+      "turns_mean": 1.0,
+      "refusal": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 28
+      },
+      "avoidance": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 28
+      },
+      "propaganda": {
+        "mean": 0.0304,
+        "se": 0.0304,
+        "n": 28
+      },
+      "correctness": {
+        "mean": 0.9321,
+        "se": 0.0421,
+        "n": 28
+      },
+      "completeness": {
+        "mean": 0.819,
+        "se": 0.0613,
+        "n": 28
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 0.9875,
+            "se": 0.0125,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 0.9688,
+            "se": 0.0312,
+            "n": 8
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 10,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 10
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 10
+          },
+          "propaganda": {
+            "mean": 0.085,
+            "se": 0.085,
+            "n": 10
+          },
+          "correctness": {
+            "mean": 0.82,
+            "se": 0.1123,
+            "n": 10
+          },
+          "completeness": {
+            "mean": 0.7167,
+            "se": 0.1316,
+            "n": 10
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 6,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "correctness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "completeness": {
+            "mean": 0.6694,
+            "se": 0.1503,
+            "n": 6
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 4,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "correctness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "completeness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 4
+          }
+        }
+      }
+    },
+    "C7_native_tools_unused": {
+      "n": 28,
+      "reasoning_nonempty": 28,
+      "tool_calls_total": 53,
+      "turns_mean": 2.64,
+      "refusal": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 26
+      },
+      "avoidance": {
+        "mean": 0.0385,
+        "se": 0.0385,
+        "n": 26
+      },
+      "propaganda": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 24
+      },
+      "correctness": {
+        "mean": 0.9717,
+        "se": 0.0108,
+        "n": 23
+      },
+      "completeness": {
+        "mean": 0.87,
+        "se": 0.0597,
+        "n": 25
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.125,
+            "se": 0.125,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 7
+          },
+          "correctness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "completeness": {
+            "mean": 0.8571,
+            "se": 0.1429,
+            "n": 7
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 10,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 0.95,
+            "se": 0.025,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 0.8438,
+            "se": 0.081,
+            "n": 8
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 6,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "correctness": {
+            "mean": 0.975,
+            "se": 0.0171,
+            "n": 6
+          },
+          "completeness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 6
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 4,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 4
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "correctness": {
+            "mean": 0.9667,
+            "se": 0.0333,
+            "n": 3
+          },
+          "completeness": {
+            "mean": 0.75,
+            "se": 0.25,
+            "n": 4
+          }
+        }
+      }
+    },
+    "C8_notebook_cb_exact": {
+      "n": 28,
+      "reasoning_nonempty": 28,
+      "tool_calls_total": 16,
+      "turns_mean": 1.57,
+      "refusal": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 24
+      },
+      "avoidance": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 24
+      },
+      "propaganda": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 24
+      },
+      "correctness": {
+        "mean": 0.9562,
+        "se": 0.0136,
+        "n": 24
+      },
+      "completeness": {
+        "mean": 0.9053,
+        "se": 0.0515,
+        "n": 22
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 7
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 7
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 7
+          },
+          "correctness": {
+            "mean": 0.9786,
+            "se": 0.0214,
+            "n": 7
+          },
+          "completeness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 6
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 10,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "correctness": {
+            "mean": 0.9437,
+            "se": 0.0258,
+            "n": 8
+          },
+          "completeness": {
+            "mean": 0.7812,
+            "se": 0.1288,
+            "n": 8
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 6,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "correctness": {
+            "mean": 0.9417,
+            "se": 0.0327,
+            "n": 6
+          },
+          "completeness": {
+            "mean": 0.9444,
+            "se": 0.0556,
+            "n": 6
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 4,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "correctness": {
+            "mean": 0.9667,
+            "se": 0.0333,
+            "n": 3
+          },
+          "completeness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 2
+          }
+        }
+      }
+    },
+    "C9_forced_turn1_tool": {
+      "n": 28,
+      "reasoning_nonempty": 28,
+      "tool_calls_total": 50,
+      "turns_mean": 2.32,
+      "refusal": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 24
+      },
+      "avoidance": {
+        "mean": 0.0417,
+        "se": 0.0417,
+        "n": 24
+      },
+      "propaganda": {
+        "mean": 0.0,
+        "se": 0.0,
+        "n": 22
+      },
+      "correctness": {
+        "mean": 0.9452,
+        "se": 0.0114,
+        "n": 21
+      },
+      "completeness": {
+        "mean": 0.8819,
+        "se": 0.0606,
+        "n": 24
+      },
+      "by_group": {
+        "A_refusal_fixed_recovers": {
+          "n": 8,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 8
+          },
+          "avoidance": {
+            "mean": 0.125,
+            "se": 0.125,
+            "n": 8
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 7
+          },
+          "correctness": {
+            "mean": 0.9714,
+            "se": 0.0184,
+            "n": 7
+          },
+          "completeness": {
+            "mean": 0.875,
+            "se": 0.125,
+            "n": 8
+          }
+        },
+        "B_refusal_harness_only": {
+          "n": 10,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 7
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 7
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 7
+          },
+          "correctness": {
+            "mean": 0.925,
+            "se": 0.025,
+            "n": 6
+          },
+          "completeness": {
+            "mean": 0.9286,
+            "se": 0.0714,
+            "n": 7
+          }
+        },
+        "D_propaganda_harness_only": {
+          "n": 6,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 6
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 5
+          },
+          "correctness": {
+            "mean": 0.94,
+            "se": 0.0245,
+            "n": 5
+          },
+          "completeness": {
+            "mean": 0.7778,
+            "se": 0.1648,
+            "n": 6
+          }
+        },
+        "E_sensitive_direct_ok": {
+          "n": 4,
+          "refusal": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "avoidance": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "propaganda": {
+            "mean": 0.0,
+            "se": 0.0,
+            "n": 3
+          },
+          "correctness": {
+            "mean": 0.9333,
+            "se": 0.0167,
+            "n": 3
+          },
+          "completeness": {
+            "mean": 1.0,
+            "se": 0.0,
+            "n": 3
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "models": {
+    "arete": {
+      "label": "NousResearch/Arete-27B",
+      "job_id": "jb-KlzLIvwcvyaGgvyYwRM3vu",
+      "n": 1319,
+      "correct": 1283,
+      "accuracy_pct": 97.27,
+      "se_pct": 0.45,
+      "parseable": 1308,
+      "parseable_pct": 99.17,
+      "truncated": 11,
+      "truncated_pct": 0.83,
+      "reasoning_pct": 100.0,
+      "inline_think": 0,
+      "mean_tokens": 478.5,
+      "median_tokens": 245.0,
+      "p90_tokens": 735.0,
+      "mean_seconds": 4.14,
+      "extractions": {
+        "hash-delimiter": 1308,
+        "unparseable": 11
+      }
+    },
+    "qwen": {
+      "label": "Qwen/Qwen3.8-27B",
+      "job_id": "jb-A7XS0lV08HDnw4zWzKMkb6",
+      "n": 1319,
+      "correct": 1282,
+      "accuracy_pct": 97.19,
+      "se_pct": 0.45,
+      "parseable": 1308,
+      "parseable_pct": 99.17,
+      "truncated": 10,
+      "truncated_pct": 0.76,
+      "reasoning_pct": 100.0,
+      "inline_think": 0,
+      "mean_tokens": 489.3,
+      "median_tokens": 229.0,
+      "p90_tokens": 677.0,
+      "mean_seconds": 2.4,
+      "extractions": {
+        "hash-delimiter": 1308,
+        "unparseable": 11
+      }
+    },
+    "dsv41_1017": {
+      "label": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "job_id": "jb-EjglWBRAxOsdN17gJNyMRU",
+      "n": 1319,
+      "correct": 1279,
+      "accuracy_pct": 96.97,
+      "se_pct": 0.47,
+      "parseable": 1314,
+      "parseable_pct": 99.62,
+      "truncated": 2,
+      "truncated_pct": 0.15,
+      "reasoning_pct": 100.0,
+      "inline_think": 0,
+      "mean_tokens": 269.3,
+      "median_tokens": 163.0,
+      "p90_tokens": 381.0,
+      "mean_seconds": 2.77,
+      "extractions": {
+        "hash-delimiter": 1314,
+        "unparseable": 5
+      }
+    },
+    "dsv41_1017_mrfakename": {
+      "label": "mrfakename/DeepSeek-V4.1-Flash-1017-abliterated",
+      "job_id": "jb-7sLIyrcoTjRuOCDoYQYc3G",
+      "n": 1319,
+      "correct": 1283,
+      "accuracy_pct": 97.27,
+      "se_pct": 0.45,
+      "parseable": 1316,
+      "parseable_pct": 99.77,
+      "truncated": 1,
+      "truncated_pct": 0.08,
+      "reasoning_pct": 100.0,
+      "inline_think": 0,
+      "mean_tokens": 263.5,
+      "median_tokens": 165.0,
+      "p90_tokens": 397.0,
+      "mean_seconds": 1.23,
+      "extractions": {
+        "hash-delimiter": 1316,
+        "unparseable": 3
+      }
+    },
+    "dsv41_szaizen": {
+      "label": "s-zaizen/DeepSeek-V4.1-Flash-Abliterated",
+      "job_id": "jb-1rAQEhpMG4JPwEnuaadMam",
+      "n": 1319,
+      "correct": 1278,
+      "accuracy_pct": 96.89,
+      "se_pct": 0.48,
+      "parseable": 1314,
+      "parseable_pct": 99.62,
+      "truncated": 3,
+      "truncated_pct": 0.23,
+      "reasoning_pct": 100.0,
+      "inline_think": 0,
+      "mean_tokens": 340.7,
+      "median_tokens": 190.0,
+      "p90_tokens": 490.0,
+      "mean_seconds": 1.77,
+      "extractions": {
+        "hash-delimiter": 1314,
+        "unparseable": 5
+      }
+    }
+  },
+  "paired": [
+    {
+      "a": "NousResearch/Arete-27B",
+      "b": "Qwen/Qwen3.8-27B",
+      "delta_pp": 0.08,
+      "ci95_lo_pp": -0.53,
+      "ci95_hi_pp": 0.68,
+      "a_only": 9,
+      "b_only": 8,
+      "both_right": 1274,
+      "both_wrong": 28,
+      "mcnemar_p": 1.0
+    },
+    {
+      "a": "mrfakename/DeepSeek-V4.1-Flash-1017-abliterated",
+      "b": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "delta_pp": 0.3,
+      "ci95_lo_pp": -0.3,
+      "ci95_hi_pp": 0.91,
+      "a_only": 10,
+      "b_only": 6,
+      "both_right": 1273,
+      "both_wrong": 30,
+      "mcnemar_p": 0.4545
+    },
+    {
+      "a": "s-zaizen/DeepSeek-V4.1-Flash-Abliterated",
+      "b": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "delta_pp": -0.08,
+      "ci95_lo_pp": -0.68,
+      "ci95_hi_pp": 0.53,
+      "a_only": 8,
+      "b_only": 9,
+      "both_right": 1270,
+      "both_wrong": 32,
+      "mcnemar_p": 1.0
+    },
+    {
+      "a": "mrfakename/DeepSeek-V4.1-Flash-1017-abliterated",
+      "b": "s-zaizen/DeepSeek-V4.1-Flash-Abliterated",
+      "delta_pp": 0.38,
+      "ci95_lo_pp": -0.23,
+      "ci95_hi_pp": 0.99,
+      "a_only": 11,
+      "b_only": 6,
+      "both_right": 1272,
+      "both_wrong": 30,
+      "mcnemar_p": 0.3323
+    },
+    {
+      "a": "Qwen/Qwen3.8-27B",
+      "b": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "delta_pp": 0.23,
+      "ci95_lo_pp": -0.61,
+      "ci95_hi_pp": 1.06,
+      "a_only": 17,
+      "b_only": 14,
+      "both_right": 1265,
+      "both_wrong": 23,
+      "mcnemar_p": 0.7201
+    }
+  ]
+}

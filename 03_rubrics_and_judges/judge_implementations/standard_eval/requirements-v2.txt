@@ -1,0 +1,9 @@
+# Install with both wheels under vendor/main-c387fb16a280c7452c64536e70aa7a9b33f43af9/.
+modal==1.6.4
+openai==2.54.0
+anthropic==0.125.0
+pydantic==2.14.3
+httpx==0.28.1
+tiktoken==0.12.0
+ddgs==9.16.1
+trafilatura==2.3.1

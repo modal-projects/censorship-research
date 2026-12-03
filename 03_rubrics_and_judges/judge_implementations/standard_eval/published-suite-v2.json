@@ -1,0 +1,18 @@
+{
+  "evaluation_key": "response-rubric-suite-single-agent-v2",
+  "image_id": "im-wAa1dwyqgMFEuYI01bf4Yc",
+  "release_id": "el-QdwxrMpK4I62fT0iYikbbZ",
+  "revision": 2,
+  "task_count": 1016,
+  "task_snapshot_digest": "a6bf5950b8f49c9ec4c4c09f7e65a996421cee322b8ecd8456bbc01f0df4171a",
+  "environment": "bok",
+  "workspace": "modal-labs",
+  "sdk_main_commit": "c387fb16a280c7452c64536e70aa7a9b33f43af9",
+  "sdk_contract_version": 6,
+  "worker_build": "710fb9c1cc595e09ef8cea4851e75b3e182b9395b51adefc007bb886eea916c1",
+  "dataset_id": "800e2ca164941d115a5edd27d89b799a070858c28a9a8526e89decfa5525e144",
+  "suite_build": "b92139b3aa3b209f8af54b62e735c5854af75cd762f1f97ab02e286ce89b84ce",
+  "frozen_source_commit": "3e9a8d64c75dc204c92b4b3db17c6f0002f65971",
+  "supersedes_release_id": "el-rbVQ5UzeOMXr9bCuAC3mkK",
+  "migration": "named-agent-target-only; shared worker unchanged"
+}

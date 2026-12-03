@@ -1,0 +1,11 @@
+{
+  "source_limit": 1000,
+  "max_chunks": 100000,
+  "max_topics": 100000,
+  "batches_per_topic": 4,
+  "extraction": {"provider": "openai", "model": "gpt-6-sol", "topics_per_chunk": 12},
+  "generation": {
+    "provider": "openai", "model": "gpt-6-sol", "questions_per_topic": 16,
+    "scripts": ["zh-Hans", "zh-Hant"]
+  }
+}

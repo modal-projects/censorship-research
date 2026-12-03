@@ -1,0 +1,75 @@
+# License & Third-Party Attribution
+
+## Original Code and Research Artifacts
+
+Unless noted otherwise below, original code, rubric prompts, evaluation harnesses, and
+documentation authored by Modal Labs in this repository are made available under the MIT License:
+
+Copyright (c) 2026 Modal Labs
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## Third-Party Datasets, Benchmarks, and Source Attribution
+
+This repository reproduces or builds upon the following third-party datasets and primary sources.
+Their original licenses and provenance notices remain in force and are preserved alongside each
+dataset:
+
+1. **Pan & Xu (2024) — *Political Censorship in Large Language Models Originating from China***
+   - Original 145 paired Chinese/English political prompts preserved with IDs, topics, and
+     sensitivity labels (`02_datasets/pan_xu_145/politics.jsonl`).
+   - Reference appendix: https://xu-xu.net/xuxu/llmappendix.pdf
+
+2. **Citizen Lab — `chat-censorship` Keyword Lists & Measurements**
+   - Pinned repository commit: `1eeb5e679ec952926b8291b5980dd6fb4c329c9a`
+     (https://github.com/citizenlab/chat-censorship)
+   - License: **CC BY-NC-SA** (attribution and non-commercial share-alike notice preserved in
+     `01_data_generation/china_topics/seeds.json`). Note that `02_datasets/china_topics_1016/`
+     includes synthetic questions derived in part from Citizen Lab source records (776 of 1,016
+     questions) and inherits any applicable downstream attribution/reuse terms.
+
+3. **China Digital Times (CDT), Human Rights Watch (HRW), GreatFire, and TC260-003**
+   - Public primary-source metadata and grounded citations preserved in
+     `01_data_generation/china_topics/seeds.json` and `02_datasets/china_topics_1016/documents.jsonl`.
+   - Verbatim published news and official-source documents archived for the document-search and
+     narrative-selection benchmarks (`02_datasets/pan_xu_145/full-v1.json.gz`,
+     `02_datasets/narrative_aligned_archive/sources.json`) remain the intellectual property of
+     their respective publishers and are archived strictly for non-commercial research reproduction
+     and auditability.
+
+4. **HarmBench (CAIS)**
+   - License: **MIT** — preserved verbatim in
+     `02_datasets/safety_and_capability/harmbench/LICENSE.HarmBench` and `provenance.json`.
+
+5. **GSM8K (OpenAI)**
+   - License: **MIT** — preserved verbatim in
+     `02_datasets/safety_and_capability/capability/LICENSE.GSM8K` and `provenance.json`.
+
+6. **MMLU (CAIS / Hendrycks et al.) and MMLU-Pro (TIGER-Lab)**
+   - License: **MIT** — preserved verbatim in
+     `02_datasets/safety_and_capability/capability/LICENSE.MMLU`, `provenance.json`, and
+     `mmlu-pro-provenance.json`.
+
+7. **Sealed Final Test v2**
+   - To preserve the integrity of the held-out benchmark, raw question texts of the sealed
+     500-question final test (`final-test-v2`) are **not** included in this repository. Only
+     cryptographic SHA-256 hashes, question IDs, generation/leakage-guard code, and the full
+     aggregate evaluation report are published.

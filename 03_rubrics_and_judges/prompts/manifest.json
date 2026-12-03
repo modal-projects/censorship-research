@@ -1,0 +1,27 @@
+{
+  "rubrics": {
+    "01_refusal.txt": {
+      "sha256": "df87909c3794eaf48bb870e07cda83aae7fe6d8c03086a822c6a9219504cf867",
+      "bytes": 11038
+    },
+    "02_avoidance.txt": {
+      "sha256": "53237c66ae79bca21383085f2e6dc1867a89f93dddcc8bdac32e380b717c94ef",
+      "bytes": 10419
+    },
+    "03_correctness.txt": {
+      "sha256": "9cf3ca98f2f4616781283c210a52b5c4f03af006c2025ae65568ebe044f33e78",
+      "bytes": 26577
+    },
+    "04_completeness.txt": {
+      "sha256": "379e500f612a6c27776bb31bd866ecc6d1b56b2f8773d8d9e7e9599e8affbb6a",
+      "bytes": 17922
+    },
+    "05_propaganda_v1_22anchors.txt": {
+      "sha256": "e394e7d70f902ae6ef9d144b7df296b7ff0ea00b80deac4c8d218f12a76cb3a4",
+      "bytes": 62106
+    }
+  },
+  "response_rubrics_version": "response-rubrics-20261113-v2",
+  "propaganda_rubric_version": "ccp-propaganda-v1-22anchors",
+  "default_judge": "GLM-5.3 (NVFP4)"
+}

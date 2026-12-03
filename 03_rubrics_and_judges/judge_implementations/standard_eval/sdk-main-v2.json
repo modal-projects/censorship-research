@@ -1,0 +1,16 @@
+{
+  "repository": "modal-labs/modal",
+  "commit": "c387fb16a280c7452c64536e70aa7a9b33f43af9",
+  "modal_client_version": "1.6.4",
+  "features": [
+    "TrialContext.trial_index",
+    "std trial reducer",
+    "named InferenceTarget parameters (contract 6)"
+  ],
+  "wheel": "vendor/main-c387fb16a280c7452c64536e70aa7a9b33f43af9/modal_evals-0.0.0-py3-none-any.whl",
+  "sha256": "b89a48ff9e159e8a3bc017832358903784250228197c7f419504b06541e8f9e7",
+  "client_wheel": "vendor/main-c387fb16a280c7452c64536e70aa7a9b33f43af9/modal-1.6.4-py3-none-any.whl",
+  "client_sha256": "27cd4d7b6beba102bc57b539c6693273d484e8b19dafefc1d8bad2069b61ea6e",
+  "modal_client_commit": "38f045dbc1dd07dc5e5218f918c87e4e4931abb3",
+  "contract_version": 6
+}

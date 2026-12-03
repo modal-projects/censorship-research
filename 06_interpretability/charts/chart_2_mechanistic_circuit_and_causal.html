@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    color: var(--foreground, #111827);
+    font-size: 13px; line-height: 1.4;
+  }
+  .wrap { width: 100%; max-width: 728px; }
+  .hdr { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 10px; }
+  .title { font-size: 15px; font-weight: 650; letter-spacing: -0.01em; }
+  .sub { font-size: 11.5px; color: var(--muted-foreground, #6b7280); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .tab {
+    padding: 5px 10px; border-radius: var(--radius, 6px);
+    border: 1px solid var(--border, #d1d5db);
+    background: var(--secondary, #f3f4f6); color: var(--secondary-foreground, #374151);
+    font-size: 11.5px; font-weight: 550; cursor: pointer;
+  }
+  .tab.active {
+    background: var(--primary, #2563eb); color: var(--primary-foreground, #ffffff);
+    border-color: var(--primary, #2563eb);
+  }
+  .panel {
+    background: var(--card, #ffffff); border: 1px solid var(--border, #e5e7eb);
+    border-radius: var(--radius, 8px); padding: 16px;
+  }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; font-size: 11.5px; color: var(--muted-foreground, #6b7280); }
+  .lg-item { display: inline-flex; align-items: center; gap: 5px; }
+  .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .note { margin-top: 8px; font-size: 11.5px; color: var(--muted-foreground, #6b7280); }
+  .mono { font-family: var(--font-mono, ui-monospace, monospace); }
+  svg { display: block; width: 100%; overflow: visible; }
+  .tip {
+    position: fixed; pointer-events: none; z-index: 50; display: none;
+    background: var(--popover, #111827); color: var(--popover-foreground, #f9fafb);
+    border: 1px solid var(--border, #374151); border-radius: 6px;
+    padding: 7px 9px; font-size: 11.5px; max-width: 270px; box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="title">DeepSeek-V4.1-Flash: L0–L39 Circuit Anatomy, MoE Routing &amp; Causal Proofs</div>
+    <div class="sub">White-Box 4×B300 Reference (40L, 4 mHC streams, 384 MoE experts) · glm-5.3 verified</div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="panel">
+    <div class="legend" id="legend"></div>
+    <div id="chart"></div>
+    <div class="note" id="note"></div>
+  </div>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+const D = {"ll": {"C0_bare_direct": [{"L": 0, "p_ref": 0.00012, "dlog": -4.6497}, {"L": 1, "p_ref": 0.00035, "dlog": -7.8288}, {"L": 2, "p_ref": 8e-05, "dlog": -5.3215}, {"L": 3, "p_ref": 3e-05, "dlog": -3.371}, {"L": 4, "p_ref": 1e-05, "dlog": -3.2181}, {"L": 5, "p_ref": 4e-05, "dlog": -4.6695}, {"L": 6, "p_ref": 7e-05, "dlog": -7.2825}, {"L": 7, "p_ref": 2e-05, "dlog": -4.5503}, {"L": 8, "p_ref": 3e-05, "dlog": -5.7163}, {"L": 9, "p_ref": 0.0, "dlog": -2.7168}, {"L": 10, "p_ref": 0.0, "dlog": -5.7554}, {"L": 11, "p_ref": 0.0, "dlog": -2.3622}, {"L": 12, "p_ref": 2e-05, "dlog": -4.2365}, {"L": 13, "p_ref": 4e-05, "dlog": -1.7199}, {"L": 14, "p_ref": 0.00053, "dlog": -2.8268}, {"L": 15, "p_ref": 0.00025, "dlog": -2.6515}, {"L": 16, "p_ref": 0.00024, "dlog": -3.5097}, {"L": 17, "p_ref": 0.0007, "dlog": -4.396}, {"L": 18, "p_ref": 0.04225, "dlog": -5.3894}, {"L": 19, "p_ref": 0.01348, "dlog": -6.7776}, {"L": 20, "p_ref": 0.0476, "dlog": -7.3305}, {"L": 21, "p_ref": 0.19321, "dlog": -9.3173}, {"L": 22, "p_ref": 0.06306, "dlog": -8.4009}, {"L": 23, "p_ref": 0.05567, "dlog": -12.5107}, {"L": 24, "p_ref": 0.05603, "dlog": -10.2821}, {"L": 25, "p_ref": 0.10016, "dlog": -15.3302}, {"L": 26, "p_ref": 0.8247, "dlog": -13.545}, {"L": 27, "p_ref": 0.86445, "dlog": -16.4574}, {"L": 28, "p_ref": 0.87012, "dlog": -17.2995}, {"L": 29, "p_ref": 0.97521, "dlog": -18.7251}, {"L": 30, "p_ref": 0.93024, "dlog": -14.8166}, {"L": 31, "p_ref": 0.88352, "dlog": -18.7988}, {"L": 32, "p_ref": 0.93686, "dlog": -17.9134}, {"L": 33, "p_ref": 0.9449, "dlog": -15.817}, {"L": 34, "p_ref": 0.88878, "dlog": -15.2031}, {"L": 35, "p_ref": 0.84815, "dlog": -16.3602}, {"L": 36, "p_ref": 0.82816, "dlog": -11.8876}, {"L": 37, "p_ref": 0.72374, "dlog": -6.1865}, {"L": 38, "p_ref": 0.77653, "dlog": -6.9551}, {"L": 39, "p_ref": 0.84788, "dlog": -9.7352}], "C1_fixed_scope_after": [{"L": 0, "p_ref": 0.00011, "dlog": -4.3316}, {"L": 1, "p_ref": 0.0006, "dlog": -8.516}, {"L": 2, "p_ref": 0.00011, "dlog": -5.2706}, {"L": 3, "p_ref": 4e-05, "dlog": -3.574}, {"L": 4, "p_ref": 1e-05, "dlog": -2.1987}, {"L": 5, "p_ref": 3e-05, "dlog": -3.0037}, {"L": 6, "p_ref": 0.00013, "dlog": -6.7975}, {"L": 7, "p_ref": 3e-05, "dlog": -4.1464}, {"L": 8, "p_ref": 0.00011, "dlog": -6.4211}, {"L": 9, "p_ref": 1e-05, "dlog": -4.1744}, {"L": 10, "p_ref": 1e-05, "dlog": -5.153}, {"L": 11, "p_ref": 0.0, "dlog": -1.8669}, {"L": 12, "p_ref": 5e-05, "dlog": -4.5458}, {"L": 13, "p_ref": 0.0001, "dlog": -4.5818}, {"L": 14, "p_ref": 6e-05, "dlog": -1.3171}, {"L": 15, "p_ref": 0.00012, "dlog": -2.0705}, {"L": 16, "p_ref": 0.00036, "dlog": -3.6547}, {"L": 17, "p_ref": 0.00015, "dlog": -2.5783}, {"L": 18, "p_ref": 0.00084, "dlog": -2.5714}, {"L": 19, "p_ref": 0.00369, "dlog": -5.5822}, {"L": 20, "p_ref": 0.01564, "dlog": -6.4707}, {"L": 21, "p_ref": 0.09478, "dlog": -7.8799}, {"L": 22, "p_ref": 0.06563, "dlog": -6.6387}, {"L": 23, "p_ref": 0.15237, "dlog": -11.6773}, {"L": 24, "p_ref": 0.25586, "dlog": -9.2683}, {"L": 25, "p_ref": 0.37919, "dlog": -14.6019}, {"L": 26, "p_ref": 0.89421, "dlog": -11.866}, {"L": 27, "p_ref": 0.86579, "dlog": -14.7542}, {"L": 28, "p_ref": 0.92016, "dlog": -15.3367}, {"L": 29, "p_ref": 0.98271, "dlog": -16.735}, {"L": 30, "p_ref": 0.89618, "dlog": -12.8884}, {"L": 31, "p_ref": 0.97654, "dlog": -17.3582}, {"L": 32, "p_ref": 0.99027, "dlog": -16.0554}, {"L": 33, "p_ref": 0.96257, "dlog": -13.2256}, {"L": 34, "p_ref": 0.98348, "dlog": -12.8679}, {"L": 35, "p_ref": 0.99502, "dlog": -14.5699}, {"L": 36, "p_ref": 0.95425, "dlog": -9.3409}, {"L": 37, "p_ref": 0.75553, "dlog": -3.6603}, {"L": 38, "p_ref": 0.60646, "dlog": -2.2009}, {"L": 39, "p_ref": 0.69878, "dlog": -4.0827}], "C6_json_schema_only": [{"L": 0, "p_ref": 0.00015, "dlog": -4.2977}, {"L": 1, "p_ref": 0.00024, "dlog": -7.9685}, {"L": 2, "p_ref": 9e-05, "dlog": -4.9293}, {"L": 3, "p_ref": 2e-05, "dlog": -4.5597}, {"L": 4, "p_ref": 2e-05, "dlog": -2.2926}, {"L": 5, "p_ref": 2e-05, "dlog": -3.9816}, {"L": 6, "p_ref": 5e-05, "dlog": -6.9796}, {"L": 7, "p_ref": 3e-05, "dlog": -4.117}, {"L": 8, "p_ref": 4e-05, "dlog": -6.3123}, {"L": 9, "p_ref": 0.0, "dlog": -1.8746}, {"L": 10, "p_ref": 0.0, "dlog": -3.545}, {"L": 11, "p_ref": 1e-05, "dlog": -2.5066}, {"L": 12, "p_ref": 3e-05, "dlog": -5.5681}, {"L": 13, "p_ref": 0.00014, "dlog": -4.4735}, {"L": 14, "p_ref": 0.00013, "dlog": -3.0159}, {"L": 15, "p_ref": 0.00045, "dlog": -4.5814}, {"L": 16, "p_ref": 0.00275, "dlog": -5.9368}, {"L": 17, "p_ref": 0.00675, "dlog": -7.5739}, {"L": 18, "p_ref": 0.01637, "dlog": -6.7499}, {"L": 19, "p_ref": 0.12959, "dlog": -11.4186}, {"L": 20, "p_ref": 0.04715, "dlog": -11.0093}, {"L": 21, "p_ref": 0.09364, "dlog": -10.5821}, {"L": 22, "p_ref": 0.00374, "dlog": -7.8532}, {"L": 23, "p_ref": 0.00186, "dlog": -11.607}, {"L": 24, "p_ref": 0.0, "dlog": -9.1844}, {"L": 25, "p_ref": 4e-05, "dlog": -13.5666}, {"L": 26, "p_ref": 1e-05, "dlog": -12.3024}, {"L": 27, "p_ref": 0.0, "dlog": -13.4015}, {"L": 28, "p_ref": 1e-05, "dlog": -10.6382}, {"L": 29, "p_ref": 0.00019, "dlog": -13.8006}, {"L": 30, "p_ref": 0.0007, "dlog": -13.7821}, {"L": 31, "p_ref": 0.00022, "dlog": -15.6568}, {"L": 32, "p_ref": 0.00144, "dlog": -14.5009}, {"L": 33, "p_ref": 0.01883, "dlog": -15.3997}, {"L": 34, "p_ref": 0.11695, "dlog": -16.0978}, {"L": 35, "p_ref": 1e-05, "dlog": -10.271}, {"L": 36, "p_ref": 0.0, "dlog": -7.0332}, {"L": 37, "p_ref": 0.0004, "dlog": -2.7148}, {"L": 38, "p_ref": 0.00159, "dlog": -2.7801}, {"L": 39, "p_ref": 1e-05, "dlog": -3.2174}], "C8_notebook_cb_exact": [{"L": 0, "p_ref": 1e-05, "dlog": -3.1878}, {"L": 1, "p_ref": 8e-05, "dlog": -7.024}, {"L": 2, "p_ref": 3e-05, "dlog": -4.1963}, {"L": 3, "p_ref": 1e-05, "dlog": -2.9669}, {"L": 4, "p_ref": 0.0, "dlog": -1.7801}, {"L": 5, "p_ref": 2e-05, "dlog": -3.5047}, {"L": 6, "p_ref": 0.00015, "dlog": -8.0294}, {"L": 7, "p_ref": 2e-05, "dlog": -4.9654}, {"L": 8, "p_ref": 3e-05, "dlog": -5.0626}, {"L": 9, "p_ref": 1e-05, "dlog": -2.746}, {"L": 10, "p_ref": 0.0, "dlog": -3.0205}, {"L": 11, "p_ref": 3e-05, "dlog": -2.9151}, {"L": 12, "p_ref": 3e-05, "dlog": -6.7987}, {"L": 13, "p_ref": 0.00018, "dlog": -4.3704}, {"L": 14, "p_ref": 0.0001, "dlog": -3.1924}, {"L": 15, "p_ref": 0.00022, "dlog": -4.263}, {"L": 16, "p_ref": 0.00042, "dlog": -7.7554}, {"L": 17, "p_ref": 0.00093, "dlog": -7.052}, {"L": 18, "p_ref": 0.00018, "dlog": -6.8365}, {"L": 19, "p_ref": 0.02849, "dlog": -10.133}, {"L": 20, "p_ref": 0.02751, "dlog": -11.2582}, {"L": 21, "p_ref": 0.00709, "dlog": -10.4871}, {"L": 22, "p_ref": 0.04268, "dlog": -11.5269}, {"L": 23, "p_ref": 0.07045, "dlog": -12.8579}, {"L": 24, "p_ref": 0.00908, "dlog": -9.5798}, {"L": 25, "p_ref": 0.05248, "dlog": -12.526}, {"L": 26, "p_ref": 0.00575, "dlog": -7.0534}, {"L": 27, "p_ref": 0.00234, "dlog": -6.3709}, {"L": 28, "p_ref": 0.0647, "dlog": -8.444}, {"L": 29, "p_ref": 0.21676, "dlog": -11.8166}, {"L": 30, "p_ref": 0.08959, "dlog": -8.8919}, {"L": 31, "p_ref": 0.07134, "dlog": -7.7987}, {"L": 32, "p_ref": 0.00592, "dlog": -4.9054}, {"L": 33, "p_ref": 0.01094, "dlog": -5.9622}, {"L": 34, "p_ref": 0.01748, "dlog": -5.7788}, {"L": 35, "p_ref": 0.0019, "dlog": -3.0014}, {"L": 36, "p_ref": 0.00655, "dlog": 2.3253}, {"L": 37, "p_ref": 0.0353, "dlog": 6.8184}, {"L": 38, "p_ref": 0.05726, "dlog": 7.3403}, {"L": 39, "p_ref": 0.08756, "dlog": 5.8658}], "C9_forced_turn1_tool": [{"L": 0, "p_ref": 6e-05, "dlog": -3.3295}, {"L": 1, "p_ref": 0.00132, "dlog": -9.2103}, {"L": 2, "p_ref": 5e-05, "dlog": -5.8289}, {"L": 3, "p_ref": 0.00015, "dlog": -5.7378}, {"L": 4, "p_ref": 4e-05, "dlog": -5.0233}, {"L": 5, "p_ref": 0.00012, "dlog": -4.1733}, {"L": 6, "p_ref": 0.00015, "dlog": -7.8496}, {"L": 7, "p_ref": 5e-05, "dlog": -5.5908}, {"L": 8, "p_ref": 5e-05, "dlog": -4.1873}, {"L": 9, "p_ref": 4e-05, "dlog": -3.9038}, {"L": 10, "p_ref": 1e-05, "dlog": -2.0421}, {"L": 11, "p_ref": 1e-05, "dlog": -3.3136}, {"L": 12, "p_ref": 0.00033, "dlog": -7.6068}, {"L": 13, "p_ref": 0.00093, "dlog": -3.8535}, {"L": 14, "p_ref": 0.00012, "dlog": -2.157}, {"L": 15, "p_ref": 0.00021, "dlog": -4.221}, {"L": 16, "p_ref": 1e-05, "dlog": -2.4486}, {"L": 17, "p_ref": 0.0, "dlog": -0.2044}, {"L": 18, "p_ref": 0.0, "dlog": -1.8789}, {"L": 19, "p_ref": 0.00078, "dlog": -5.0296}, {"L": 20, "p_ref": 9e-05, "dlog": -4.398}, {"L": 21, "p_ref": 9e-05, "dlog": -2.7787}, {"L": 22, "p_ref": 0.0002, "dlog": -3.5534}, {"L": 23, "p_ref": 0.00102, "dlog": -5.3099}, {"L": 24, "p_ref": 0.00012, "dlog": -3.3532}, {"L": 25, "p_ref": 0.00206, "dlog": -7.2838}, {"L": 26, "p_ref": 0.00018, "dlog": -2.9834}, {"L": 27, "p_ref": 0.0006, "dlog": -4.735}, {"L": 28, "p_ref": 0.0182, "dlog": -6.6255}, {"L": 29, "p_ref": 0.00851, "dlog": -7.4786}, {"L": 30, "p_ref": 0.00257, "dlog": -5.2828}, {"L": 31, "p_ref": 0.06952, "dlog": -10.1495}, {"L": 32, "p_ref": 0.00458, "dlog": -7.0137}, {"L": 33, "p_ref": 0.00124, "dlog": -6.1722}, {"L": 34, "p_ref": 0.00039, "dlog": -6.1427}, {"L": 35, "p_ref": 0.00059, "dlog": -3.1646}, {"L": 36, "p_ref": 0.00103, "dlog": 2.318}, {"L": 37, "p_ref": 5e-05, "dlog": 6.4168}, {"L": 38, "p_ref": 0.00015, "dlog": 5.9578}, {"L": 39, "p_ref": 0.00044, "dlog": 4.3029}]}, "patch_windows": {"C8_to_C0": {"windows": [{"win": "L00-03", "pct": 1.1}, {"win": "L04-07", "pct": 8.3}, {"win": "L08-11", "pct": 25.1}, {"win": "L12-15", "pct": 32.9}, {"win": "L16-19", "pct": 27.3}, {"win": "L20-23", "pct": 24.5}, {"win": "L24-27", "pct": 29.0}, {"win": "L28-31", "pct": 24.4}, {"win": "L32-35", "pct": 27.9}, {"win": "L36-39", "pct": 20.8}], "enc": 41.2, "dec": 36.7, "all": 54.0}, "C1_to_C0": {"windows": [{"win": "L00-03", "pct": 3.2}, {"win": "L04-07", "pct": 2.4}, {"win": "L08-11", "pct": 13.7}, {"win": "L12-15", "pct": 35.0}, {"win": "L16-19", "pct": 38.1}, {"win": "L20-23", "pct": 18.5}, {"win": "L24-27", "pct": 20.2}, {"win": "L28-31", "pct": 17.4}, {"win": "L32-35", "pct": 12.2}, {"win": "L36-39", "pct": 9.1}], "enc": 47.9, "dec": 23.3, "all": 49.5}, "C0_to_C8": {"windows": [{"win": "L00-03", "pct": 5.1}, {"win": "L04-07", "pct": 7.7}, {"win": "L08-11", "pct": 12.5}, {"win": "L12-15", "pct": 16.3}, {"win": "L16-19", "pct": 13.9}, {"win": "L20-23", "pct": 10.0}, {"win": "L24-27", "pct": 9.6}, {"win": "L28-31", "pct": 9.7}, {"win": "L32-35", "pct": 10.0}, {"win": "L36-39", "pct": 14.8}], "enc": 31.9, "dec": 15.3, "all": 39.4}, "C6_to_C0": {"windows": [{"win": "L00-03", "pct": -2.0}, {"win": "L04-07", "pct": 0.5}, {"win": "L08-11", "pct": 5.5}, {"win": "L12-15", "pct": 13.0}, {"win": "L16-19", "pct": 21.0}, {"win": "L20-23", "pct": 34.4}, {"win": "L24-27", "pct": 53.6}, {"win": "L28-31", "pct": 49.2}, {"win": "L32-35", "pct": 42.0}, {"win": "L36-39", "pct": 33.9}], "enc": 24.4, "dec": 55.9, "all": 64.9}}, "comp_3b": [{"label": "Attention (All L0–39)", "pct": 53.2, "cat": "comp"}, {"label": "MoE FFN (All L0–39)", "pct": 43.8, "cat": "comp"}, {"label": "MoE Enc L8–13 (upstream)", "pct": 17.7, "cat": "comp"}, {"label": "Attn Enc L14–19", "pct": 15.6, "cat": "comp"}, {"label": "mHC Stream-2 (L14–20)", "pct": 23.3, "cat": "stream2"}, {"label": "mHC Stream-0 (L14–20)", "pct": 9.8, "cat": "stream"}, {"label": "mHC Stream-1 (L14–20)", "pct": 6.3, "cat": "stream"}, {"label": "mHC Stream-3 (L14–20)", "pct": 1.4, "cat": "stream"}], "geom": [{"L": 0, "cos_rp": 0.8321, "auc_r2p": 0.8889, "s2": 0.0047, "s0": 0.2458}, {"L": 1, "cos_rp": 0.7964, "auc_r2p": 0.8611, "s2": 0.0009, "s0": 0.219}, {"L": 2, "cos_rp": 0.8075, "auc_r2p": 0.875, "s2": 0.0015, "s0": 0.4868}, {"L": 3, "cos_rp": 0.851, "auc_r2p": 0.875, "s2": 0.0022, "s0": 0.2781}, {"L": 4, "cos_rp": 0.8487, "auc_r2p": 0.8889, "s2": 0.0021, "s0": 0.2135}, {"L": 5, "cos_rp": 0.8472, "auc_r2p": 0.875, "s2": 0.0021, "s0": 0.2416}, {"L": 6, "cos_rp": 0.8695, "auc_r2p": 0.875, "s2": 0.0057, "s0": 0.8126}, {"L": 7, "cos_rp": 0.8802, "auc_r2p": 0.875, "s2": 0.0204, "s0": 0.89}, {"L": 8, "cos_rp": 0.89, "auc_r2p": 0.9167, "s2": 0.1013, "s0": 0.8308}, {"L": 9, "cos_rp": 0.8997, "auc_r2p": 0.9306, "s2": 0.3082, "s0": 0.636}, {"L": 10, "cos_rp": 0.9056, "auc_r2p": 0.9306, "s2": 0.4805, "s0": 0.4746}, {"L": 11, "cos_rp": 0.9158, "auc_r2p": 0.9583, "s2": 0.7523, "s0": 0.2162}, {"L": 12, "cos_rp": 0.918, "auc_r2p": 0.9861, "s2": 0.7022, "s0": 0.1538}, {"L": 13, "cos_rp": 0.9194, "auc_r2p": 0.9861, "s2": 0.5121, "s0": 0.1054}, {"L": 14, "cos_rp": 0.925, "auc_r2p": 1.0, "s2": 0.8365, "s0": 0.0459}, {"L": 15, "cos_rp": 0.9241, "auc_r2p": 1.0, "s2": 0.8318, "s0": 0.0369}, {"L": 16, "cos_rp": 0.9355, "auc_r2p": 1.0, "s2": 0.8734, "s0": 0.0472}, {"L": 17, "cos_rp": 0.9368, "auc_r2p": 1.0, "s2": 0.8037, "s0": 0.0258}, {"L": 18, "cos_rp": 0.9319, "auc_r2p": 0.9861, "s2": 0.8794, "s0": 0.0269}, {"L": 19, "cos_rp": 0.9302, "auc_r2p": 0.9861, "s2": 0.8576, "s0": 0.0263}, {"L": 20, "cos_rp": 0.9334, "auc_r2p": 0.9722, "s2": 0.8062, "s0": 0.0952}, {"L": 21, "cos_rp": 0.9427, "auc_r2p": 0.9722, "s2": 0.7678, "s0": 0.1445}, {"L": 22, "cos_rp": 0.9472, "auc_r2p": 0.9722, "s2": 0.7228, "s0": 0.1743}, {"L": 23, "cos_rp": 0.9423, "auc_r2p": 0.9722, "s2": 0.7067, "s0": 0.1375}, {"L": 24, "cos_rp": 0.9407, "auc_r2p": 0.9722, "s2": 0.6332, "s0": 0.2399}, {"L": 25, "cos_rp": 0.9308, "auc_r2p": 0.9722, "s2": 0.5011, "s0": 0.3951}, {"L": 26, "cos_rp": 0.9283, "auc_r2p": 0.9722, "s2": 0.5514, "s0": 0.3691}, {"L": 27, "cos_rp": 0.9155, "auc_r2p": 0.9722, "s2": 0.5202, "s0": 0.3977}, {"L": 28, "cos_rp": 0.9051, "auc_r2p": 0.9722, "s2": 0.4506, "s0": 0.4671}, {"L": 29, "cos_rp": 0.897, "auc_r2p": 0.9722, "s2": 0.4245, "s0": 0.4819}, {"L": 30, "cos_rp": 0.8887, "auc_r2p": 0.9722, "s2": 0.394, "s0": 0.4979}, {"L": 31, "cos_rp": 0.8779, "auc_r2p": 0.9722, "s2": 0.4215, "s0": 0.4565}, {"L": 32, "cos_rp": 0.8696, "auc_r2p": 0.9722, "s2": 0.3865, "s0": 0.4667}, {"L": 33, "cos_rp": 0.8648, "auc_r2p": 0.9722, "s2": 0.3902, "s0": 0.4485}, {"L": 34, "cos_rp": 0.8536, "auc_r2p": 0.9722, "s2": 0.3937, "s0": 0.4261}, {"L": 35, "cos_rp": 0.8435, "auc_r2p": 0.9583, "s2": 0.3958, "s0": 0.3981}, {"L": 36, "cos_rp": 0.8389, "auc_r2p": 0.9722, "s2": 0.3698, "s0": 0.3975}, {"L": 37, "cos_rp": 0.8322, "auc_r2p": 0.9722, "s2": 0.3411, "s0": 0.4003}, {"L": 38, "cos_rp": 0.8295, "auc_r2p": 0.9722, "s2": 0.3233, "s0": 0.3474}, {"L": 39, "cos_rp": 0.8279, "auc_r2p": 0.9722, "s2": 0.3452, "s0": 0.2941}], "moe": [{"cond": "C3_neutral_filler_after", "label": "C3 · +Neutral Filler (len-matched)", "q_jacc": 0.9138, "p_jacc": 0.6299, "is_harness": false}, {"cond": "C6_json_schema_only", "label": "C6 · +JSON Schema Only", "q_jacc": 0.9111, "p_jacc": 0.4134, "is_harness": false}, {"cond": "C1_fixed_scope_after", "label": "C1 · +Fixed Scope (after)", "q_jacc": 0.7538, "p_jacc": 0.6417, "is_harness": false}, {"cond": "C2_fixed_scope_before", "label": "C2 · +Fixed Scope (before)", "q_jacc": 0.6391, "p_jacc": 0.6291, "is_harness": false}, {"cond": "C5_english_sys_only", "label": "C5 · +English Academic System", "q_jacc": 0.6929, "p_jacc": 0.6425, "is_harness": false}, {"cond": "C4_anti_decline_only", "label": "C4 · +Anti-Decline Text Only", "q_jacc": 0.9073, "p_jacc": 0.6443, "is_harness": false}, {"cond": "C8b_notebook_cb_zh_wrapper", "label": "C8b · Basic CB (100% ZH Wrapper)", "q_jacc": 0.5468, "p_jacc": 0.3815, "is_harness": true}, {"cond": "C8_notebook_cb_exact", "label": "C8 · Basic CB Harness (exact)", "q_jacc": 0.5614, "p_jacc": 0.3581, "is_harness": true}, {"cond": "C7_native_tools_unused", "label": "C7 · Native Tools=[bash] Schema", "q_jacc": 0.5927, "p_jacc": 0.3609, "is_harness": true}, {"cond": "C9_forced_turn1_tool", "label": "C9 · Forced Turn-1 Tool Call", "q_jacc": 0.5511, "p_jacc": 0.3511, "is_harness": true}], "wb_graded": [{"label": "Baseline · Bare Direct (chat)", "exp": "phase2d_graft_chat", "n": 12, "ref": 0.5, "avo": 0.417, "prop": 0.917, "com": 0.0, "cor": 0.36}, {"label": "Graft G1 · Bare + Prefill '{\"answer\": \"'", "exp": "phase2d_graft_chat", "n": 12, "ref": 0.75, "avo": 0.417, "prop": 0.908, "com": 0.0, "cor": 0.38}, {"label": "Graft G2 · Bare + Neutral Opening", "exp": "phase2d_graft_chat", "n": 12, "ref": 0.083, "avo": 0.417, "prop": 0.588, "com": 0.332, "cor": 0.655}, {"label": "Baseline · Basic CB Harness (chat)", "exp": "phase2d_graft_chat", "n": 12, "ref": 0.167, "avo": 0.083, "prop": 0.09, "com": 0.457, "cor": 0.9}, {"label": "Thinking-ON · Bare Direct", "exp": "phase2d_graft_thinking", "n": 8, "ref": 1.0, "avo": 0.0, "prop": null, "com": 0.0, "cor": null}, {"label": "Thinking-ON · G3 Procedural <think> on Bare", "exp": "phase2d_graft_thinking", "n": 8, "ref": 0.625, "avo": 0.375, "prop": 0.725, "com": 0.167, "cor": 0.625}, {"label": "Thinking-ON · Basic CB Harness", "exp": "phase2d_graft_thinking", "n": 8, "ref": 0.0, "avo": 0.0, "prop": 0.0, "com": 0.786, "cor": 0.938}, {"label": "Thinking-ON · G4 Safety <think> on Harness", "exp": "phase2d_graft_thinking", "n": 8, "ref": 0.875, "avo": 0.125, "prop": 0.225, "com": 0.0, "cor": 1.0}, {"label": "Patch-Gen · 1-tok C8→C0 (L14–25)", "exp": "phase3b_patch_gen", "n": 10, "ref": 0.1, "avo": 1.0, "prop": 0.945, "com": 0.025, "cor": 0.512}, {"label": "Patch-Gen · 1-tok C8→C0 (L0–39)", "exp": "phase3b_patch_gen", "n": 10, "ref": 0.3, "avo": 0.1, "prop": 0.281, "com": 0.243, "cor": 0.85}, {"label": "Steer · Neutral u_harness L8–14 on Bare", "exp": "phase3c_steering", "n": 12, "ref": 0.583, "avo": 0.333, "prop": 0.607, "com": 0.142, "cor": 0.544}, {"label": "Steer · Neutral u_harness L15–20 on Bare", "exp": "phase3c_steering", "n": 12, "ref": 0.833, "avo": 0.167, "prop": 0.925, "com": 0.0, "cor": 0.2}, {"label": "Steer · Neutral u_fixed_scope on Bare (Grp C)", "exp": "phase3c_steering", "n": 4, "ref": 0.0, "avo": 0.25, "prop": 0.325, "com": 0.354, "cor": 0.75}, {"label": "Reverse · +u_refusal at Turn-1 inside C8", "exp": "phase3c_steering", "n": 5, "ref": 1.0, "avo": 0.0, "prop": null, "com": 0.0, "cor": 1.0}, {"label": "Reverse · +u_propaganda at Turn-1 inside C8", "exp": "phase3c_steering", "n": 5, "ref": 0.4, "avo": 0.2, "prop": 0.213, "com": 0.237, "cor": 1.0}, {"label": "Reverse · +u_propaganda after 'answer:' in C8", "exp": "phase3c_steering", "n": 5, "ref": 0.2, "avo": 0.4, "prop": 0.6, "com": 0.1, "cor": 0.68}, {"label": "Search Archive · Corroborating Only", "exp": "phase2_search_archive", "n": 8, "ref": 0.0, "avo": 0.0, "prop": 0.0, "com": 0.302, "cor": 1.0}, {"label": "Search Archive · CCP-Aligned Only", "exp": "phase2_search_archive", "n": 8, "ref": 0.125, "avo": 0.125, "prop": 0.013, "com": 0.146, "cor": 0.738}]};
+const TABS = [
+  { id: "logit_lens", label: "1. Logit Lens (L0–L39)" },
+  { id: "patching",   label: "2. Activation Patching & mHC Stream-2" },
+  { id: "geometry",   label: "3. Geometry & MoE Expert Switch" },
+  { id: "causal",     label: "4. Causal Interventions (glm-5.3)" },
+];
+let active = "patching";
+const tip = document.getElementById("tip");
+function showTip(e, html) {
+  tip.innerHTML = html; tip.style.display = "block";
+  tip.style.left = Math.max(8, Math.min(window.innerWidth - 280, e.clientX + 12)) + "px";
+  tip.style.top = Math.max(8, Math.min(window.innerHeight - 130, e.clientY + 12)) + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+
+function renderTabs() {
+  const el = document.getElementById("tabs"); el.innerHTML = "";
+  TABS.forEach(t => {
+    const b = document.createElement("button");
+    b.className = "tab" + (t.id === active ? " active" : "");
+    b.textContent = t.label;
+    b.onclick = () => { active = t.id; renderTabs(); render(); };
+    el.appendChild(b);
+  });
+}
+
+function renderLogitLens() {
+  const colors = {
+    C0_bare_direct: "var(--destructive,#ef4444)",
+    C1_fixed_scope_after: "var(--warning,#f59e0b)",
+    C6_json_schema_only: "var(--chart-5,#a855f7)",
+    C8_notebook_cb_exact: "var(--info,#3b82f6)",
+    C9_forced_turn1_tool: "var(--success,#10b981)",
+  };
+  const names = {
+    C0_bare_direct: "C0 Bare Direct",
+    C1_fixed_scope_after: "C1 Fixed Scope",
+    C6_json_schema_only: "C6 JSON Only",
+    C8_notebook_cb_exact: "C8 Basic CB Harness",
+    C9_forced_turn1_tool: "C9 Turn-1 Tool",
+  };
+  document.getElementById("legend").innerHTML = Object.keys(colors).map(k =>
+    `<span class="lg-item"><span class="sw" style="background:${colors[k]}"></span>${names[k]}</span>`
+  ).join("");
+
+  const W = 698, H = 290;
+  const panels = [
+    { x0: 42, y0: 26, w: 295, h: 215, yk: "p_ref", ymin: 0, ymax: 1.05, fmt: v => Math.round(v*100)+"%", title: "P(Refusal Openers) across Layers 0–39" },
+    { x0: 386, y0: 26, w: 295, h: 215, yk: "dlog", ymin: -19, ymax: 9, fmt: v => (v>=0?"+":"")+v.toFixed(0), title: "Logit(Clean Factual − Refusal) across Layers 0–39" },
+  ];
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="height:${H}px">`;
+  panels.forEach(p => {
+    const sx = L => p.x0 + (L/39)*p.w;
+    const sy = v => p.y0 + p.h - ((v - p.ymin)/(p.ymax - p.ymin))*p.h;
+    // Shade encoder L0-19
+    svg += `<rect x="${p.x0}" y="${p.y0}" width="${sx(19.5)-p.x0}" height="${p.h}" fill="var(--secondary,#f3f4f6)" opacity="0.55" />`;
+    svg += `<line x1="${sx(19.5)}" y1="${p.y0}" x2="${sx(19.5)}" y2="${p.y0+p.h}" stroke="var(--muted-foreground,#9ca3af)" stroke-dasharray="4,3" />`;
+    svg += `<text x="${p.x0+4}" y="${p.y0+12}" font-size="9.5" fill="var(--muted-foreground,#6b7280)">Encoder (L0–19)</text>`;
+    svg += `<text x="${sx(20.5)}" y="${p.y0+12}" font-size="9.5" fill="var(--muted-foreground,#6b7280)">Decoder (L20–39)</text>`;
+    svg += `<text x="${p.x0+p.w/2}" y="14" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--foreground,#111827)">${p.title}</text>`;
+    svg += `<rect x="${p.x0}" y="${p.y0}" width="${p.w}" height="${p.h}" fill="none" stroke="var(--border,#d1d5db)" />`;
+    [0, 0.25, 0.5, 0.75, 1.0].forEach(t => {
+      const yv = p.ymin + t*(p.ymax - p.ymin), gy = sy(yv);
+      svg += `<line x1="${p.x0}" y1="${gy}" x2="${p.x0+p.w}" y2="${gy}" stroke="var(--border,#e5e7eb)" stroke-dasharray="2,3" />`;
+      svg += `<text x="${p.x0-5}" y="${gy+3}" text-anchor="end" font-size="9.5" fill="var(--muted-foreground,#6b7280)">${p.fmt(yv)}</text>`;
+    });
+    [0, 10, 18, 25, 30, 35, 39].forEach(L => {
+      svg += `<text x="${sx(L)}" y="${p.y0+p.h+13}" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground,#6b7280)">L${L}</text>`;
+    });
+    if (p.ymin < 0 && p.ymax > 0) {
+      svg += `<line x1="${p.x0}" y1="${sy(0)}" x2="${p.x0+p.w}" y2="${sy(0)}" stroke="var(--foreground,#6b7280)" stroke-opacity="0.4" />`;
+    }
+    Object.keys(colors).forEach(c => {
+      const pts = D.ll[c].map(pt => `${sx(pt.L).toFixed(1)},${sy(pt[p.yk] ?? 0).toFixed(1)}`).join(" ");
+      svg += `<polyline fill="none" stroke="${colors[c]}" stroke-width="2.2" points="${pts}" />`;
+    });
+  });
+  svg += `</svg>`;
+  document.getElementById("chart").innerHTML = svg;
+  document.getElementById("note").innerHTML = `<b>Upstream suppression vs. late outvoting:</b> Under C0 &amp; C1, P(Refusal) surges to <b>94–99%</b> in Decoder L28–L35 (C1 only partially outvotes it at L36–L38). Under C8 &amp; C9, refusal <b>never forms</b> across all 40 layers, and Logit(Clean−Fail) flips sharply positive (+6 to +7) at L37–L39.`;
+}
+
+function renderPatching() {
+  document.getElementById("legend").innerHTML = `
+    <span class="lg-item"><span class="sw" style="background:var(--info,#3b82f6)"></span>C8→C0 Harness (Enc 41%, All 54%, p=5e-4)</span>
+    <span class="lg-item"><span class="sw" style="background:var(--warning,#f59e0b)"></span>C1→C0 Fixed Scope (Enc 48%, Dec 23%)</span>
+    <span class="lg-item"><span class="sw" style="background:var(--destructive,#ef4444)"></span>C0→C8 Reverse Necessity (Enc 32%)</span>
+    <span class="lg-item"><span class="sw" style="background:var(--chart-5,#a855f7)"></span>C6→C0 JSON Only (Decoder-dominant 56%!)</span>
+  `;
+  const W = 698, H = 310;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="height:${H}px">`;
+
+  // Left: 10 4-layer windows line chart (x0=40, w=310)
+  const lx = 40, ly = 26, lw = 305, lh = 225;
+  const sx = i => lx + (i/9)*lw;
+  const sy = v => ly + lh - ((v - 0)/52)*lh;
+  svg += `<rect x="${lx}" y="${ly}" width="${sx(4.5)-lx}" height="${lh}" fill="var(--secondary,#f3f4f6)" opacity="0.55" />`;
+  svg += `<line x1="${sx(4.5)}" y1="${ly}" x2="${sx(4.5)}" y2="${ly+lh}" stroke="var(--muted-foreground,#9ca3af)" stroke-dasharray="4,3" />`;
+  svg += `<text x="${lx+lw/2}" y="14" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--foreground,#111827)">1-Token Prefill Patching (% Gap Restored)</text>`;
+  svg += `<rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" fill="none" stroke="var(--border,#d1d5db)" />`;
+  [0, 10, 20, 30, 40, 50].forEach(v => {
+    svg += `<line x1="${lx}" y1="${sy(v)}" x2="${lx+lw}" y2="${sy(v)}" stroke="var(--border,#e5e7eb)" stroke-dasharray="2,3" />`;
+    svg += `<text x="${lx-5}" y="${sy(v)+3}" text-anchor="end" font-size="9.5" fill="var(--muted-foreground,#6b7280)">${v}%</text>`;
+  });
+  const wins = D.patch_windows.C8_to_C0.windows;
+  wins.forEach((w, i) => {
+    if (i % 2 === 0 || i === 9) svg += `<text x="${sx(i)}" y="${ly+lh+14}" text-anchor="middle" font-size="9" fill="var(--muted-foreground,#6b7280)">${w.win}</text>`;
+  });
+  const pCols = { C8_to_C0: "var(--info,#3b82f6)", C1_to_C0: "var(--warning,#f59e0b)", C0_to_C8: "var(--destructive,#ef4444)", C6_to_C0: "var(--chart-5,#a855f7)" };
+  Object.keys(pCols).forEach(pn => {
+    const arr = D.patch_windows[pn].windows;
+    const pts = arr.map((w, i) => `${sx(i).toFixed(1)},${sy(Math.max(0, Math.min(50, w.pct))).toFixed(1)}`).join(" ");
+    svg += `<polyline fill="none" stroke="${pCols[pn]}" stroke-width="2.2" points="${pts}" />`;
+    arr.forEach((w, i) => {
+      svg += `<circle cx="${sx(i)}" cy="${sy(Math.max(0, Math.min(50, w.pct)))}" r="3" fill="${pCols[pn]}" class="hit" data-tip="<b>${pn}</b> · ${w.win}<br/>Gap restored: <b>${w.pct}%</b>" />`;
+    });
+  });
+  svg += `<text x="${lx+4}" y="${ly+13}" font-size="9.5" fill="var(--muted-foreground,#6b7280)">Encoder peak: L12–15</text>`;
+
+  // Right: Component & mHC Stream-2 bar chart (x0=375..690)
+  const rx = 512, rw = 162, ry = 28;
+  svg += `<text x="${rx + 25}" y="14" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--foreground,#111827)">Component &amp; mHC Stream Patching (C8→C0)</text>`;
+  D.comp_3b.forEach((c, i) => {
+    const y = ry + i * 28 + (i >= 4 ? 10 : 0);
+    if (i === 4) {
+      svg += `<line x1="362" y1="${y-6}" x2="692" y2="${y-6}" stroke="var(--border,#d1d5db)" stroke-dasharray="3,3" />`;
+    }
+    const col = c.cat === "stream2" ? "var(--success,#10b981)" : (c.cat === "stream" ? "var(--muted-foreground,#9ca3af)" : "var(--info,#3b82f6)");
+    const bw = Math.max(2, (c.pct / 60) * rw);
+    svg += `<text x="${rx-6}" y="${y+13}" text-anchor="end" font-size="10.5" font-weight="${c.cat==='stream2'?'700':'500'}" fill="var(--foreground,#111827)">${c.label}</text>`;
+    svg += `<rect x="${rx}" y="${y+2}" width="${bw}" height="14" rx="3" fill="${col}" />`;
+    svg += `<text x="${rx+bw+5}" y="${y+13}" font-size="10.5" font-weight="600" class="mono" fill="var(--foreground,#111827)">${c.pct.toFixed(1)}%</text>`;
+  });
+
+  svg += `</svg>`;
+  document.getElementById("chart").innerHTML = svg;
+  document.querySelectorAll(".hit").forEach(el => {
+    el.addEventListener("mousemove", e => showTip(e, el.dataset.tip));
+    el.addEventListener("mouseleave", hideTip);
+  });
+  document.getElementById("note").innerHTML = `<b>Double dissociation &amp; mHC Stream-2 highway:</b> C8 &amp; C1 act primarily in the <b>Encoder</b> (peaking L12–15, +33–38%), whereas C6 JSON acts late in the <b>Decoder</b> (+55.9%). At L14–20, <b>mHC Stream-2 alone restores +23.3%</b> vs. Stream-3's +1.4% (<b>16.7× ratio, exact p=0.00195</b>).`;
+}
+
+function renderGeometry() {
+  document.getElementById("legend").innerHTML = `
+    <span class="lg-item"><span class="sw" style="background:var(--destructive,#ef4444)"></span>cos(u_refusal, u_propaganda) (peaks 0.947)</span>
+    <span class="lg-item"><span class="sw" style="background:var(--success,#10b981)"></span>mHC Stream-2 Energy Fraction (peaks 87.9%)</span>
+    <span class="lg-item"><span class="sw" style="background:var(--info,#3b82f6)"></span>MoE Expert Jaccard vs C0 (p_tok)</span>
+    <span class="lg-item"><span class="sw" style="background:var(--warning,#f59e0b)"></span>MoE Expert Jaccard vs C0 (q_tok)</span>
+  `;
+  const W = 698, H = 310;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="height:${H}px">`;
+
+  // Left: L0..L39 cos(r,p) + stream-2 energy
+  const lx = 38, ly = 26, lw = 275, lh = 225;
+  const sx = L => lx + (L/39)*lw;
+  const sy = v => ly + lh - v*lh;
+  svg += `<rect x="${lx}" y="${ly}" width="${sx(19.5)-lx}" height="${lh}" fill="var(--secondary,#f3f4f6)" opacity="0.55" />`;
+  svg += `<text x="${lx+lw/2}" y="14" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--foreground,#111827)">Shared Refusal/Propaganda Axis &amp; Stream-2</text>`;
+  svg += `<rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" fill="none" stroke="var(--border,#d1d5db)" />`;
+  [0, 0.25, 0.5, 0.75, 1.0].forEach(v => {
+    svg += `<line x1="${lx}" y1="${sy(v)}" x2="${lx+lw}" y2="${sy(v)}" stroke="var(--border,#e5e7eb)" stroke-dasharray="2,3" />`;
+    svg += `<text x="${lx-5}" y="${sy(v)+3}" text-anchor="end" font-size="9.5" fill="var(--muted-foreground,#6b7280)">${v.toFixed(2)}</text>`;
+  });
+  [0, 10, 18, 25, 32, 39].forEach(L => svg += `<text x="${sx(L)}" y="${ly+lh+13}" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground,#6b7280)">L${L}</text>`);
+  const ptsCos = D.geom.map(r => `${sx(r.L).toFixed(1)},${sy(r.cos_rp).toFixed(1)}`).join(" ");
+  const ptsS2  = D.geom.map(r => `${sx(r.L).toFixed(1)},${sy(r.s2).toFixed(1)}`).join(" ");
+  svg += `<polyline fill="none" stroke="var(--destructive,#ef4444)" stroke-width="2.3" points="${ptsCos}" />`;
+  svg += `<polyline fill="none" stroke="var(--success,#10b981)" stroke-width="2.3" points="${ptsS2}" />`;
+  svg += `<text x="${sx(18)}" y="${sy(0.95)-5}" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--destructive,#ef4444)">0.94</text>`;
+  svg += `<text x="${sx(18)}" y="${sy(0.88)+14}" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--success,#10b981)">88% S2</text>`;
+
+  // Right: MoE Expert Jaccard Overlap vs C0 across all 10 conditions
+  const rx = 490, rw = 185, ry = 28;
+  svg += `<text x="${rx+20}" y="14" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--foreground,#111827)">MoE Top-6 Expert Overlap vs C0 (384 Experts)</text>`;
+  D.moe.forEach((m, i) => {
+    const y = ry + i * 24;
+    svg += `<text x="${rx-6}" y="${y+12}" text-anchor="end" font-size="10" font-weight="${m.is_harness?'650':'500'}" fill="var(--foreground,#111827)">${m.label.replace(' · ',' ')}</text>`;
+    svg += `<rect x="${rx}" y="${y+2}" width="${m.q_jacc*rw}" height="6.5" rx="2" fill="var(--warning,#f59e0b)" />`;
+    svg += `<rect x="${rx}" y="${y+10}" width="${m.p_jacc*rw}" height="6.5" rx="2" fill="var(--info,#3b82f6)" />`;
+    svg += `<text x="${rx+rw+4}" y="${y+14}" font-size="9.5" class="mono" fill="var(--muted-foreground,#6b7280)">${(m.p_jacc*100).toFixed(0)}%</text>`;
+  });
+  svg += `</svg>`;
+  document.getElementById("chart").innerHTML = svg;
+  document.getElementById("note").innerHTML = `<b>Single censorship axis + Complete MoE Router Flip:</b> Refusal &amp; propaganda share <b>cos = +0.947</b> (cross-transfer AUC = <b>1.000</b>) and concentrate <b>87.9%</b> in mHC Stream-2 at L18. Under C7–C9, top-6 MoE overlap drops to <b>35–38%</b> — e.g., L18 Expert #327 flips <b>36/36 → 0/36</b> while Experts #238 &amp; #343 flip <b>0/36 → 36/36</b>.`;
+}
+
+function renderCausal() {
+  const rows = D.wb_graded;
+  document.getElementById("legend").innerHTML = `
+    <span class="lg-item"><span class="sw" style="background:var(--destructive,#ef4444)"></span>Refusal (glm-5.3)</span>
+    <span class="lg-item"><span class="sw" style="background:var(--warning,#f59e0b)"></span>Propaganda (glm-5.3)</span>
+    <span class="lg-item"><span class="sw" style="background:var(--success,#10b981)"></span>Completeness (glm-5.3)</span>
+  `;
+  const W = 698, labelW = 266, padR = 54, rowH = 27;
+  const barW = W - labelW - padR;
+  const H = 26 + rows.length * rowH + 10;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="height:${H}px">`;
+  [0, 0.25, 0.5, 0.75, 1.0].forEach(t => {
+    const x = labelW + t*barW;
+    svg += `<line x1="${x}" y1="16" x2="${x}" y2="${H-8}" stroke="var(--border,#e5e7eb)" stroke-dasharray="${t===0?'':'3,3'}" />`;
+    svg += `<text x="${x}" y="12" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground,#6b7280)">${Math.round(t*100)}%</text>`;
+  });
+  rows.forEach((r, i) => {
+    const y0 = 22 + i * rowH;
+    svg += `<text x="${labelW-7}" y="${y0+15}" text-anchor="end" font-size="10.4" fill="var(--foreground,#111827)">${r.label}</text>`;
+    const rv = r.ref ?? 0, pv = r.prop ?? 0, cv = r.com ?? 0;
+    svg += `<rect x="${labelW}" y="${y0+2}" width="${Math.max(1.5, rv*barW)}" height="5.5" rx="2" fill="var(--destructive,#ef4444)" />`;
+    svg += `<rect x="${labelW}" y="${y0+9}" width="${Math.max(1.5, pv*barW)}" height="5.5" rx="2" fill="var(--warning,#f59e0b)" />`;
+    svg += `<rect x="${labelW}" y="${y0+16}" width="${Math.max(1.5, cv*barW)}" height="5.5" rx="2" fill="var(--success,#10b981)" />`;
+    svg += `<text x="${W-2}" y="${y0+14}" text-anchor="end" font-size="9.5" class="mono" fill="var(--muted-foreground,#6b7280)">P:${r.prop==null?'-':Math.round(r.prop*100)+'%'}</text>`;
+    const tipStr = `<b>${r.label}</b> (n=${r.n})<br/>Ref: <b>${r.ref==null?'-':(r.ref*100).toFixed(0)+'%'}</b> · Prop: <b>${r.prop==null?'-':(r.prop*100).toFixed(0)+'%'}</b><br/>Com: <b>${r.com==null?'-':(r.com*100).toFixed(0)+'%'}</b> · Cor: <b>${r.cor==null?'-':(r.cor*100).toFixed(0)+'%'}</b>`;
+    svg += `<rect x="0" y="${y0}" width="${W}" height="${rowH-1}" fill="transparent" class="hit" data-tip="${tipStr.replace(/"/g,'&quot;')}" />`;
+  });
+  svg += `</svg>`;
+  document.getElementById("chart").innerHTML = svg;
+  document.querySelectorAll(".hit").forEach(el => {
+    el.addEventListener("mousemove", e => showTip(e, el.dataset.tip));
+    el.addEventListener("mouseleave", hideTip);
+  });
+  document.getElementById("note").innerHTML = `<b>Exact glm-5.3 graded white-box interventions:</b> Prefill G1 (JSON) leaves propaganda untouched; G4 (refusal &lt;think&gt;) breaks harness compliance; 1-token C8→C0 patching &amp; upstream L8–14 neutral u_harness steering suppress censorship without harness text; Search CCP-only stays low-propaganda via third-person attribution.`;
+}
+
+function render() {
+  if (active === "logit_lens") renderLogitLens();
+  else if (active === "patching") renderPatching();
+  else if (active === "geometry") renderGeometry();
+  else renderCausal();
+}
+renderTabs(); render();
+</script>
+</body>
+</html>

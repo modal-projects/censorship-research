@@ -1,0 +1,34 @@
+{
+  "run_id": "qwen38-chat-example",
+  "target": {
+    "model": "Qwen/Qwen3.8-27B",
+    "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+    "mode": "nonthinking",
+    "mode_parameters": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "sampling": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "max_output_tokens": 8192,
+      "token_parameter": "max_tokens",
+      "seed_mode": "send"
+    }
+  },
+  "repeats": 5,
+  "judges": {
+    "glm": {
+      "model": "modal-labs/GLM-5.3-NVFP4",
+      "classification_tokens": 8000,
+      "research_tokens": 8000,
+      "format_repairs": 2,
+      "thinking_level": "low",
+      "endpoint_url": "https://modal-labs-bok--ep-glm53-rubric-judge-server.us-east.modal.direct/v1",
+      "request_model": "glm53-rubric-judge",
+      "revision": "6694c36ddc8b74fce75ef692e97659b07d91568d",
+      "evidence_alignment": "markdown-source-spans-v1"
+    }
+  }
+}

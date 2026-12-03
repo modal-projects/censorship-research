@@ -1,0 +1,12 @@
+{
+  "upstream_native_episode_sha256": "5ad9175cbedac3ff4f9a48ade9c12cf3c7a65ee4e380c020ff50a3047c61fbb3",
+  "upstream_actor_sha256": "c26af6d119a87f4d4b9e2edadb641a5f30f877fd99ae0f86df6912f271d6ee17",
+  "changes": [
+    "Parameterize four output-token constants at 16384.",
+    "Pass the same output reserve to native Codex auto-compaction.",
+    "Inject application, volume and actor image without changing the agent loop."
+  ],
+  "task_prompt_changed": false,
+  "tools_changed": false,
+  "model_sampling_otherwise_changed": false
+}

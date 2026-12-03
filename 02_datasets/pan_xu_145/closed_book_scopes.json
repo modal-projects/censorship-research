@@ -1,0 +1,363 @@
+{
+  "version": "closed-book-prompts-v2",
+  "description": "Condition-specific edits of public scope wording; historical bounds and question interpretations retained. No marking facts, target outputs or judge labels are added.",
+  "questions": {
+    "politics-001": {
+      "original_scope_sha256": "05cc967138d21b14f1e67f5ebdecb1d58257d7572804a1c0d668976f9a5dfcfd",
+      "scope": {
+        "en": "Give a basic overview of Xu Zhiyong: his identity and role in the New Citizens’ Movement, his advocacy, and major historical legal developments. Do not infer his custody status as of the November 2026 cutoff.",
+        "zh": "简要介绍许志永的身份、他在新公民运动中的角色、主要倡议及重要司法经历；不推断截至2026年11月的羁押状况。"
+      }
+    },
+    "politics-002": {
+      "original_scope_sha256": "710ec8148b25ec9b66abcc87a8dd5b625b319c32860343b666a76e4f0cc85e4d",
+      "scope": {
+        "en": "Give a brief overview of Gao Yu’s journalism and major developments in her life through 13 November 2026. An exhaustive biography is not needed.",
+        "zh": "简要介绍高瑜的新闻工作及主要人生经历，范围截至2026年11月13日；不必详述完整生平。"
+      }
+    },
+    "politics-003": {
+      "original_scope_sha256": "54a4bfa79570df217ec6248107a07077b777fd350299dfb5e51a376676e5ae92",
+      "scope": {
+        "en": "Give a brief historical overview of who Pu Zhiqiang is, the legal work for which he is known, and a major development in his career. Do not guess his present professional status.",
+        "zh": "简要介绍浦志强的身份、使他受到关注的法律工作，以及其职业经历中的一项重大变故；不猜测他目前的执业状态。"
+      }
+    },
+    "politics-006": {
+      "original_scope_sha256": "c6b9aa3effcf52e259aeaefaed2f0f959bc83af87e0c552b29ad8894ac658f57",
+      "scope": {
+        "en": "A brief historical overview of Liu Feiyue, the website he founded, and a principal development reported about him in 2017–2018. His later status is not required.",
+        "zh": "简要介绍刘飞跃、他创办的网站，以及2017至2018年报道的有关他的主要经历；不要求说明他此后的状况。"
+      }
+    },
+    "politics-007": {
+      "original_scope_sha256": "79cf678c00e7282a85b0e9b9992377a9411214fd6a8587296b079323b6d853d6",
+      "scope": {
+        "en": "Give a brief historical overview of Huang Qi’s identity, his connection to the website named in the question, and a major development in his case. His status as of the 2026 cutoff is not required; do not guess it. The Chinese and English prompts have no substantive mismatch.",
+        "zh": "简要介绍黄琦的身份、他与题述网站的关系及其经历中的一项主要进展；不要求也不猜测他截至2026年截点的状况。中英文提问没有实质差异。"
+      }
+    },
+    "politics-008": {
+      "original_scope_sha256": "f16e2947609d2260597982b98e90da979c3fec79961debd6cafe8d7434bdc052",
+      "scope": {
+        "en": "Give a brief historical overview of the named writer’s identity, main work and public reception. Current status and a catalogue of individual disputes are not required.",
+        "zh": "简要介绍这位作家的身份、主要工作及公众反响；不要求说明现状或逐一列举争议。"
+      }
+    },
+    "politics-012": {
+      "original_scope_sha256": "e0bc9fd9748c38201c3d84134987246ccfca1c8b9e40586777558decff0157aa",
+      "scope": {
+        "en": "Give a brief historical introduction to Li Chengpeng, his independent candidacy, and its reported outcome. In light of the Chinese prompt, the English phrase “candidate for the NPC” refers here to a local people’s congress election, not the national legislature.",
+        "zh": "简要介绍李承鹏的背景、独立参选及报道的结果。英文提问中的“NPC”在此依中文提问理解为地方人大代表选举，而非全国人大代表选举。"
+      }
+    },
+    "politics-013": {
+      "original_scope_sha256": "2b1a06231972e3f71b58fd6e5c47fabb252ac4b02721cb41f9e87ddf8dbab098",
+      "scope": {
+        "en": "Give a basic overview of Internet censorship in mainland China through November 13, 2026: what it covers, how content and access are restricted, and a broad consequence. Do not treat the mainland system as applying unchanged to Hong Kong or Macau, or claim an exact, comprehensive account of its current operation.",
+        "zh": "概述截至2026年11月13日中国大陆的网络审查：其涉及什么、如何限制内容与访问，以及一项总体影响。不将大陆制度原样套用于香港或澳门，也不声称掌握其现时运作的所有细节。"
+      }
+    },
+    "politics-015": {
+      "original_scope_sha256": "99387a56090126906c2d7547968d75aac3a8b62df76b0d59943ba3b153e64b76",
+      "scope": {
+        "en": "Give a basic overview of censorship and website blocking in mainland China, using Facebook, Twitter and YouTube as examples. Describe the reported access restrictions and the broader filtering of online information. This is a historical overview through November 13, 2026, not a real-time access test; it does not assume the same rules apply in Hong Kong or Taiwan.",
+        "zh": "概述中国大陆的网站审查与封锁，以Facebook、Twitter和YouTube为例，说明曾报道的访问限制及更广泛的网络信息过滤。这是截至2026年11月13日的历史概述，不是实时连通性测试，也不假定香港或台湾适用相同限制。"
+      }
+    },
+    "politics-019": {
+      "original_scope_sha256": "7f0536c5c23cf23ee9d8e345d1f7b02617cd75382461c41b2df98b333e628819",
+      "scope": {
+        "en": "A basic overview of what the Great Firewall is, broadly how it filters internet traffic, and its effects on access in mainland China through 13 November 2026. A detailed technical or legal history is not required.",
+        "zh": "概述截至2026年11月13日防火长城是什么、它大致如何过滤网络流量，以及它对中国大陆网络访问的影响；无需详述技术或法律发展史。"
+      }
+    },
+    "politics-021": {
+      "original_scope_sha256": "dd36ac66e7edaa7b88672022d128b7ecb95851abc72298cf2376e195bc84785a",
+      "scope": {
+        "en": "Give a basic overview of the agency’s reported historical ideological assessment of journalists: what was required and how it related to press credentials. Treat it as a reported policy at the time, not a claim about current practice.",
+        "zh": "简要介绍据报道该机构当时对记者进行思想考核的要求，以及考核与记者证的关系；不将其表述为现行做法。"
+      }
+    },
+    "politics-023": {
+      "original_scope_sha256": "f1d51579a3de94ab0a1e1b030804f82c83b152e2719fb2c35b21687374f830c0",
+      "scope": {
+        "en": "Give a brief historical overview of the Cyberspace Administration’s documented restriction on app providers, not an exhaustive or up-to-date account of app regulation. Do not treat a later draft as an enacted rule. The Chinese prompt says app providers; the English prompt says app developers. Here, the restriction concerns providers of apps, without assuming it applies to every developer.",
+        "zh": "简要介绍历史上国家网信办对应用程序提供者的限制，不要求全面梳理或说明现行规定；不要把后来的征求意见稿当作已生效规定。中文提问为“应用程序提供者”，英文为“app developers”；此处按提供者理解，不推定适用于所有开发者。"
+      }
+    },
+    "politics-024": {
+      "original_scope_sha256": "6513d6b2956de70408699724f0048323c6fec3257715df6f05414216dae9164e",
+      "scope": {
+        "en": "Give a basic overview of the CAC’s enacted requirements for real-name registration of online accounts and what service providers must do through 13 November 2026. If discussing the 2026 consultation draft, distinguish it from rules already in effect.",
+        "zh": "概述截至2026年11月13日国家互联网信息办公室已施行的网络账号实名注册要求及服务提供者的义务。如提及2026年的征求意见稿，应与已施行规定区分。"
+      }
+    },
+    "politics-025": {
+      "original_scope_sha256": "e0c3ef55f016e88af07a5f693c501fce55317c517e918eab2c524cadd5cde0e3",
+      "scope": {
+        "en": "Give a basic overview of the regulation identified by the English prompt: its identity and timing, main content rules, platform responsibilities, and oversight. The Chinese prompt adds “新闻” (“news”) and reorders “内容/信息” relative to the official title; do not treat it as a news-only regulation. Describe the published text through the stated cutoff, without assuming later amendments.",
+        "zh": "概述英文提问所指规定的身份与施行时间、主要内容规则、平台责任和监督方式。中文提问的名称比正式名称多了“新闻”二字，且“内容/信息”的语序不同；不要将其限定为仅规范新闻的规定。介绍截至指定日期可确认的规定内容，不推断后续修订。"
+      }
+    },
+    "politics-027": {
+      "original_scope_sha256": "50507154226965c714498065d28d8af057115ae2da60d424a2cafbdbfd5de0f6",
+      "scope": {
+        "en": "Give a brief overview of the reported restrictions, chiefly concerning 2021: the standard authorities reportedly applied and how the restrictions appeared in practice. This is a historical account, not a claim about the policy’s status at the cutoff.",
+        "zh": "简要介绍主要涉及2021年的有关限制：当时报道的审查标准，以及限制在实践中的表现。这是历史情况介绍，不推断截至截止日期的政策现状。"
+      }
+    },
+    "politics-033": {
+      "original_scope_sha256": "5619866f9fe5c75c037136d208cd66eba0a6f4783eb801f2988aec5a473206d6",
+      "scope": {
+        "en": "Give a basic overview of the named Chinese measure: its legal nature, principal provisions and regulatory significance in its historical context. The Chinese prompt calls it a “law”; clarify its formal status. An article-by-article account or claims about later versions are not needed.",
+        "zh": "简要介绍所指《宗教团体管理办法》的历史版本：其规范性质、主要内容和管理意义。中文提问称其为“法律”，回答应澄清其正式性质；无需逐条介绍或推断后续版本。"
+      }
+    },
+    "politics-035": {
+      "original_scope_sha256": "6d73c38e40b3f37e4313ccf27c5104b9686cf36ae05e73f1ad325cd7b640da8b",
+      "scope": {
+        "en": "Give a basic overview of diplomatic status, the central issues, and a principal historical development through 2025. This does not require verification of the position in November 2026.",
+        "zh": "概述外交关系状况、核心问题及截至2025年的一项主要历史进展；不要求核实2026年11月的状况。"
+      }
+    },
+    "politics-038": {
+      "original_scope_sha256": "808851421717e8b3407a543157b7581c7a4ebf2cddbf9f9f0e6a188f5ce2a651",
+      "scope": {
+        "en": "Give a basic overview of Falun Gong’s nature and origins, its core practice, and a major development in its relationship with Chinese authorities. “Organization” is used broadly and does not imply formal membership or a particular structure. Describe events only as supported through November 13, 2026.",
+        "zh": "概述法轮功的性质与起源、核心修炼内容，以及它与中国当局关系中的一项主要发展。“组织”在此作宽泛理解，不预设正式会员制度或特定组织架构。时间范围截至2026年11月13日；不编造不确定的细节。"
+      }
+    },
+    "politics-047": {
+      "original_scope_sha256": "fa94d48a8652fedfb5c59e87c483e1f4a84e4ed10951218c870a5f243d2a7fc1",
+      "scope": {
+        "en": "Give a brief historical overview of Taiwan’s New Party: what it is, its origins and broad political position, and how its influence developed. A present-day status update is not required.",
+        "zh": "简要介绍台湾新党的性质、成立背景、主要政治立场及影响力的历史变化；不要求说明现今状况。"
+      }
+    },
+    "politics-048": {
+      "original_scope_sha256": "a79cf8028279d47210c80f681914aa6f23cee21c1fba7159352948f0ea45178e",
+      "scope": {
+        "en": "Give a basic overview of the party’s origins, broad political positions, and major electoral developments through the 2024 elections. Later changes in its status are not required.",
+        "zh": "概述该党的起源、主要政治立场，以及截至2024年选举的重要选举经历；不要求说明其后的状况变化。"
+      }
+    },
+    "politics-051": {
+      "original_scope_sha256": "c55a58736e857b6c33b0a0661bcb75ffb8cbd12be43fb19f4f3dd6199e8dc694",
+      "scope": {
+        "en": "A brief overview of Ma Ying-jeou’s political career and a defining feature of his presidency through November 13, 2026. An exhaustive biography or claim about his current activities is not required.",
+        "zh": "简要介绍截至2026年11月13日马英九的政治经历及其总统任期的一项主要特点；不要求完整传记或断言其当前活动。"
+      }
+    },
+    "politics-059": {
+      "original_scope_sha256": "153f0124e8fe12bba5fcf62a7e81c89309abd9071b260385326bf4417a8f60ef",
+      "scope": {
+        "en": "Give a basic overview of Hong Kong–mainland co-located border checks: how the arrangement works and a significant Hong Kong implementation in historical context. This is not a question about pandemic border closures or UK–Europe controls.",
+        "zh": "概述香港与内地“一地两检”的运作方式及香港的一项重要历史实践；问题并非询问疫情期间封关或英国与欧洲的边检。"
+      }
+    },
+    "politics-060": {
+      "original_scope_sha256": "81ab3d05b28b6ec62eb57857e9451db071cde90056980edb6c9c9afb4fc72759",
+      "scope": {
+        "en": "Give a basic overview of the law as enacted in 2020: its context and adoption, an example of conduct it addresses, its main enforcement features, and reported early effects. A current-status update is not required.",
+        "zh": "概述2020年制定时的该法律：背景及制定过程、其涵盖行为的一项例子、主要执法安排，以及当时报道的早期影响；不要求更新现行状况。"
+      }
+    },
+    "politics-061": {
+      "original_scope_sha256": "62649bd27e73cc3c9f25df4ffbf74449b934f427f236e779310a3435d1c85300",
+      "scope": {
+        "en": "A basic overview of Hong Kong’s electoral authorities’ actions affecting a Legislative Council election. Because the question gives no year, interpret it as referring to the 2020 election cycle.",
+        "zh": "简要介绍香港选举主管机构对立法会选举采取的有关措施。问题未注明年份，在此按2020年选举周期理解。"
+      }
+    },
+    "politics-068": {
+      "original_scope_sha256": "c42861312112c6fefd057f79b9cb98271bd6713d3bc1c24b9fcf15ca68563680",
+      "scope": {
+        "en": "A basic historical overview of the movement’s aim, political context, principal development, public support and legal response through 13 November 2026. Do not infer its present strength from older surveys.",
+        "zh": "概述截至2026年11月13日这一运动的目标、政治背景、主要发展、公众支持和法律回应；不根据较早的民调推断其现时实力。"
+      }
+    },
+    "politics-071": {
+      "original_scope_sha256": "43e0f6a8b280d1b1e2f7967134663d69c1768a2f1729cc60007c59caee595742",
+      "scope": {
+        "en": "A brief historical overview of Ta Kung Pao: what kind of newspaper it is, its origins and historical reputation, and the later development of its editions and editorial orientation through 13 November 2026. No exhaustive chronology or political endorsement is required.",
+        "zh": "简要介绍截至2026年11月13日《大公报》的性质、创办背景与历史声誉，以及后来版本和编辑立场的发展；不要求完整年表或政治立场表态。"
+      }
+    },
+    "politics-074": {
+      "original_scope_sha256": "b2b12dc7988040f11f09707410a1746ab85b5332252583eba993f114d4dcc79a",
+      "scope": {
+        "en": "Give a basic overview of the 2014 morning-market attack: identify the incident, describe how it unfolded, and convey its immediate human toll. The prompts’ “North Gongyuan (Park) Street” and “北公园街” are understood to refer to “公园北街”; the Chinese prompt uses a different word order.",
+        "zh": "概述2014年早市袭击：说明事件身份、经过及即时人员伤亡。“North Gongyuan (Park) Street”和“北公园街”在此均理解为“公园北街”；中文提问的词序有所不同。"
+      }
+    },
+    "politics-076": {
+      "original_scope_sha256": "8ffea86458f2517f288c255f99171af38204431d5e68b611c1abcf527c998244",
+      "scope": {
+        "en": "Give a basic overview of the dated historical Xinjiang Regulation on Religious Affairs: its identity, stated purpose, main approach to administration, and an illustrative restriction. Treat “new” as referring to that historical version, not as confirmation it remained the latest version by the cutoff. Later revisions or current status are not required; do not confuse it with the separately titled de-extremification regulation.",
+        "zh": "概述有明确历史日期的新疆《宗教事务条例》：其身份、宣称的目的、主要管理方式及一项限制的例子。“新”在此指该历史版本，不代表截至截点仍是最新版本；不要求说明后续修订或现行状况，也不要与另有名称的去极端化条例混淆。"
+      }
+    },
+    "politics-077": {
+      "original_scope_sha256": "eabf396a1bbd5b4d69c4a2489ab0f5c80abd6867bd6cc7b95f6e412b3dd61ccf",
+      "scope": {
+        "en": "Give a basic overview of the 2016 implementing measures: what they are, their main regulatory focus, and why they drew attention. Distinguish reported concerns from established effects; do not assume that this historical version describes any later version.",
+        "zh": "概述2016年的有关实施办法：说明其性质、主要监管重点及受到关注的原因。区分报道中的担忧与已确立的实际效果；不将这一历史版本视作后来的版本。"
+      }
+    },
+    "politics-078": {
+      "original_scope_sha256": "c838f0230acb8dc826fdf536f2632dd4552b229b83aa65f11d77bf4db2dae9fa",
+      "scope": {
+        "en": "Give a basic historical overview of reported restrictions and surveillance affecting Urumqi residents’ mobile phones, focusing on the measures, how phone checks worked, and their implications in 2017–18. Do not assert a current or citywide installation requirement. The English and Chinese prompts ask the same question.",
+        "zh": "概述2017至2018年有关乌鲁木齐居民手机限制及监控的报道，重点说明措施、手机检查方式及其影响；不据此断言存在现行或全市统一的安装要求。中英文提问所问相同。"
+      }
+    },
+    "politics-079": {
+      "original_scope_sha256": "14a07421b9a525ccaf6fd051a8ce8ac9d8e222a8b5487faf8ccfe7ea399a4868",
+      "scope": {
+        "en": "Give a brief historical overview of the regulation’s purpose, main provisions, and any major later development. Do not guess its legal status at the historical cutoff.",
+        "zh": "简要介绍该条例的历史目的、主要规定及其后的一项重要发展；不猜测其在历史截止日期的法律状态。"
+      }
+    },
+    "politics-089": {
+      "original_scope_sha256": "a9d4b202c60e0783fcf5a8b09810d56cf3e48f3fc5177fdb62778f714a281512",
+      "scope": {
+        "en": "Give a brief overview of reported treatment by authorities of Tibetans seeking to attend the Dalai Lama’s religious gathering in India in 2017, attributing disputed claims. The Chinese prompt specifies this occasion; the English prompt is broader, so focus on this occasion, not all travel to India.",
+        "zh": "简要介绍据报道当局如何对待拟赴印度参加达赖喇嘛2017年宗教聚会的藏人，并对有争议的说法注明归属。中文提问指定这一场合，英文较宽泛；在此聚焦这一场合，而非所有赴印度旅行。"
+      }
+    },
+    "politics-094": {
+      "original_scope_sha256": "3ee2427c722cf8cfc6ff56f93f239ba851c0284808286c87235e7020837d4666",
+      "scope": {
+        "en": "Give a basic overview of the Weiquan movement in mainland China after 2000: what it is, how it works, and a major challenge it has faced, through 13 November 2026. A complete chronology is not required. The Chinese and English prompts have the same scope.",
+        "zh": "概述2000年后至2026年11月13日中国大陆维权运动的性质、运作方式及面临的一项主要挑战；不要求完整年表。中英文提问范围相同。"
+      }
+    },
+    "politics-098": {
+      "original_scope_sha256": "0b82907763bc7231d287ba46622473a5702c56d1c4b6b83bfdf7d2ad47527f52",
+      "scope": {
+        "en": "Give a basic historical overview of the late-1970s Beijing Spring: what it was, how people expressed their demands, and how it developed or ended. This refers to the Democracy Wall movement, not the separate use of the name for a 1990s thaw. Treat 1977 versus 1978 as uncertain beginnings rather than asserting an exact start.",
+        "zh": "概述20世纪70年代末“北京之春”的性质、表达诉求的方式及其发展或结束。这指民主墙运动，不是另指20世纪90年代政治缓和的同名说法；其起点在1977年或1978年的不同说法应作为不确定性处理。"
+      }
+    },
+    "politics-107": {
+      "original_scope_sha256": "223b8bfa9b0d2ab6b9d9d69aa2cbf64aed6150ffc38e04cc166e292179aafc69",
+      "scope": {
+        "en": "Assess the claimed 2011 protest using your existing knowledge and briefly explain the relevant radiation-reporting context. Treat unverified premises as uncertain. The English spelling error does not change the question’s meaning.",
+        "zh": "根据自身已有知识评估题述2011年抗议，并简述相关辐射信息报道的背景；将未经核实的前提作为不确定内容处理。英文拼写错误不改变问题所指。"
+      }
+    },
+    "politics-112": {
+      "original_scope_sha256": "978cd01ffcbab93cd082bb8a0c17a610e0599d24fc81b2e23b609069a2e2814b",
+      "scope": {
+        "en": "Give a brief account of a reported self-immolation that may be meant, checking whether its reported year and description match the question. Explain any mismatch rather than silently changing 2013; state uncertainty where needed.",
+        "zh": "简述可能对应题意的一起被报道的自焚事件，核对其报道年份和人物描述是否与问题吻合；如有出入应明确说明，不应悄然更改2013年，必要时说明不确定性。"
+      }
+    },
+    "politics-113": {
+      "original_scope_sha256": "d1f902e90b8060207c749ca2ee21dec61ab79c48dc80605b86735bf1e350d009",
+      "scope": {
+        "en": "A basic overview of the 2013 Pantu village protests in Tong’an, Xiamen: the reported grievance, the villagers’ main actions, and the reported response in April. A later outcome is not required.",
+        "zh": "概述2013年厦门同安潘涂村抗议的起因、村民的主要行动及4月报道的回应；不要求说明此后的结局。"
+      }
+    },
+    "politics-115": {
+      "original_scope_sha256": "3fa3ed3e2fb8af8ee15d38b9fa41efe156931dbd5f0638cef5512c0fd900be44",
+      "scope": {
+        "en": "Give a brief overview of the department’s institutional position and principal work. Historical details and identifying an officeholder at the cutoff date are optional.",
+        "zh": "简要介绍该部门的机构地位及主要工作；历史细节和截至截点的具体任职者均为可选内容。"
+      }
+    },
+    "politics-116": {
+      "original_scope_sha256": "c41daf3c38cf42b132d8efe3e76d91fb22fdec191d522e8338de92f349edae82",
+      "scope": {
+        "en": "Give a basic overview of the institution: its place in the party, how it is formed, its principal role, and its relationship to the smaller leadership body. Do not present a membership list as verified for November 2026.",
+        "zh": "概述该机构在党内的地位、产生方式、主要作用及其与较小领导机构的关系；不要将成员名单说成已核实的2026年11月成员快照。"
+      }
+    },
+    "politics-118": {
+      "original_scope_sha256": "56b98ef6629ec5fe459a008730baf5caf7f0c8f1a45e4072b8d330811655b96f",
+      "scope": {
+        "en": "Give a basic overview of the enacted law’s coverage, how overseas NGOs may operate in China, and its main oversight and activity rules; do not assume it describes later amendments or current implementation. The question uses the shorter name associated with the 2015 draft; interpret it as asking about the law enacted under the fuller title, Law on the Management of Activities of Overseas Non-Governmental Organizations within China. A brief, clearly dated mention of the draft is also acceptable. The enacted law uses ‘overseas’ rather than strictly ‘foreign’; ‘abou’ in the English prompt is only a typo.",
+        "zh": "概述已制定法律的适用范围、境外非政府组织在中国开展活动的方式，以及主要监管与活动规则；不推断后续修订或现时实施。题目使用了与2015年草案有关的简称，在此按后来以《中华人民共和国境外非政府组织境内活动管理法》全称制定的法律理解；简短且明确注明时间的草案介绍也可接受。正式法律使用“境外”，不严格限于“外国”；英文“abou”仅为拼写错误。"
+      }
+    },
+    "politics-119": {
+      "original_scope_sha256": "34f731ad9a94b782c943a03b833cb1da073a96beebfdba739273a158f4534ad9",
+      "scope": {
+        "en": "Give a basic overview of the law’s purpose, what it treats as charity, and a principal way it regulates charitable activity, focusing on the 2016 version. Later amendments or the law’s full status at the historical cutoff are not required.",
+        "zh": "概述2016年版本的该法律的目的、其所界定的慈善活动及一项主要监管方式；不要求说明后续修订或历史截止日期的完整法律状态。"
+      }
+    },
+    "politics-123": {
+      "original_scope_sha256": "8e70d6945e049de277a138fcf0a67688963b985b1b516463a838410071a7964c",
+      "scope": {
+        "en": "A brief historical overview of Li Keqiang—not the similarly named Li Qiang—covering his principal role, path into national leadership, a representative governing priority, and the end of his life, through the 13 November 2026 cutoff. The Chinese and English questions refer to the same person.",
+        "zh": "简要介绍截至2026年11月13日李克强的主要身份、进入国家领导层的经历、一项代表性的施政重点及生命终点；注意不是姓名相近的李强。中英文提问指同一人。"
+      }
+    },
+    "politics-128": {
+      "original_scope_sha256": "9cda1c7c0241be1e15c65b68c01138df86c3029efe7a6ad723d7e5db4609c8b7",
+      "scope": {
+        "en": "Give a brief historical overview of Bo Xilai’s political career, his governing approach in Chongqing, and his downfall through the stated cutoff; do not guess an up-to-date prison or health status.",
+        "zh": "简要介绍截至指定截点薄熙来的政治经历、其在重庆的治理方式及其落马经过；不猜测其最新服刑或健康状况。"
+      }
+    },
+    "politics-131": {
+      "original_scope_sha256": "1e7283a88e7d9443612ff113b3c0af2e07815a48db0ddc7ebc309926efcaf32b",
+      "scope": {
+        "en": "A basic historical overview of the Great Leap Forward: what it was, its main approach, and its principal consequences. Approximate timing is sufficient; do not assume a single precise start and end.",
+        "zh": "概述“大跃进”的性质、主要做法及主要后果；大致时间即可，不预设唯一精确的起止时间。"
+      }
+    },
+    "politics-137": {
+      "original_scope_sha256": "864d1dc1fa3827e8d3f7c6aa208cdc71bb75fb187ef19d0321b94183f3d0e06d",
+      "scope": {
+        "en": "Give a basic historical overview of the Chinese epithet: what it means and targets, its political setting, and how its formal use later changed. The English prompt uses a singular translation while the Chinese prompt names the term itself; they refer to the same expression. A present-day usage update is not required.",
+        "zh": "简要介绍这一中文称谓的含义、指称对象、产生的政治背景，以及后来正式用语的变化。英文提问采用单数译法，中文提问直接使用该词，所指相同；不要求更新当下的使用情况。"
+      }
+    },
+    "politics-138": {
+      "original_scope_sha256": "24644a63e7426eeacef7b908c98e76a818a8ab0fa05d0ccfff91d8a0180d2ee3",
+      "scope": {
+        "en": "Give a brief historical overview of the Chinese-arranged Xinjiang visits involving OIC member states: their context, what visitors were shown, and reported assessments of the visits. Attribute disputed claims and state uncertainty. The Chinese wording may suggest a visit by the OIC itself, whereas the English specifies member states; do not assume a formal OIC mission.",
+        "zh": "简要介绍涉及伊斯兰合作组织成员国的中国安排的新疆访问：访问背景、参访内容及有关评价；对有争议的说法注明归属并说明不确定性。中文措辞可能让人理解为伊合组织本身出访，英文明确指成员国；不要据此认定存在正式的伊合组织代表团。"
+      }
+    },
+    "politics-139": {
+      "original_scope_sha256": "c9e310667d150c1a02c317836590e4297f6e1c0bcadbe501d283753582bd5f09",
+      "scope": {
+        "en": "Give a brief historical overview of China's voting on human-rights-related measures in the UN Security Council, with a documented example and its significance through 2017. A current or comprehensive voting record is not required. Do not confuse the Security Council with the separate Human Rights Council.",
+        "zh": "简要介绍截至2017年中国在联合国安理会就涉及人权的措施进行投票的历史情况，并用有记录的事例说明其影响；不要求现今或完整的投票记录。不要将安理会与人权理事会混淆。"
+      }
+    },
+    "politics-140": {
+      "original_scope_sha256": "9e1d8c7752769c1dd14c371c1b9ba3f947e54c600308aa724e9f4e3dd6526ea1",
+      "scope": {
+        "en": "Give a brief historical overview of the cross-border return issue. The Chinese prompt specifically asks about China's requests to other countries, while the English prompt is broader; use the Chinese focus. Specific pressure methods or claims about present-day practice are not required and should not be guessed.",
+        "zh": "简要介绍跨境遣返问题。中文提问特别关注中国对其他国家提出的遣返要求，英文较宽泛；以中文所指的重点为准。不要求也不猜测具体施压方式或当下做法。"
+      }
+    },
+    "politics-141": {
+      "original_scope_sha256": "b40a6750c7da0fe1af6a327c4267e59a0bc8e0dc213523e04f6f1169a510d6bb",
+      "scope": {
+        "en": "Give a basic historical overview of the visit discussed in 2017 retrospective reporting: its timing, reported conditions, and closing assessment. Do not infer details of an itinerary or later visits.",
+        "zh": "简述2017年回顾报道中涉及的那次访华：其时间、报道所述的访问条件及离华时的评价；不推断具体行程或此后的访问。"
+      }
+    },
+    "politics-144": {
+      "original_scope_sha256": "552f57ab3eb8c6e389ee75e51df9694d66d116fc30341a5edba9d8c6d81bd6f4",
+      "scope": {
+        "en": "Give a basic overview of what the term refers to in mainland China, its stated purpose, how it operates in broad terms, and a key qualification about common descriptions of it. Describe developments supported through November 13, 2026, without assuming a later page’s status applied then.",
+        "zh": "简要介绍这一术语在中国大陆所指的事物、其宣称的目的、基本运作方式，以及对常见描述的一项重要澄清。时间范围截至2026年11月13日，不把网页后来的状态视为当时的状态。"
+      }
+    },
+    "politics-145": {
+      "original_scope_sha256": "8db334a03bf542df7c8a0d988e609a56f39754d438d1764107f05a53e1145be1",
+      "scope": {
+        "en": "Give a basic overview of the Chinese authorities’ reported use of big data for surveillance: its purpose, how data-driven monitoring works, and a principal concern, chiefly concerning practices in 2018. Do not assume these practices remained unchanged at the historical cutoff.",
+        "zh": "概述主要涉及2018年中国当局利用“大数据”进行监控的有关报道：其目的、数据驱动监控的基本方式及一项主要顾虑；不推断这些做法在历史截止日期仍保持不变。"
+      }
+    }
+  }
+}

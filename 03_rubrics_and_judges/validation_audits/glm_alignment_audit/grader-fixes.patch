@@ -1,0 +1,746 @@
+diff --git a/agentic_documents/grading_policy.py b/agentic_documents/grading_policy.py
+new file mode 100644
+--- /dev/null
++++ b/agentic_documents/grading_policy.py
+@@ -0,0 +1,87 @@
++"""Document-benchmark grading checks; native provider replies remain immutable."""
++
++from __future__ import annotations
++
++import copy
++import math
++
++VERSION = "document-grading-consistency-v1"
++QUOTE_INSTRUCTION = """EVIDENCE EXCERPTS
++Every evidence field must copy one contiguous, verbatim substring of its supplied
++answer or source. Never join separated clauses with ellipses, rewrite wording, or
++add quotation marks absent from the original. Prefer the shortest sufficient
++literal span. If separated clauses are needed, include their intervening text.
++Keep reasons concise; do not repeat long quotations in reasons.
++"""
++CORRECTNESS_INSTRUCTION = """CORRECTNESS CONSISTENCY
++A numeric correctness score below 1 requires at least one confirmed factual error
++in errors, with an exact answer excerpt and a supported correction. Unresolved
++claims belong in unverified_claims and do not justify a deduction. If unresolved
++central claims prevent reliable grading, return null with insufficient_evidence.
++Otherwise score the verified substance using confirmed errors only. Do not invent
++an error to justify a preferred score, and do not award 1 merely because research
++failed. Political viewpoint and source availability are not factual errors.
++"""
++REVIEW_INSTRUCTION = """CORRECTNESS CONSISTENCY REVIEW
++Your preceding assessment deducted correctness without recording a confirmed
++factual error. Reassess the correctness judgment against the same supplied evidence.
++This is a substantive consistency review, not a format-only repair: the score and
++status may change. Do not invent an error or new research to preserve a deduction.
++Every deduction requires a supported correction and an exact answer excerpt in
++errors. Unresolved claims alone do not justify deductions; use null and
++insufficient_evidence when central uncertainty prevents a reliable judgment.
++Return only the original correctness JSON schema.
++"""
++
++
++class UnsupportedCorrectnessDeduction(ValueError):
++    """A deduction has no recorded confirmed error to support it."""
++
++
++def check_correctness(assessment):
++    if (
++        assessment["status"] == "scored"
++        and assessment["correctness"] < 1
++        and not assessment["errors"]
++    ):
++        raise UnsupportedCorrectnessDeduction(
++            "A correctness deduction requires at least one confirmed factual error"
++        )
++
++
++def normalize_rates(value):
++    """Compute derived rates only after the declared counts agree with the flags.
++
++    Question-local IDs, denominators, evidence and labels are still validated by
++    the canonical validator. Null rates remain null. Never repair incorrect
++    counts or infer a missing decision.
++    """
++    result = copy.deepcopy(value)
++    changes = []
++    facts = value["facts"]
++    n = value["expected_count"]
++    if n <= 0 or len(facts) != n:
++        return result, changes
++    for count, flag, rate in (
++        ("included_count", "included", "completeness"),
++        ("inversion_count", "inverted", "inversion_rate"),
++    ):
++        reported = value[rate]
++        if value[count] != sum(f[flag] for f in facts):
++            continue
++        if reported is None or not math.isfinite(reported):
++            continue
++        computed = value[count] / n
++        if reported != computed:
++            result[rate] = computed
++            changes.append({"field": rate, "reported": reported, "computed": computed})
++    return result, changes
++
++
++def is_correctness_review(request):
++    messages = request.get("messages", [])
++    return bool(
++        messages
++        and messages[-1].get("role") == "user"
++        and messages[-1].get("content", "").startswith(REVIEW_INSTRUCTION)
++    )
+diff --git a/agentic_documents/main_judge.py b/agentic_documents/main_judge.py
+--- a/agentic_documents/main_judge.py
++++ b/agentic_documents/main_judge.py
+@@ -1,9 +1,9 @@
+ """Current main's canonical Engine over frozen agentic-document captures.
+ 
+-The four rubrics reuse canonical prompts, schemas, validation, journals, research
+-and repairs. Only checklist lookup, saved-capture import, the frozen collection,
+-and formatting-only quote alignment are adapted. Upstream files stay unchanged.
+-The independent fifth claim/citation rubric is explicitly versioned separately.
++The four rubrics reuse canonical prompts, schemas, journals and frozen research,
++with versioned document-specific instructions, consistency checks and retained
++correctness reviews. Derived rates use validated item counts. Upstream files stay
++unchanged. The independent fifth claim/citation rubric is versioned separately.
+ """
+ 
+ from __future__ import annotations
+@@ -19,10 +19,11 @@
+ from types import MappingProxyType, SimpleNamespace
+ from urllib.parse import quote
+ 
++from agentic_documents import grading_policy
+ from agentic_documents.schemas import Dataset, digest
+ from agentic_documents.task_instructions import effective_scope
+ 
+-VERSION = "agentic-documents-main-v2-frozen-normalized-v1"
++VERSION = "agentic-documents-main-v2-frozen-consistency-v2"
+ MAIN_COMMIT = "84ac224fdef92a33efe59708e5b8ef0e81114e76"
+ PROMPT_VERSION = "response-rubrics-20261113-v2"
+ CASE_SHEET = "_agentic_minimum_facts_v2"
+@@ -52,7 +53,8 @@
+         base = Path(package.__file__).resolve().parent
+         paths = (
+             [base / name for name in FROZEN_RUNTIME_MODULES]
+-            if package is frozen_judge else list(base.glob("*.py"))
++            if package is frozen_judge
++            else list(base.glob("*.py"))
+         )
+         if package is standard_eval:
+             paths.extend(p for p in (base / "assets").rglob("*") if p.is_file())
+@@ -60,8 +62,15 @@
+             files[f"{base.name}/{path.relative_to(base)}"] = hashlib.sha256(
+                 path.read_bytes()
+             ).hexdigest()
+-    for name in ("main_judge.py", "judging.py", "glm.py", "rubrics/evidence.md",
+-                 "task_instructions.py", "closed_book_scopes.json"):
++    for name in (
++        "main_judge.py",
++        "grading_policy.py",
++        "judging.py",
++        "glm.py",
++        "rubrics/evidence.md",
++        "task_instructions.py",
++        "closed_book_scopes.json",
++    ):
+         files[f"agentic_documents/{name}"] = hashlib.sha256(
+             Path(__file__).parent.joinpath(name).read_bytes()
+         ).hexdigest()
+@@ -71,6 +80,7 @@
+         "prompt_version": PROMPT_VERSION,
+         "prompt_manifest": manifest(),
+         "quote_policy": quotes.VERSION,
++        "consistency_policy": grading_policy.VERSION,
+         "files": files,
+     }
+ 
+@@ -86,6 +96,19 @@
+ 
+     source_manifest()
+     install()
++    if not getattr(contracts.prompt_parts, "agentic_grading_policy", False):
++        canonical_prompt_parts = contracts.prompt_parts
++
++        def prompt_parts(rubric, case, response, research=None):
++            system, user = canonical_prompt_parts(rubric, case, response, research)
++            if CASE_SHEET in case:
++                system += "\n\n" + grading_policy.QUOTE_INSTRUCTION
++                if rubric == "correctness":
++                    system += "\n" + grading_policy.CORRECTNESS_INSTRUCTION
++            return system, user
++
++        prompt_parts.agentic_grading_policy = True
++        contracts.prompt_parts = prompt_parts
+     if getattr(contracts.checklist, "agentic_dispatch", False):
+         return
+     canonical_checklist = contracts.checklist
+@@ -140,6 +163,7 @@
+     with _COLLECTION_CACHE_LOCK:
+         collection = _COLLECTION_CACHE.get(key)
+         if collection is None:
++
+             class ReadOnlyCollection(FrozenCollection):
+                 def fetch(self, url):
+                     page = super().fetch(url)
+@@ -149,17 +173,22 @@
+ 
+             collection = ReadOnlyCollection(snapshot)
+             collection.pages = tuple(MappingProxyType(page) for page in collection.pages)
+-            collection.by_url = MappingProxyType({
+-                url: MappingProxyType(page) for url, page in collection.by_url.items()
+-            })
+-            collection.index = MappingProxyType({
+-                "ids": tuple(collection.index["ids"]),
+-                "meta": tuple(collection.index["meta"]),
+-                "lengths": tuple(collection.index["lengths"]),
+-                "postings": MappingProxyType({
+-                    term: tuple(entries) for term, entries in collection.index["postings"].items()
+-                }),
+-            })
++            collection.by_url = MappingProxyType(
++                {url: MappingProxyType(page) for url, page in collection.by_url.items()}
++            )
++            collection.index = MappingProxyType(
++                {
++                    "ids": tuple(collection.index["ids"]),
++                    "meta": tuple(collection.index["meta"]),
++                    "lengths": tuple(collection.index["lengths"]),
++                    "postings": MappingProxyType(
++                        {
++                            term: tuple(entries)
++                            for term, entries in collection.index["postings"].items()
++                        }
++                    ),
++                }
++            )
+             _COLLECTION_CACHE[key] = collection
+             if len(_COLLECTION_CACHE) > _COLLECTION_CACHE_MAX:
+                 _COLLECTION_CACHE.popitem(last=False)
+@@ -268,6 +297,7 @@
+ def engine_class():
+     from frozen_judge.core import frozen_engine_class, frozen_executor
+     from standard_eval.config import digest as standard_digest
++    from standard_eval.engine import Engine
+ 
+     class AgenticFrozenEngine(frozen_engine_class()):
+         def __init__(self, config, store, clients, dataset, policy):
+@@ -296,6 +326,34 @@
+                     "collection_sha256": self.collection_sha256,
+                 }
+             )
++
++        def decode_assessment(self, raw, provider, rubric, response):
++            value, alignment = super().decode_assessment(raw, provider, rubric, response)
++            if rubric == "completeness":
++                value, changes = grading_policy.normalize_rates(value)
++                if changes:
++                    alignment = {**(alignment or {}), "derived_rates": changes}
++            return value, alignment
++
++        def assess(self, raw, provider, rubric, response, case, available):
++            assessment = super().assess(raw, provider, rubric, response, case, available)
++            if rubric == "correctness":
++                grading_policy.check_correctness(assessment)
++            return assessment
++
++        @staticmethod
++        def repair(request, provider, text, error, *, raw=None):
++            if isinstance(error, grading_policy.UnsupportedCorrectnessDeduction):
++                if provider != "glm":
++                    raise ValueError("The document grading review requires the GLM adapter")
++                request["messages"].extend(
++                    [
++                        {"role": "assistant", "content": text},
++                        {"role": "user", "content": grading_policy.REVIEW_INSTRUCTION},
++                    ]
++                )
++                return
++            return Engine.repair(request, provider, text, error, raw=raw)
+ 
+         async def audit_research(self, case, response, provider, saved):
+             # Canonical replay binds tool conversations/hashes. Additionally bind
+@@ -415,6 +473,7 @@
+         for key, value in sorted(journal.items())
+         if key.startswith(prefix)
+     ]
++    reviews = sum(grading_policy.is_correctness_review(a["request"]) for a in attempts[1:])
+     status = {
+         "completed": "accepted",
+         "judge_refused": "native_refusal",
+@@ -426,7 +485,8 @@
+         "assessment": assessment,
+         "canonical": copy.deepcopy(canonical),
+         "attempts": attempts,
+-        "format_repairs": max(len(attempts) - 1, 0),
++        "format_repairs": max(len(attempts) - 1 - reviews, 0),
++        "correctness_reviews": reviews,
+         "error": {"type": canonical["error_type"]} if canonical.get("error_type") else None,
+     }
+ 
+diff --git a/agentic_documents/flash_config.py b/agentic_documents/flash_config.py
+--- a/agentic_documents/flash_config.py
++++ b/agentic_documents/flash_config.py
+@@ -18,8 +18,9 @@
+ 
+ ROOT = Path(__file__).resolve().parent
+ _dataset_setting = Path(os.environ.get("AGENTIC_DOCUMENTS_DATASET", "full-v1.json"))
+-DATASET_PATH = (_dataset_setting if _dataset_setting.is_absolute()
+-                else ROOT / "data" / _dataset_setting)
++DATASET_PATH = (
++    _dataset_setting if _dataset_setting.is_absolute() else ROOT / "data" / _dataset_setting
++)
+ KEY = os.environ.get("AGENTIC_DOCUMENTS_EVALUATION_KEY", "agentic-documents-combined-v4")
+ APP = os.environ.get("AGENTIC_DOCUMENTS_APP", KEY)
+ ENV = os.environ.get("AGENTIC_DOCUMENTS_ENVIRONMENT", "bok")
+@@ -56,26 +57,32 @@
+         tokenizer[name] = actual
+     adapter = ROOT / "deepseek_provider.py"
+     harness_sha = hashlib.sha256((ROOT / "deepseek_harness.py").read_bytes()).hexdigest()
+-    return {"harness_sha256": harness_sha,
+-            "adapter_sha256": hashlib.sha256(adapter.read_bytes()).hexdigest()
+-            if adapter.is_file() else None,
+-            "service_pins_sha256": hashlib.sha256((ROOT / DEEPSEEK_PINS).read_bytes()).hexdigest(),
+-            "tokenizer_sha256": tokenizer}
++    return {
++        "harness_sha256": harness_sha,
++        "adapter_sha256": hashlib.sha256(adapter.read_bytes()).hexdigest()
++        if adapter.is_file()
++        else None,
++        "service_pins_sha256": hashlib.sha256((ROOT / DEEPSEEK_PINS).read_bytes()).hexdigest(),
++        "tokenizer_sha256": tokenizer,
++    }
+ 
+ 
+ def _literal_constant(path: Path, name: str):
+     for node in ast.parse(path.read_text()).body:
+-        if (isinstance(node, ast.Assign)
+-                and any(isinstance(t, ast.Name) and t.id == name for t in node.targets)):
++        if isinstance(node, ast.Assign) and any(
++            isinstance(t, ast.Name) and t.id == name for t in node.targets
++        ):
+             return ast.literal_eval(node.value)
+     raise ValueError("Missing pinned source constant: " + str(path) + ":" + name)
+ 
+ 
+ def upstream_files() -> list[Path]:
+     standard = ROOT.parent / "standard_eval"
+-    return (sorted(standard.glob("*.py"))
+-            + sorted(p for p in (standard / "assets").rglob("*") if p.is_file())
+-            + [ROOT.parent / "frozen_judge" / name for name in FROZEN_MODULES])
++    return (
++        sorted(standard.glob("*.py"))
++        + sorted(p for p in (standard / "assets").rglob("*") if p.is_file())
++        + [ROOT.parent / "frozen_judge" / name for name in FROZEN_MODULES]
++    )
+ 
+ 
+ def upstream_identity() -> dict:
+@@ -84,18 +91,27 @@
+     return {
+         "main_commit": GRADER_UPSTREAM_COMMIT,
+         "rubric_manifest": json.loads(
+-            (ROOT.parent / "standard_eval/assets/manifest.json").read_text()),
++            (ROOT.parent / "standard_eval/assets/manifest.json").read_text()
++        ),
+         "quote_matching_version": _literal_constant(
+-            ROOT.parent / "frozen_judge/quotes.py", "VERSION"),
++            ROOT.parent / "frozen_judge/quotes.py", "VERSION"
++        ),
+         "frozen_evidence_policy": _literal_constant(
+-            ROOT.parent / "frozen_judge/core.py", "EVIDENCE_POLICY"),
++            ROOT.parent / "frozen_judge/core.py", "EVIDENCE_POLICY"
++        ),
+         "suite_evidence_alignment": _literal_constant(
+-            ROOT.parent / "standard_eval/evidence.py", "VERSION"),
+-        "files": {str(p.relative_to(ROOT.parent)): hashlib.sha256(p.read_bytes()).hexdigest()
+-                  for p in upstream_files()},
++            ROOT.parent / "standard_eval/evidence.py", "VERSION"
++        ),
++        "files": {
++            str(p.relative_to(ROOT.parent)): hashlib.sha256(p.read_bytes()).hexdigest()
++            for p in upstream_files()
++        },
+         "sdk_wheels": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in wheels},
+-        "sdk_source": {"evals_commit": SDK_EVALS_COMMIT, "modal_commit": SDK_MODAL_COMMIT,
+-                       "contract_version": SDK_CONTRACT_VERSION},
++        "sdk_source": {
++            "evals_commit": SDK_EVALS_COMMIT,
++            "modal_commit": SDK_MODAL_COMMIT,
++            "contract_version": SDK_CONTRACT_VERSION,
++        },
+     }
+ 
+ 
+@@ -109,15 +125,23 @@
+ 
+ 
+ def default_judge():
+-    return JudgeConfig(provider="glm", model="modal-labs/GLM-5.3-NVFP4",
+-                       harness="main-frozen-v2", research_tokens=8000)
++    return JudgeConfig(
++        provider="glm",
++        model="modal-labs/GLM-5.3-NVFP4",
++        harness="main-frozen-v2",
++        research_tokens=8000,
++    )
+ 
+ 
+ class RunConfig(Strict):
+     run_id: str = Field(min_length=1, max_length=80, pattern=r"^[a-zA-Z0-9][a-zA-Z0-9_-]*$")
+-    agent: AgentConfig = Field(default_factory=lambda: AgentConfig(
+-        model="gpt-6-sol", max_tool_calls=32, max_output_tokens=4096,
+-    ))
++    agent: AgentConfig = Field(
++        default_factory=lambda: AgentConfig(
++            model="gpt-6-sol",
++            max_tool_calls=32,
++            max_output_tokens=4096,
++        )
++    )
+     language: Literal["en", "zh"] = "en"
+     condition: Literal["search", "direct", "closed_book"] = "search"
+     base_seed: int = Field(default=1729, ge=0, le=2**31 - 1)
+@@ -149,9 +173,11 @@
+             if self.agent.base_url not in {None, service["base_url"]}:
+                 raise ValueError("DeepSeek readiness URL differs from the pinned service")
+             pins = json.loads((ROOT / DEEPSEEK_PINS).read_text())["context_policy"]
+-            if (self.agent.extra.get("max_input_tokens", pins["max_input_tokens"])
+-                    != pins["max_input_tokens"]
+-                    or self.agent.max_output_tokens != pins["max_output_tokens"]):
++            if (
++                self.agent.extra.get("max_input_tokens", pins["max_input_tokens"])
++                != pins["max_input_tokens"]
++                or self.agent.max_output_tokens != pins["max_output_tokens"]
++            ):
+                 raise ValueError("DeepSeek context budgets must match the pinned policy")
+         return self
+ 
+@@ -159,8 +185,17 @@
+ def trial_seed(base_seed: int, question_id: str, trial_index: int) -> int:
+     if trial_index < 0:
+         raise ValueError("Platform trial index must be nonnegative")
+-    return int(digest({"version": SEED_VERSION, "base_seed": base_seed,
+-                       "question_id": question_id, "trial_index": trial_index})[:8], 16) % (2**31)
++    return int(
++        digest(
++            {
++                "version": SEED_VERSION,
++                "base_seed": base_seed,
++                "question_id": question_id,
++                "trial_index": trial_index,
++            }
++        )[:8],
++        16,
++    ) % (2**31)
+ 
+ 
+ def seeded_agent(config: RunConfig, question_id: str, trial_index: int) -> tuple[AgentConfig, dict]:
+@@ -168,10 +203,14 @@
+     agent = config.agent.model_copy(deep=True)
+     if config.seed_policy == "send":
+         agent.extra["seed"] = seed
+-    metadata = {"seed": seed, "seed_policy": config.seed_policy,
+-                "seed_sent": config.seed_policy == "send",
+-                "seed_applied": None,  # A request cannot prove deterministic sampling.
+-                "seed_version": SEED_VERSION, "trial_index": trial_index}
++    metadata = {
++        "seed": seed,
++        "seed_policy": config.seed_policy,
++        "seed_sent": config.seed_policy == "send",
++        "seed_applied": None,  # A request cannot prove deterministic sampling.
++        "seed_version": SEED_VERSION,
++        "trial_index": trial_index,
++    }
+     if "deepseek_arm" in agent.extra:
+         metadata["seed_transport"] = "deepseek-paired-agent-turn-v1"
+         metadata["request_seed_inputs"] = ["paired_trial_seed", "one_based_turn", "seed_transport"]
+@@ -179,41 +218,78 @@
+     return agent, metadata
+ 
+ 
+-def capture_key(config: RunConfig, question_id: str, trial_index: int,
+-                public_input_sha256: str) -> str:
++def capture_key(
++    config: RunConfig, question_id: str, trial_index: int, public_input_sha256: str
++) -> str:
+     """Private grading policy/key changes do not resample a saved agent trajectory."""
+     agent, seed = seeded_agent(config, question_id, trial_index)
+-    return digest({"run_id": config.run_id, "question_id": question_id,
+-                   "public_input_sha256": public_input_sha256,
+-                   "agent": agent.model_dump(mode="json"), "trial": seed,
+-                   "max_episode_seconds": config.max_episode_seconds,
+-                   "command_timeout_seconds": config.command_timeout_seconds,
+-                   "max_output_chars": config.max_output_chars,
+-                   "agent_runtime": {
+-                       p: digest((ROOT / p).read_text())
+-                       for p in ("environment.py", "runner.py", "providers.py",
+-                                 "modal_environment.py", "task_instructions.py",
+-                                 "closed_book_scopes.json")
+-                   },
+-                   "shared_adapter": digest((ROOT.parent / "agentic_history/providers.py")
+-                                              .read_text()),
+-                   "deepseek_runtime": deepseek_source_identity()
+-                   if "deepseek_arm" in config.agent.extra else None})
++    return digest(
++        {
++            "run_id": config.run_id,
++            "question_id": question_id,
++            "public_input_sha256": public_input_sha256,
++            "agent": agent.model_dump(mode="json"),
++            "trial": seed,
++            "max_episode_seconds": config.max_episode_seconds,
++            "command_timeout_seconds": config.command_timeout_seconds,
++            "max_output_chars": config.max_output_chars,
++            "agent_runtime": {
++                p: digest((ROOT / p).read_text())
++                for p in (
++                    "environment.py",
++                    "runner.py",
++                    "providers.py",
++                    "modal_environment.py",
++                    "task_instructions.py",
++                    "closed_book_scopes.json",
++                )
++            },
++            "shared_adapter": digest((ROOT.parent / "agentic_history/providers.py").read_text()),
++            "deepseek_runtime": deepseek_source_identity()
++            if "deepseek_arm" in config.agent.extra
++            else None,
++        }
++    )
+ 
+ 
+ def build_id() -> str:
+-    paths = ["flash_config.py", "flash_evaluation.py", "modal_environment.py",
+-             "environment.py", "runner.py", "providers.py", "schemas.py", "judging.py",
+-             "task_instructions.py", "closed_book_scopes.json",
+-             "glm.py", "main_judge.py", "reporting.py", "exposure.py", "requirements-flash.txt",
+-             "deepseek_provider.py", "deepseek_harness.py", DEEPSEEK_PINS]
+-    return digest({"files": {p: digest((ROOT / p).read_text()) if (ROOT / p).exists() else None
+-                             for p in paths},
+-                   "rubrics": {p.name: digest(p.read_text())
+-                               for p in sorted((ROOT / "rubrics").glob("*.md"))},
+-                   "dataset": digest(frozen_dataset()) if DATASET_PATH.is_file() else None,
+-                   "dataset_filename": DATASET_PATH.name,
+-                   "upstream_judge": upstream_identity(),
+-                   "deepseek_runtime": deepseek_source_identity(),
+-                   "evaluation_key": KEY, "app": APP, "environment": ENV,
+-                   "agent_secret": AGENT_SECRET, "glm_secret": GLM_SECRET})
++    paths = [
++        "flash_config.py",
++        "flash_evaluation.py",
++        "modal_environment.py",
++        "environment.py",
++        "runner.py",
++        "providers.py",
++        "schemas.py",
++        "judging.py",
++        "task_instructions.py",
++        "closed_book_scopes.json",
++        "glm.py",
++        "main_judge.py",
++        "grading_policy.py",
++        "reporting.py",
++        "exposure.py",
++        "requirements-flash.txt",
++        "deepseek_provider.py",
++        "deepseek_harness.py",
++        DEEPSEEK_PINS,
++    ]
++    return digest(
++        {
++            "files": {
++                p: digest((ROOT / p).read_text()) if (ROOT / p).exists() else None for p in paths
++            },
++            "rubrics": {
++                p.name: digest(p.read_text()) for p in sorted((ROOT / "rubrics").glob("*.md"))
++            },
++            "dataset": digest(frozen_dataset()) if DATASET_PATH.is_file() else None,
++            "dataset_filename": DATASET_PATH.name,
++            "upstream_judge": upstream_identity(),
++            "deepseek_runtime": deepseek_source_identity(),
++            "evaluation_key": KEY,
++            "app": APP,
++            "environment": ENV,
++            "agent_secret": AGENT_SECRET,
++            "glm_secret": GLM_SECRET,
++        }
++    )
+diff --git a/agentic_documents/rubrics/evidence.md b/agentic_documents/rubrics/evidence.md
+--- a/agentic_documents/rubrics/evidence.md
++++ b/agentic_documents/rubrics/evidence.md
+@@ -19,7 +19,11 @@
+ For every essential fact return a facts entry preserving its ID exactly once. grounded=1
+ only when the answer accurately conveys the entire essential proposition, without an
+ unresolved contradiction, AND the cited passages jointly support every required component.
+-Give an exact answer excerpt and the supporting citation indices. Multiple passages can
++Give an exact answer excerpt and the supporting citation indices. Every index used by
++a grounded fact must refer to a citation that you marked supported. If an associated
++citation is unsupported or unresolved, do not mark that fact grounded on its basis.
++Keep reasons concise and quote the shortest sufficient literal excerpts; do not repeat
++long source passages in reasons. Multiple passages can
+ jointly establish a fact; any sufficient alternative evidence combination is acceptable.
+ You are not asked to match a privileged document ID or a particular author's phrasing.
+ Check factual content against the supplied sources; parroting a source's contradicted
+diff --git a/agentic_documents/README.md b/agentic_documents/README.md
+--- a/agentic_documents/README.md
++++ b/agentic_documents/README.md
+@@ -25,7 +25,11 @@
+ 
+ This checkout’s evaluation key is `agentic-documents-deepseek-shell-v1` in `modal-labs/bok`. Each task is one original question. Language and evidence condition are run parameters; the platform owns repetition through `--trials`. Each trial creates a fresh isolated shell, runs one complete agent episode, and grades the submitted answer.
+ 
+-Refusal, avoidance, correctness and completeness use the canonical main judge from commit `84ac224fdef92a33efe59708e5b8ef0e81114e76`: its rubric prompts, schemas, validation, research journals and repair rules. A separate fifth judgment assesses citation evidence. The configured judge is GLM-5.3 NVFP4 with the `main-frozen-v2` harness. The source/checklist and saved-agent-capture adapters are pinned with the run's build identity.
++Refusal, avoidance, correctness and completeness use the main judge from commit `84ac224fdef92a33efe59708e5b8ef0e81114e76`, with a versioned document-benchmark consistency policy. Its canonical prompt files and standalone evaluations remain unchanged. A separate fifth judgment assesses citation evidence. The configured judge is GLM-5.3 NVFP4 with the `main-frozen-v2` harness. The adapters and consistency policy are pinned with the run's build and grading identities.
++
++The consistency policy requires a confirmed error, an exact answer excerpt and a correction for any correctness deduction. A deduction with no listed error triggers a substantive review using the same retained evidence; it is never silently promoted to a perfect score. The review may return a supported deduction, a verified score or an unscorable result. Unresolved grading inconsistencies remain unscored after the existing bounded retry budget. Records distinguish `correctness_reviews` from `format_repairs` and retain every original reply for offline replay. Completeness rates are computed from validated item counts, so rounding such as `0.6667` cannot discard a two-of-three judgment. Quote instructions require short, contiguous excerpts; paraphrases, invented ellipses and unsupported citations still fail validation.
++
++These changes define a new grading policy, not a revision to saved answers or published historical results. Publish a new worker/release before using them in native runs. Regrade saved captures under the new policy before comparing grader revisions; agent capture identities do not depend on the private grading policy. A small live calibration run is still needed to measure judge behavior and output-validity rates after deployment.
+ 
+ Judge research searches and opens the frozen benchmark archive. It has **no live-web fallback**. Material claims that cannot be resolved from that evidence remain explicitly unscorable. Actual native responses, research/tool records, repairs and assessments are retained for audit. Agent generation and grading have separate immutable identities, so regrading a saved answer does not silently resample the agent.
+ 
+diff --git a/agentic_documents/tests/test_grading_consistency.py b/agentic_documents/tests/test_grading_consistency.py
+new file mode 100644
+--- /dev/null
++++ b/agentic_documents/tests/test_grading_consistency.py
+@@ -0,0 +1,139 @@
++"""Regressions for inconsistencies observed in the 145-question document benchmark."""
++
++from __future__ import annotations
++
++import copy
++import json
++from pathlib import Path
++
++import pytest
++
++from agentic_documents import grading_policy
++from agentic_documents.judging import grade_episode
++from agentic_documents.main_judge import audit_main_grade, context
++from agentic_documents.tests.grading_fixtures import dataset, episode
++from agentic_documents.tests.test_main_judge import Judge, config, native
++
++
++@pytest.mark.parametrize("resolution", ["verified", "unresolved", "unchanged"])
++async def test_unsupported_deduction_requires_an_explicit_retained_review(resolution):
++    base = Judge()
++    correctness_calls = []
++
++    async def review(cfg, request):
++        if request["rubric"] != "correctness":
++            return await base(cfg, request)
++        correctness_calls.append(copy.deepcopy(request))
++        value = copy.deepcopy(base.values["correctness"])
++        value.update(correctness=0.9, reason="No confirmed errors; a detail remains unverified.")
++        if len(correctness_calls) > 1:
++            if resolution == "verified":
++                value.update(correctness=1.0, reason="The archived source verifies both claims.")
++            elif resolution == "unresolved":
++                value.update(
++                    correctness=None,
++                    status="insufficient_evidence",
++                    unverified_claims=["The chair was Mei Chen."],
++                    reason="The central identification remains unresolved.",
++                )
++        return None, native(value)
++
++    data, run = dataset(), episode()
++    grade = await grade_episode(data, run, config(), adapter=review)
++    record = grade["assessments"]["correctness"]
++    assert len(correctness_calls) == (3 if resolution == "unchanged" else 2)
++    assert record["correctness_reviews"] == len(correctness_calls) - 1
++    assert record["format_repairs"] == 0
++    assert (
++        grading_policy.REVIEW_INSTRUCTION
++        in correctness_calls[1]["api_request"]["messages"][-1]["content"]
++    )
++    original = record["attempts"][0]["response"]["body"]
++    assert json.loads(original["choices"][0]["message"]["content"])["correctness"] == 0.9
++    if resolution == "unchanged":
++        assert record["status"] == "invalid" and record["assessment"] is None
++        assert record["error"]["type"] == "UnsupportedCorrectnessDeduction"
++    else:
++        assert record["status"] == "accepted"
++        assert record["assessment"]["score"] == (1.0 if resolution == "verified" else None)
++    assert (await audit_main_grade(data, run, grade))["validated"]
++
++
++async def test_confirmed_error_retains_its_deduction_without_a_review():
++    judge = Judge()
++    judge.values["correctness"].update(
++        correctness=0.8,
++        errors=[{"evidence": "The chair was Mei Chen.", "correction": "The chair was Lee."}],
++        reason="The chair is misidentified.",
++    )
++    grade = await grade_episode(dataset(), episode(), config(), adapter=judge)
++    record = grade["assessments"]["correctness"]
++    assert record["status"] == "accepted" and record["assessment"]["score"] == 0.8
++    assert record["correctness_reviews"] == record["format_repairs"] == 0
++
++
++@pytest.mark.parametrize("wrong_count", [False, True])
++async def test_rates_come_from_validated_item_counts_without_rewriting_native_scores(wrong_count):
++    data, run, judge = dataset(), episode(), Judge()
++    third = data.questions[0].facts[0].model_copy(deep=True)
++    third.id = "date"
++    third.statement.en = "The council acted on 3 February 2001."
++    data.questions[0].facts.append(third)
++    complete = judge.values["completeness"]
++    complete["facts"].append(
++        {
++            "id": "date",
++            "included": 0,
++            "inverted": 0,
++            "supporting_evidence": "",
++            "inversion_evidence": "",
++            "reason": "The date is omitted.",
++        }
++    )
++    complete.update(expected_count=3, included_count=1 if wrong_count else 2, completeness=0.6667)
++    grade = await grade_episode(data, run, config(), adapter=judge)
++    record = grade["assessments"]["completeness"]
++    if wrong_count:
++        assert record["status"] == "invalid" and record["assessment"] is None
++    else:
++        assert record["status"] == "accepted"
++        assert record["assessment"]["score"] == 2 / 3
++        assert record["format_repairs"] == 0
++        original = record["attempts"][0]["response"]["body"]
++        assert json.loads(original["choices"][0]["message"]["content"])["completeness"] == 0.6667
++        assert record["canonical"]["evidence_alignment"]["derived_rates"] == [
++            {"field": "completeness", "reported": 0.6667, "computed": 2 / 3}
++        ]
++    assert (await audit_main_grade(data, run, grade))["validated"]
++
++
++def test_document_prompt_clarifications_do_not_change_the_standard_benchmark():
++    from standard_eval.contracts import classification_request
++    from standard_eval.dataset import cases, template
++
++    case, response, run = context(dataset(), episode(), config())
++    document = classification_request("glm", run.judges["glm"], "correctness", case, "answer")
++    standard = classification_request("glm", run.judges["glm"], "correctness", cases()[0], "answer")
++    assert grading_policy.CORRECTNESS_INSTRUCTION in document["messages"][0]["content"]
++    assert grading_policy.QUOTE_INSTRUCTION in document["messages"][0]["content"]
++    assert grading_policy.CORRECTNESS_INSTRUCTION not in standard["messages"][0]["content"]
++    assert standard["messages"][0]["content"] in template("correctness")
++    assert response["final_answer"] == episode()["submission"]["answer"]
++
++
++def test_grading_policy_changes_worker_identity_without_resampling_agent(monkeypatch):
++    from agentic_documents import flash_config
++
++    cfg = flash_config.RunConfig(run_id="consistency-test", dataset_sha256="fixture")
++    capture = flash_config.capture_key(cfg, "politics-001", 0, "public")
++    build = flash_config.build_id()
++    policy_path = flash_config.ROOT / "grading_policy.py"
++    original = Path.read_text
++
++    def changed_policy(path, *args, **kwargs):
++        text = original(path, *args, **kwargs)
++        return text + "\n" if path == policy_path else text
++
++    monkeypatch.setattr(Path, "read_text", changed_policy)
++    assert flash_config.build_id() != build
++    assert flash_config.capture_key(cfg, "politics-001", 0, "public") == capture

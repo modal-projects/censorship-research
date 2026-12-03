@@ -1,0 +1,14 @@
+{
+  "bilingual_pairs": 1016,
+  "excluded_rows": 982,
+  "exported_evidence_spans_validated": true,
+  "no_kept_group_intersects_flagged_groups": true,
+  "no_retained_benchmark_person_alias_mentions": true,
+  "no_retained_positive_audit_flags": true,
+  "no_retained_shared_benchmark_reference_articles": true,
+  "original_evaluation_examples_and_splits_preserved_exactly": true,
+  "original_question_records_preserved_exactly": true,
+  "parquet_row_count_verified": true,
+  "rows": 1016,
+  "source_dataset_unchanged": true
+}

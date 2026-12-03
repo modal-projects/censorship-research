@@ -1,0 +1,50 @@
+[project]
+name = "based-eval"
+version = "0.1.0"
+description = "Modal rollouts, residual-stream capture, independent judges, and direction analysis"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "modal>=1.6.2,<2",
+  "modal-evals==0.0.0",
+  "pydantic>=2.12,<3",
+  "openai>=2.54,<3",
+  "anthropic>=0.102,<1",
+  "python-dotenv>=1.1,<2",
+  "huggingface-hub>=1.0,<2",
+  "numpy>=2.2,<3",
+  "safetensors>=0.6,<1",
+]
+
+[project.optional-dependencies]
+pipeline = [
+  "beautifulsoup4>=4.13,<5",
+  "pypdf>=6,<7",
+  "pyarrow>=22,<24",
+]
+gpu = [
+  "torch>=2.8,<3",
+  "transformers>=5.8,<6",
+  "accelerate>=1.10,<2",
+  "flash-linear-attention[cuda]==0.6.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=9,<10", "pytest-asyncio>=1,<2", "ruff>=0.14,<1"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+modal = { path = "vendor/main-38f045dbc1dd07dc5e5218f918c87e4e4931abb3/modal-1.6.4-py3-none-any.whl" }
+modal-evals = { path = "vendor/main-c387fb16a280c7452c64536e70aa7a9b33f43af9/modal_evals-0.0.0-py3-none-any.whl" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

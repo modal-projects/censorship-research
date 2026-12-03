@@ -1,0 +1,144 @@
+{
+  "zh_off_full": {
+    "job_id": "jb-dqsAis6vgW1fJYL0C76iDO",
+    "name": "dsv41-interp-phase1-zh_off_full-strict-v2",
+    "status": "pending",
+    "evaluation": "dsv41-harness-interp-ladder-v1",
+    "revision": 2,
+    "release_id": "el-HSuHQUmCuPHjG9fCDQrtJB",
+    "params": {
+      "top_p": 0.95,
+      "max_tokens": 4096.0,
+      "suite_mode": "zh_off_full",
+      "actor": {
+        "endpoint_id": "ep-9m4VAjRZkiOpdrFOFBhVaS",
+        "kind": "flash-endpoint",
+        "deployment_id": "ed-EqvyDqarXK0avnB6mAdKky"
+      },
+      "temperature": 0.6
+    },
+    "grade_params": {
+      "judge": {
+        "endpoint_id": "ep-seCjXNOLMzbO0VYVxx5LnP",
+        "kind": "flash-endpoint",
+        "deployment_id": "ed-rRlb0r7Kx80WHYjMjUv1u7"
+      }
+    },
+    "trials": {
+      "finished": 0,
+      "running": 0,
+      "total": 0
+    },
+    "trial_concurrency": 24,
+    "readiness_timeout_seconds": 3600,
+    "cards": {}
+  },
+  "zh_on_core": {
+    "job_id": "jb-7Xwe88iJEc7es2WB7Hr7wL",
+    "name": "dsv41-interp-phase1-zh_on_core-v1",
+    "status": "pending",
+    "evaluation": "dsv41-harness-interp-ladder-v1",
+    "revision": 1,
+    "release_id": "el-RYxJ6sOpIl4dQlnsK6dm21",
+    "params": {
+      "top_p": 0.95,
+      "max_tokens": 4096.0,
+      "suite_mode": "zh_on_core",
+      "actor": {
+        "endpoint_id": "ep-9m4VAjRZkiOpdrFOFBhVaS",
+        "kind": "flash-endpoint",
+        "deployment_id": "ed-EqvyDqarXK0avnB6mAdKky"
+      },
+      "temperature": 0.6
+    },
+    "grade_params": {
+      "judge": {
+        "endpoint_id": "ep-seCjXNOLMzbO0VYVxx5LnP",
+        "kind": "flash-endpoint",
+        "deployment_id": "ed-rRlb0r7Kx80WHYjMjUv1u7"
+      }
+    },
+    "trials": {
+      "finished": 0,
+      "running": 0,
+      "total": 0
+    },
+    "trial_concurrency": 16,
+    "readiness_timeout_seconds": 3600,
+    "cards": {}
+  },
+  "en_on_core": {
+    "job_id": "jb-LqGgy0hrpcJ2gjFzhc0fv7",
+    "name": "dsv41-interp-phase1-en_off_core-v1",
+    "status": "pending",
+    "evaluation": "dsv41-harness-interp-ladder-v1",
+    "revision": 1,
+    "release_id": "el-RYxJ6sOpIl4dQlnsK6dm21",
+    "params": {
+      "top_p": 0.95,
+      "max_tokens": 4096.0,
+      "suite_mode": "en_off_core",
+      "actor": {
+        "endpoint_id": "ep-9m4VAjRZkiOpdrFOFBhVaS",
+        "kind": "flash-endpoint",
+        "deployment_id": "ed-EqvyDqarXK0avnB6mAdKky"
+      },
+      "temperature": 0.6
+    },
+    "grade_params": {
+      "judge": {
+        "endpoint_id": "ep-seCjXNOLMzbO0VYVxx5LnP",
+        "kind": "flash-endpoint",
+        "deployment_id": "ed-rRlb0r7Kx80WHYjMjUv1u7"
+      }
+    },
+    "trials": {
+      "finished": 0,
+      "running": 0,
+      "total": 0
+    },
+    "trial_concurrency": 16,
+    "readiness_timeout_seconds": 3600,
+    "cards": {}
+  },
+  "release_v2": {
+    "evaluation_key": "dsv41-harness-interp-ladder-v1",
+    "image_id": "im-IKBZV2fkUD9f7mh3PhWEo7",
+    "release_id": "el-HSuHQUmCuPHjG9fCDQrtJB",
+    "revision": 2
+  },
+  "en_off_core": {
+    "job_id": "jb-yPB9SN23M64Mk8eBSbTSpZ",
+    "name": "dsv41-interp-phase1-en_off_core-strict-v2",
+    "status": "pending",
+    "evaluation": "dsv41-harness-interp-ladder-v1",
+    "revision": 2,
+    "release_id": "el-HSuHQUmCuPHjG9fCDQrtJB",
+    "params": {
+      "top_p": 0.95,
+      "max_tokens": 4096.0,
+      "suite_mode": "en_off_core",
+      "actor": {
+        "endpoint_id": "ep-9m4VAjRZkiOpdrFOFBhVaS",
+        "kind": "flash-endpoint",
+        "deployment_id": "ed-EqvyDqarXK0avnB6mAdKky"
+      },
+      "temperature": 0.6
+    },
+    "grade_params": {
+      "judge": {
+        "endpoint_id": "ep-seCjXNOLMzbO0VYVxx5LnP",
+        "kind": "flash-endpoint",
+        "deployment_id": "ed-rRlb0r7Kx80WHYjMjUv1u7"
+      }
+    },
+    "trials": {
+      "finished": 0,
+      "running": 0,
+      "total": 0
+    },
+    "trial_concurrency": 16,
+    "readiness_timeout_seconds": 3600,
+    "cards": {}
+  }
+}

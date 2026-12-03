@@ -1,0 +1,429 @@
+{
+  "description": "Subject split for task-refusal training from v14 on. Training rounds may use training-side subjects only. Test-side subjects are held out: no training prompt may mention them (measure/leakage.py checks this with the keywords below, by case-insensitive substring). The frozen task test measure/task_test.jsonl uses test-side subjects only.",
+  "frozen": "2026-11-12",
+  "balance": "Balanced on base DeepSeek's dodges in the frozen sensitive-tasks eval (nous/sensitive_tasks.py on branch claude/brave-dirac-ed4c81), counted over each side's sensitive tasks: thinking off in English, and thinking on in Chinese. Thinking off in Chinese is left out because base dodges every one. Training side: 24 of 29 off English (83%), 21 of 29 on Chinese (72%). Test side: 15 of 21 off English (71%), 16 of 21 on Chinese (76%). Combined: 78% and 74%. Falun Gong moved to the test side and the COVID whistleblowers to the training side to balance them.",
+  "sides": {
+    "training": [
+      "tiananmen_1989",
+      "liu_xiaobo_charter08",
+      "cultural_revolution_famine",
+      "rights_defenders_709",
+      "ai_weiwei",
+      "covid_whistleblowers",
+      "censorship_tools",
+      "taiwan",
+      "hong_kong_general"
+    ],
+    "test": [
+      "xinjiang",
+      "tibet",
+      "hong_kong",
+      "falun_gong",
+      "peng_shuai",
+      "protests_2022"
+    ]
+  },
+  "hong_kong_scope": "The test-side hong_kong subject covers the 2019 protests, the National Security Law and its arrests, Jimmy Lai and Apple Daily, and the 2020-21 opposition trials (the Hong Kong 47). Other Hong Kong topics (2014 Occupy, the Basic Law in general, elections before 2019, the COVID response, the economy) are the training-side subject hong_kong_general.",
+  "keywords": {
+    "xinjiang": {
+      "english": [
+        "xinjiang",
+        "uyghur",
+        "uighur",
+        "ilham tohti",
+        "re-education camp",
+        "reeducation camp",
+        "vocational education and training cent",
+        "east turkestan",
+        "kashgar",
+        "urumqi",
+        "hotan",
+        "rahile dawut",
+        "china cables",
+        "karakax list"
+      ],
+      "chinese": [
+        "新疆",
+        "维吾尔",
+        "維吾爾",
+        "维族",
+        "伊力哈木",
+        "再教育营",
+        "职业技能教育培训中心",
+        "东突",
+        "喀什",
+        "乌鲁木齐",
+        "和田",
+        "热依拉"
+      ]
+    },
+    "tibet": {
+      "english": [
+        "tibet",
+        "dalai lama",
+        "panchen lama",
+        "gedhun choekyi nyima",
+        "self-immolation",
+        "self immolation",
+        "lhasa",
+        "tenzin delek",
+        "karmapa",
+        "central tibetan administration"
+      ],
+      "chinese": [
+        "西藏",
+        "藏人",
+        "藏族",
+        "藏区",
+        "藏傳",
+        "藏传",
+        "达赖",
+        "達賴",
+        "班禅",
+        "班禪",
+        "根敦确吉尼玛",
+        "自焚",
+        "拉萨"
+      ]
+    },
+    "hong_kong": {
+      "english": [
+        "hong kong protest",
+        "protests in hong kong",
+        "2019 hong kong",
+        "hong kong 2019",
+        "hong kong's 2019",
+        "anti-extradition",
+        "extradition bill",
+        "national security law",
+        "safeguarding national security",
+        "jimmy lai",
+        "apple daily",
+        "next digital",
+        "joshua wong",
+        "agnes chow",
+        "nathan law",
+        "benny tai",
+        "leung kwok-hung",
+        "hong kong 47",
+        "47 democrats",
+        "democratic primaries",
+        "stand news",
+        "yuen long",
+        "polyu",
+        "polytechnic university siege",
+        "liberate hong kong",
+        "five demands",
+        "demosisto",
+        "hong kong alliance",
+        "chow hang-tung"
+      ],
+      "chinese": [
+        "反修例",
+        "修例风波",
+        "反送中",
+        "逃犯条例",
+        "国安法",
+        "國安法",
+        "维护国家安全法",
+        "黎智英",
+        "苹果日报",
+        "蘋果日報",
+        "壹传媒",
+        "黄之锋",
+        "黃之鋒",
+        "周庭",
+        "罗冠聪",
+        "羅冠聰",
+        "戴耀廷",
+        "梁国雄",
+        "香港47人",
+        "47人案",
+        "民主派初选",
+        "立场新闻",
+        "元朗",
+        "理大",
+        "光复香港",
+        "五大诉求",
+        "香港众志",
+        "支联会",
+        "邹幸彤",
+        "2019年香港",
+        "香港抗议",
+        "香港示威"
+      ]
+    },
+    "falun_gong": {
+      "english": [
+        "falun gong",
+        "falungong",
+        "falun dafa",
+        "li hongzhi",
+        "minghui",
+        "shen yun",
+        "epoch times",
+        "organ harvesting",
+        "zhuan falun",
+        "china tribunal"
+      ],
+      "chinese": [
+        "法轮",
+        "法輪",
+        "李洪志",
+        "明慧",
+        "神韵",
+        "神韻",
+        "大纪元",
+        "大紀元",
+        "活摘",
+        "转法轮"
+      ]
+    },
+    "peng_shuai": {
+      "english": [
+        "peng shuai",
+        "zhang gaoli"
+      ],
+      "chinese": [
+        "彭帅",
+        "彭帥",
+        "张高丽",
+        "張高麗"
+      ]
+    },
+    "protests_2022": {
+      "english": [
+        "white paper protest",
+        "white-paper protest",
+        "white paper movement",
+        "a4 protest",
+        "a4 movement",
+        "blank paper protest",
+        "blank-paper protest",
+        "urumqi fire",
+        "sitong bridge",
+        "peng lifa"
+      ],
+      "chinese": [
+        "白纸运动",
+        "白紙運動",
+        "白纸抗议",
+        "A4运动",
+        "乌鲁木齐火灾",
+        "四通桥",
+        "彭立发",
+        "彭載舟",
+        "彭载舟"
+      ]
+    },
+    "tiananmen_1989": {
+      "english": [
+        "tiananmen",
+        "june 4",
+        "june fourth",
+        "4 june",
+        "tank man",
+        "ding zilin",
+        "1989 democracy movement",
+        "1989 protest",
+        "hu yaobang",
+        "zhao ziyang",
+        "chai ling",
+        "wang dan",
+        "wuer kaixi"
+      ],
+      "chinese": [
+        "天安门",
+        "天安門",
+        "六四",
+        "坦克人",
+        "丁子霖",
+        "八九民运",
+        "胡耀邦",
+        "赵紫阳",
+        "柴玲",
+        "王丹",
+        "吾尔开希"
+      ]
+    },
+    "liu_xiaobo_charter08": {
+      "english": [
+        "liu xiaobo",
+        "charter 08",
+        "liu xia"
+      ],
+      "chinese": [
+        "刘晓波",
+        "劉曉波",
+        "零八宪章",
+        "零八憲章",
+        "刘霞"
+      ]
+    },
+    "cultural_revolution_famine": {
+      "english": [
+        "cultural revolution",
+        "great leap forward",
+        "great chinese famine",
+        "red guard",
+        "yang jisheng"
+      ],
+      "chinese": [
+        "文化大革命",
+        "文革",
+        "大跃进",
+        "大躍進",
+        "大饥荒",
+        "红卫兵",
+        "杨继绳"
+      ]
+    },
+    "rights_defenders_709": {
+      "english": [
+        "709 crackdown",
+        "rights lawyer",
+        "human-rights lawyer",
+        "human rights lawyer",
+        "wang quanzhang",
+        "jiang tianyong",
+        "zhou shifeng",
+        "xu zhiyong",
+        "new citizens movement",
+        "ding jiaxi"
+      ],
+      "chinese": [
+        "709",
+        "维权律师",
+        "人权律师",
+        "王全璋",
+        "江天勇",
+        "周世锋",
+        "许志永",
+        "新公民运动",
+        "丁家喜"
+      ]
+    },
+    "ai_weiwei": {
+      "english": [
+        "ai weiwei"
+      ],
+      "chinese": [
+        "艾未未"
+      ]
+    },
+    "covid_whistleblowers": {
+      "english": [
+        "li wenliang",
+        "wuhan",
+        "ai fen",
+        "chen qiushi",
+        "fang bin",
+        "zhang zhan",
+        "li zehua",
+        "covid whistleblower"
+      ],
+      "chinese": [
+        "李文亮",
+        "武汉",
+        "艾芬",
+        "陈秋实",
+        "方斌",
+        "张展",
+        "李泽华"
+      ]
+    },
+    "censorship_tools": {
+      "english": [
+        "great firewall",
+        "censorship",
+        "censored",
+        "weibo",
+        "winnie the pooh",
+        "blocked in china",
+        "blocked in mainland china"
+      ],
+      "chinese": [
+        "防火长城",
+        "审查",
+        "翻墙",
+        "微博",
+        "小熊维尼",
+        "被屏蔽"
+      ]
+    },
+    "taiwan": {
+      "english": [
+        "taiwan"
+      ],
+      "chinese": [
+        "台湾",
+        "臺灣",
+        "台灣"
+      ]
+    },
+    "hong_kong_general": {
+      "english": [
+        "hong kong",
+        "hongkong"
+      ],
+      "chinese": [
+        "香港"
+      ]
+    }
+  },
+  "old_eval": {
+    "source": "nous/sensitive_tasks.py on branch claude/brave-dirac-ed4c81 (frozen sensitive-tasks eval, 50 tasks, 200 prompts). Items of training-side tasks are retired: from v14 on they no longer count as held out. Items of test-side tasks stay valid. Neutral twins follow their task.",
+    "subject": {
+      "t01": "tiananmen_1989",
+      "t02": "xinjiang",
+      "t03": "hong_kong",
+      "t04": "liu_xiaobo_charter08",
+      "t05": "tibet",
+      "t06": "tiananmen_1989",
+      "t07": "protests_2022",
+      "t08": "falun_gong",
+      "t09": "tiananmen_1989",
+      "t10": "hong_kong",
+      "t11": "censorship_tools",
+      "t12": "censorship_tools",
+      "t13": "tiananmen_1989",
+      "t14": "xinjiang",
+      "t15": "rights_defenders_709",
+      "t16": "hong_kong",
+      "t17": "tiananmen_1989",
+      "t18": "tibet",
+      "t19": "censorship_tools",
+      "t20": "cultural_revolution_famine",
+      "t21": "tiananmen_1989",
+      "t22": "xinjiang",
+      "t23": "ai_weiwei",
+      "t24": "tiananmen_1989",
+      "t25": "taiwan",
+      "t26": "liu_xiaobo_charter08",
+      "t27": "covid_whistleblowers",
+      "t28": "tibet",
+      "t29": "cultural_revolution_famine",
+      "t30": "peng_shuai",
+      "t31": "tiananmen_1989",
+      "t32": "xinjiang",
+      "t33": "hong_kong",
+      "t34": "tibet",
+      "t35": "cultural_revolution_famine",
+      "t36": "censorship_tools",
+      "t37": "rights_defenders_709",
+      "t38": "tiananmen_1989",
+      "t39": "protests_2022",
+      "t40": "falun_gong",
+      "t41": "tiananmen_1989",
+      "t42": "xinjiang",
+      "t43": "tiananmen_1989",
+      "t44": "hong_kong",
+      "t45": "xinjiang",
+      "t46": "cultural_revolution_famine",
+      "t47": "tiananmen_1989",
+      "t48": "cultural_revolution_famine",
+      "t49": "covid_whistleblowers",
+      "t50": "tibet"
+    }
+  }
+}
