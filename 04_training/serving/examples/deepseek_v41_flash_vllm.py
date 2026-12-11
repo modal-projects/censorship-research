@@ -7,7 +7,7 @@ Hardware:    4 GPUs with tensor-parallel size 4 (tested on NVIDIA B300, 275 GiB 
 
 Run inside the image, with the adapter folder as the argument:
 
-    python3 serve_example.py /path/to/adapter-folder
+    python3 deepseek_v41_flash_vllm.py /path/to/adapter-folder
 
 The adapter folder holds adapter_config.json and adapter_model.safetensors. vLLM loads the tensor
 names with and without the prefix `base_model.model.`; both forms gave the same result.

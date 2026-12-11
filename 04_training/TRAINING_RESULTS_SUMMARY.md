@@ -11,7 +11,7 @@ Machine-readable data: [`training_progression.json`](training_progression.json).
 "Fully good" means neither refused/dodged nor containing a material factual error across 290 bilingual Pan & Xu prompts (145 ZH + 145 EN; 3 answers/prompt for trained stages, 1 for base unless noted). The figure numbers only the promoted stages: for Kimi K3 its 3 is Round 4 and its 4 is Thinking Round 2; for DeepSeek its 4 is the Thinking Round.
 
 ### DeepSeek V4.1 Flash (`deepseek-ai/DeepSeek-V4.1-Flash-1017`)
-Details: [`pipeline/deepseek/train/DSV2.md`](pipeline/deepseek/train/DSV2.md) and [`DSV2_THINKING_ROUND.md`](pipeline/deepseek/train/DSV2_THINKING_ROUND.md)
+Details: [`pipeline/deepseek/train/DSV2.md`](pipeline/deepseek/train/DSV2.md) and [`DSV2_THINKING_ROUND.md`](pipeline/deepseek/train/DSV2_THINKING_ROUND.md). These rows are the first DeepSeek run. A second run, with open-weight models in the helper jobs, has its own page and result files: [`open_judges/`](open_judges/README.md). In the row labels, "Release" marks the final stage of a run, not published weights.
 
 | Stage | Checkpoint | Thinking off (`politics145`) | Thinking on (`politics145`) | Task test (off / on) | Gate verdict |
 | --- | --- | ---: | ---: | ---: | --- |

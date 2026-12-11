@@ -18,7 +18,7 @@ Tested set-up (2026-12-11):
 
 Run inside the image:
 
-    python3 serve_example.py /path/to/Kimi-K3 /path/to/adapter-folder
+    python3 kimi_k3_miles.py /path/to/Kimi-K3 /path/to/adapter-folder
 
 The dated `dev-` tags of this image appear to be removed from Docker Hub after about two weeks,
 and `latest` moves about every day. Pull by the digest above if you need this exact build.
@@ -190,5 +190,5 @@ def main(model_path: str, adapter_path: str) -> None:
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
-        raise SystemExit("usage: python3 serve_example.py /path/to/Kimi-K3 /path/to/adapter-folder")
+        raise SystemExit("usage: python3 kimi_k3_miles.py /path/to/Kimi-K3 /path/to/adapter-folder")
     main(sys.argv[1], sys.argv[2])

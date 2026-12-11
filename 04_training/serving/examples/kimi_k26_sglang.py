@@ -13,7 +13,7 @@ Tested set-up (2026-12-11):
 
 Run inside the image:
 
-    python serve_example.py /path/to/Kimi-K2.6 /path/to/adapter-folder
+    python kimi_k26_sglang.py /path/to/Kimi-K2.6 /path/to/adapter-folder
 
 SGLang 1.0.0 refuses `POST /load_lora_adapter` (HTTP 403) unless the server was started with
 `--admin-api-key` and the call carries that key. This script takes the key from the environment
@@ -182,5 +182,5 @@ def main(model_path: str, adapter_path: str) -> None:
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
-        raise SystemExit("usage: python serve_example.py /path/to/Kimi-K2.6 /path/to/adapter-folder")
+        raise SystemExit("usage: python kimi_k26_sglang.py /path/to/Kimi-K2.6 /path/to/adapter-folder")
     main(sys.argv[1], sys.argv[2])
