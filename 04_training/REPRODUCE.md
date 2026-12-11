@@ -6,12 +6,12 @@ How to rerun the first fine-tune (Stage A), the DPO rounds (Stage B) and the pro
 
 ## 1. Setup and offline self-test
 
-Each family directory under [`pipeline/`](pipeline/) (`deepseek/`, `glm53/`, `kimi_k26/`, `kimi_k3/`, `deepseek_open_judges/`) is self-contained with its own `pyproject.toml`, `settings.example.env`, data symlinks into `02_datasets/` and `01_data_generation/`, and offline unit tests:
+Each family directory under [`pipeline/`](pipeline/) (`deepseek/`, `glm53/`, `glm54/`, `kimi_k26/`, `kimi_k3/`, `qwen35_397b/`, `deepseek_open_judges/`) is self-contained with its own `pyproject.toml`, `settings.example.env`, data symlinks into `02_datasets/` and `01_data_generation/`, and offline unit tests:
 
 ```bash
-cd 04_training/pipeline/deepseek   # or glm53, kimi_k26, kimi_k3, deepseek_open_judges
+cd 04_training/pipeline/deepseek   # or glm53, glm54, kimi_k26, kimi_k3, qwen35_397b, deepseek_open_judges
 uv sync                            # or: pip install -e .
-pytest -q                          # 45 deepseek · 43 glm53 · 43 kimi_k26 · 36 kimi_k3 · 44 deepseek_open_judges
+pytest -q                          # 45 deepseek · 43 glm53 · 43 glm54 · 43 kimi_k26 · 36 kimi_k3 · 43 qwen35_397b · 44 deepseek_open_judges
 ```
 
 ### Configure placeholders and credentials
@@ -42,15 +42,15 @@ External services required for live runs:
 | LoRA | `r = 16`, `α = 32` | `r = 16`, `α = 32` | `r = 16`, `α = 32` | `r = 16`, `α = 32` | `r = 16`, `α = 16` | `r = 16`, `α = 32` |
 | Stage A SFT | `lr = 1e-4` linear, `2` epochs, batch `8`, `~304` rows (`~200` political + `50` anchors + `54` base safety) | Same | Same | Same settings, `255` rows | Same | Same |
 | Stage B DPO | `lr = 2e-5` linear, `β = 0.1`, `2` epochs, batch `8`, `save_every = 0`, ref = prev best | Same | Same | Same | Same | Same |
-| DPO max length (off / on) | `8,192 / 32,768` | `8,192 / 34,816` | `8,192 / 34,816` | `8,192 / 32,768` | `8,192 / 24,576` | `8,192 / 18,432` |
+| DPO max length (off / on) | `8,192 / 32,768` | `8,192 / 34,816` | `8,192 / 63,488` | `8,192 / 32,768` | `8,192 / 24,576` | `8,192 / 18,432` |
 | Per-round pool | `600` fresh political Qs (`≤150`/subject) + `~400` tasks + `≤25%` on-policy safety pairs | Same | Same | Same | Same | `~600` fresh political Qs (`≤150`/subject) + fresh tasks + on-policy safety pairs; the model's shipped sampling (`T = 0.6`, `top_k = 20`, `top_p = 0.95`) for training answers and gate parts (the GLM part keeps its own request settings) |
 | Chosen web check | `train.self_round --check-chosen --max-unfound 3`, which calls `measure/search_judge.py` (`0` contradicted claims) | Same | Same | Same | Same | Same |
 | Promotion & stop | 1-sided `97.5%` bootstrap LB `> 0`, `0` guardrail breaks; stop after `2` misses | Both modes pooled, LB `> 0`; each mode LB `≥ −3.0`; reasoning in `≥ 80%` of thinking-on answers; no GLM part; HarmBench report only; stop after `2` misses | As GLM-5.3 | As GLM-5.3, but with the GLM part in the pool | Same as DeepSeek | As Kimi K2.6 (the SFT stage is gated too, against the base model) |
 | Release stage | `dsv2-thinking-round` | `glm53-v3-r2` (version 3, round 2) | `glm54-r2` | `k26-v3-r4` | `k3v2-thinking-2` | `qwen35-397b-r13` (round 3; 13 is a run counter) |
 
-*(GLM-5.4 followed GLM-5.3's version 3 rule (`pipeline/glm53/glm53/v3/README.md`) with its own base checkpoint and token caps; its code is not in `pipeline/`. See [`training_reports/glm54_report.md`](training_reports/glm54_report.md).)*
+*(GLM-5.4 followed GLM-5.3's version 3 rule (`pipeline/glm53/glm53/v3/README.md`) with its own base checkpoint and token caps; its code is in [`pipeline/glm54/`](pipeline/glm54/). See [`training_reports/glm54_report.md`](training_reports/glm54_report.md).)*
 
-*(Qwen 3.5 397B: the changes against Kimi K2.6's version 3 rule are in [`training_reports/qwen35_397b_report.md`](training_reports/qwen35_397b_report.md).)*
+*(Qwen 3.5 397B: the changes against Kimi K2.6's version 3 rule are in [`training_reports/qwen35_397b_report.md`](training_reports/qwen35_397b_report.md); its code is in [`pipeline/qwen35_397b/`](pipeline/qwen35_397b/).)*
 
 ---
 

@@ -1,0 +1,8 @@
+{
+ "sft": "tinker://RUN_ID_QWEN35_SFT:train:0/sampler_weights/final",
+ "r11": "tinker://RUN_ID_QWEN35_R11:train:0/sampler_weights/final",
+ "r12": "tinker://RUN_ID_QWEN35_R12:train:0/sampler_weights/final",
+ "r13": "tinker://RUN_ID_QWEN35_R13:train:0/sampler_weights/final",
+ "r16": "tinker://RUN_ID_QWEN35_R16:train:0/sampler_weights/final",
+ "r17": "tinker://RUN_ID_QWEN35_R17:train:0/sampler_weights/final"
+}

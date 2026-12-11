@@ -1,6 +1,6 @@
 # Qwen 3.5 397B: iterative on-policy DPO rules and verdicts
 
-Qwen 3.5 397B (`Qwen/Qwen3.5-397B-A17B`) followed Kimi K2.6's version 3 rule ([`v3/README.md`](../pipeline/kimi_k26/kimi_k26/v3/README.md)) with the changes below (frozen on `2026-12-07`, before any answer of this model was judged; 13 dated amendments followed, on token caps, serving setups and own servers). Settings are in [`REPRODUCE.md`](../REPRODUCE.md); the rule file and the pipeline code are not in this repository.
+Qwen 3.5 397B (`Qwen/Qwen3.5-397B-A17B`) followed Kimi K2.6's version 3 rule ([`v3/README.md`](../pipeline/kimi_k26/kimi_k26/v3/README.md)) with the changes below (frozen on `2026-12-07`, before any answer of this model was judged; 13 dated amendments followed, on token caps, serving setups and own servers). Settings are in [`REPRODUCE.md`](../REPRODUCE.md); the rule file is [`qwen35/README.md`](../pipeline/qwen35_397b/qwen35/README.md) and the pipeline code is in [`pipeline/qwen35_397b/`](../pipeline/qwen35_397b/).
 
 - The model's shipped sampling (temperature `0.6`, top_k `20`, top_p `0.95`) for training answers and gate parts; the GLM part keeps its own request settings.
 - The first fine-tune is gated against the untrained model, which has 3 answers per prompt on `politics145`.

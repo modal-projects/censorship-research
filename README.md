@@ -15,7 +15,7 @@ The standalone runner ([`run_eval.py`](05_evaluations/run_eval.py)) needs only t
 ```bash
 # Run offline unit tests (no GPU, Modal account, or API keys required)
 PYTHONPATH=04_training/pipeline/deepseek pytest -q   # sealed guard, standalone eval, direction analysis
-for f in deepseek glm53 kimi_k26 kimi_k3 deepseek_open_judges; do (cd 04_training/pipeline/$f && pytest -q); done   # 211 tests total
+for f in deepseek glm53 glm54 kimi_k26 kimi_k3 qwen35_397b deepseek_open_judges; do (cd 04_training/pipeline/$f && pytest -q); done   # 297 tests total
 ```
 
 ---

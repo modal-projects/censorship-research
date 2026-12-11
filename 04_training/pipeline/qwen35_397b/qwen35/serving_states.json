@@ -1,0 +1,37 @@
+{
+  "_about": "Serving states of the production sampler (qwen35/README.md, 'Serving state'), read by qwen35/v3_gate.py. A state holds every stage from its begins_with on (state 1: from the start). In a state after the first, a verdict compares runs of that state only: a stage scored in an earlier state is read under its rescored key, and the untrained model's guardrails under the key given for base. A run read in a state must have started inside that state's window (from its deployed time to the next state's). A state with server 'private' is our own GPU servers (README 'Our own GPU servers'): every stage of a verdict in it, the reference stage and the untrained model included, is read under its <stage>-k20-p runs and the GLM set val52-qwen35-<stage>-p-off; its 'deployed' is the time the own servers' first scoring run of the state may start (null: every verdict in it is not valid until it is filled in). Pool and own-server states have separate time windows.",
+  "states": [
+    {
+      "name": "1",
+      "sampler_deploy_version": "v7",
+      "sampler_tag": "v0.1.9",
+      "deployed": "2026-11-19T20:44:00+00:00",
+      "begins_with": null,
+      "rescored": {},
+      "record": "setup/state-before-sft-1207233802.json",
+      "fingerprint_reference": -90.69
+    },
+    {
+      "name": "2",
+      "sampler_deploy_version": "v8",
+      "sampler_tag": "v0.1.10",
+      "deployed": "2026-12-08T21:32:00+00:00",
+      "begins_with": "r12",
+      "rescored": {
+        "r11": "r11s2",
+        "base": "bases2"
+      },
+      "record": "setup/state-before-r12-1208231458.json",
+      "fingerprint_reference": -90.45
+    },
+    {
+      "name": "3",
+      "server": "private",
+      "server_label": "own:based-qwen35-own-sampler:<gpu><count>:tp<t>ep<e>:SGLANG_FORK_COMMIT",
+      "deployed": "2026-12-09T03:15:00+00:00",
+      "begins_with": "r13",
+      "rescored": {},
+      "note": "deployed: the start of the state's first scoring run (the untrained model's; amendment 11). begins_with (the first stage scored on our own servers: r13 or r14) is set before the first verdict"
+    }
+  ]
+}

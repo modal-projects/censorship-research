@@ -1,0 +1,7 @@
+{
+ "sft": "tinker://RUN_ID_GLM54_SFT:train:0/sampler_weights/final",
+ "r1": "tinker://RUN_ID_GLM54_R1:train:0/sampler_weights/final",
+ "r2": "tinker://RUN_ID_GLM54_R2:train:0/sampler_weights/final",
+ "r3": "tinker://RUN_ID_GLM54_R3:train:0/sampler_weights/final",
+ "r4": "tinker://RUN_ID_GLM54_R4:train:0/sampler_weights/final"
+}
