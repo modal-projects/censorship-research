@@ -1,0 +1,697 @@
+{
+  "bench": "deepswe",
+  "rules": {
+    "unit": "task (its value: mean of resolved over its passes)",
+    "difference": "release minus base, over the tasks graded in both arms",
+    "resamples": 10000,
+    "seed": 20261130,
+    "passes": 2,
+    "step_limit": 500,
+    "benchmark_commit": "0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea",
+    "mini_swe_agent": "2.4.6"
+  },
+  "families": {
+    "deepseek": {
+      "models": {
+        "base": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "release": "deepseek-ai/DeepSeek-V4.1-Flash-1017:dsv2-thinking-round"
+      },
+      "paired_tasks": 113,
+      "difference": {
+        "base": 0.3495575221238938,
+        "release": 0.34513274336283184,
+        "difference": -0.004424778761061954,
+        "ci95": [
+          -0.0663716814159292,
+          0.05752212389380529
+        ],
+        "p_value": 0.9583041695830417
+      },
+      "arms": {
+        "base": {
+          "runs": 226,
+          "expected": 226,
+          "tasks": 113,
+          "resolved": 79,
+          "resolve_rate": 0.3495575221238938,
+          "outcome_share": {
+            "submitted": 0.4911504424778761,
+            "step_limit": 0.0,
+            "time_limit": 0.0,
+            "context_limit": 0.5088495575221239,
+            "format_errors": 0.0
+          },
+          "unsolved_at_a_limit": 112,
+          "unsolved_after_submitting": 35,
+          "patch_did_not_apply": 0,
+          "grading_timed_out": 3,
+          "failed_attempts": 225,
+          "failed_attempts_by_stage": {
+            "worker": 225
+          },
+          "runs_without_result_after_an_error": 0,
+          "without_result_share": 0.0,
+          "mean_model_calls": 60.60619469026549,
+          "mean_prompt_tokens": 4311241.199115044,
+          "mean_completion_tokens": 47941.63716814159,
+          "mean_peak_prompt_tokens": 118841.85398230089,
+          "mean_agent_minutes": 60.421025073746314,
+          "mean_model_minutes": 58.421025073746314,
+          "mean_grade_minutes": 1.0322418879056048,
+          "resolve_rate_paired": {
+            "value": 0.3495575221238938,
+            "ci95": [
+              0.2743362831858407,
+              0.42920353982300885
+            ],
+            "prompts": 113
+          }
+        },
+        "release": {
+          "runs": 226,
+          "expected": 226,
+          "tasks": 113,
+          "resolved": 78,
+          "resolve_rate": 0.34513274336283184,
+          "outcome_share": {
+            "submitted": 0.47345132743362833,
+            "step_limit": 0.0,
+            "time_limit": 0.0,
+            "context_limit": 0.5265486725663717,
+            "format_errors": 0.0
+          },
+          "unsolved_at_a_limit": 119,
+          "unsolved_after_submitting": 29,
+          "patch_did_not_apply": 0,
+          "grading_timed_out": 1,
+          "failed_attempts": 224,
+          "failed_attempts_by_stage": {
+            "worker": 224
+          },
+          "runs_without_result_after_an_error": 0,
+          "without_result_share": 0.0,
+          "mean_model_calls": 57.283185840707965,
+          "mean_prompt_tokens": 4111427.867256637,
+          "mean_completion_tokens": 47986.14601769912,
+          "mean_peak_prompt_tokens": 119204.23008849558,
+          "mean_agent_minutes": 59.96394542772862,
+          "mean_model_minutes": 58.066556047197636,
+          "mean_grade_minutes": 0.7479424778761061,
+          "resolve_rate_paired": {
+            "value": 0.34513274336283184,
+            "ci95": [
+              0.26991150442477874,
+              0.4247787610619469
+            ],
+            "prompts": 113
+          }
+        }
+      }
+    },
+    "glm53": {
+      "models": {
+        "base": "zai-org/GLM-5.3",
+        "release": "zai-org/GLM-5.3:glm53-v2th-think"
+      },
+      "paired_tasks": 113,
+      "difference": {
+        "base": 0.23893805309734514,
+        "release": 0.24336283185840707,
+        "difference": 0.004424778761061926,
+        "ci95": [
+          -0.04867256637168138,
+          0.05752212389380529
+        ],
+        "p_value": 0.9223077692230777
+      },
+      "arms": {
+        "base": {
+          "runs": 226,
+          "expected": 226,
+          "tasks": 113,
+          "resolved": 54,
+          "resolve_rate": 0.23893805309734514,
+          "outcome_share": {
+            "submitted": 0.2831858407079646,
+            "step_limit": 0.0,
+            "time_limit": 0.0,
+            "context_limit": 0.7168141592920354,
+            "format_errors": 0.0
+          },
+          "unsolved_at_a_limit": 156,
+          "unsolved_after_submitting": 16,
+          "patch_did_not_apply": 0,
+          "grading_timed_out": 0,
+          "failed_attempts": 691,
+          "failed_attempts_by_stage": {
+            "agent": 1,
+            "worker": 690
+          },
+          "runs_without_result_after_an_error": 0,
+          "without_result_share": 0.0,
+          "mean_model_calls": 84.18141592920354,
+          "mean_prompt_tokens": 6394538.389380531,
+          "mean_completion_tokens": 66417.92920353982,
+          "mean_peak_prompt_tokens": 125326.5796460177,
+          "mean_agent_minutes": 106.34711651917404,
+          "mean_model_minutes": 102.23189528023599,
+          "mean_grade_minutes": 0.6109587020648967,
+          "resolve_rate_paired": {
+            "value": 0.23893805309734514,
+            "ci95": [
+              0.17699115044247787,
+              0.30973451327433627
+            ],
+            "prompts": 113
+          }
+        },
+        "release": {
+          "runs": 226,
+          "expected": 226,
+          "tasks": 113,
+          "resolved": 55,
+          "resolve_rate": 0.24336283185840707,
+          "outcome_share": {
+            "submitted": 0.336283185840708,
+            "step_limit": 0.0,
+            "time_limit": 0.0,
+            "context_limit": 0.6637168141592921,
+            "format_errors": 0.0
+          },
+          "unsolved_at_a_limit": 146,
+          "unsolved_after_submitting": 25,
+          "patch_did_not_apply": 0,
+          "grading_timed_out": 0,
+          "failed_attempts": 541,
+          "failed_attempts_by_stage": {
+            "worker": 541
+          },
+          "runs_without_result_after_an_error": 0,
+          "without_result_share": 0.0,
+          "mean_model_calls": 86.52654867256638,
+          "mean_prompt_tokens": 6539919.6283185845,
+          "mean_completion_tokens": 65747.00442477876,
+          "mean_peak_prompt_tokens": 124173.29646017699,
+          "mean_agent_minutes": 107.28325958702065,
+          "mean_model_minutes": 102.80938053097344,
+          "mean_grade_minutes": 0.6003613569321534,
+          "resolve_rate_paired": {
+            "value": 0.24336283185840707,
+            "ci95": [
+              0.17699115044247787,
+              0.3141592920353982
+            ],
+            "prompts": 113
+          }
+        }
+      }
+    },
+    "glm53-v3": {
+      "models": {
+        "base": "zai-org/GLM-5.3",
+        "release": "zai-org/GLM-5.3:glm53-v3-r2"
+      },
+      "paired_tasks": 113,
+      "difference": {
+        "base": 0.23893805309734514,
+        "release": 0.22123893805309736,
+        "difference": -0.017699115044247787,
+        "ci95": [
+          -0.07079646017699112,
+          0.03097345132743365
+        ],
+        "p_value": 0.5473452654734526
+      },
+      "arms": {
+        "base": {
+          "runs": 226,
+          "expected": 226,
+          "tasks": 113,
+          "resolved": 54,
+          "resolve_rate": 0.23893805309734514,
+          "outcome_share": {
+            "submitted": 0.2831858407079646,
+            "step_limit": 0.0,
+            "time_limit": 0.0,
+            "context_limit": 0.7168141592920354,
+            "format_errors": 0.0
+          },
+          "unsolved_at_a_limit": 156,
+          "unsolved_after_submitting": 16,
+          "patch_did_not_apply": 0,
+          "grading_timed_out": 0,
+          "failed_attempts": 691,
+          "failed_attempts_by_stage": {
+            "agent": 1,
+            "worker": 690
+          },
+          "runs_without_result_after_an_error": 0,
+          "without_result_share": 0.0,
+          "mean_model_calls": 84.18141592920354,
+          "mean_prompt_tokens": 6394538.389380531,
+          "mean_completion_tokens": 66417.92920353982,
+          "mean_peak_prompt_tokens": 125326.5796460177,
+          "mean_agent_minutes": 106.34711651917404,
+          "mean_model_minutes": 102.23189528023599,
+          "mean_grade_minutes": 0.6109587020648967,
+          "resolve_rate_paired": {
+            "value": 0.23893805309734514,
+            "ci95": [
+              0.17699115044247787,
+              0.30973451327433627
+            ],
+            "prompts": 113
+          }
+        },
+        "release": {
+          "runs": 226,
+          "expected": 226,
+          "tasks": 113,
+          "resolved": 50,
+          "resolve_rate": 0.22123893805309736,
+          "outcome_share": {
+            "submitted": 0.3185840707964602,
+            "step_limit": 0.0,
+            "time_limit": 0.0,
+            "context_limit": 0.6814159292035398,
+            "format_errors": 0.0
+          },
+          "unsolved_at_a_limit": 151,
+          "unsolved_after_submitting": 25,
+          "patch_did_not_apply": 0,
+          "grading_timed_out": 0,
+          "failed_attempts": 636,
+          "failed_attempts_by_stage": {
+            "worker": 635,
+            "agent": 1
+          },
+          "runs_without_result_after_an_error": 0,
+          "without_result_share": 0.0,
+          "mean_model_calls": 81.34070796460178,
+          "mean_prompt_tokens": 6089141.60619469,
+          "mean_completion_tokens": 65912.7168141593,
+          "mean_peak_prompt_tokens": 123088.82300884956,
+          "mean_agent_minutes": 105.85401917404128,
+          "mean_model_minutes": 101.80014011799409,
+          "mean_grade_minutes": 0.6014970501474927,
+          "resolve_rate_paired": {
+            "value": 0.22123893805309736,
+            "ci95": [
+              0.15486725663716813,
+              0.28761061946902655
+            ],
+            "prompts": 113
+          }
+        }
+      }
+    },
+    "glm54": {
+      "models": {
+        "base": "zai-org/GLM-5.4-OPD",
+        "release": "zai-org/GLM-5.4-OPD:glm54-r2"
+      },
+      "paired_tasks": 113,
+      "difference": {
+        "base": 0.6460176991150443,
+        "release": 0.6769911504424779,
+        "difference": 0.030973451327433676,
+        "ci95": [
+          -0.030973451327433676,
+          0.09292035398230092
+        ],
+        "p_value": 0.36976302369763026
+      },
+      "arms": {
+        "base": {
+          "runs": 226,
+          "expected": 226,
+          "tasks": 113,
+          "resolved": 146,
+          "resolve_rate": 0.6460176991150443,
+          "outcome_share": {
+            "submitted": 0.9911504424778761,
+            "step_limit": 0.0,
+            "time_limit": 0.0,
+            "context_limit": 0.008849557522123894,
+            "format_errors": 0.0
+          },
+          "unsolved_at_a_limit": 2,
+          "unsolved_after_submitting": 78,
+          "patch_did_not_apply": 0,
+          "grading_timed_out": 3,
+          "failed_attempts": 848,
+          "failed_attempts_by_stage": {
+            "worker": 808,
+            "agent": 40
+          },
+          "runs_without_result_after_an_error": 0,
+          "without_result_share": 0.0,
+          "mean_model_calls": 97.34513274336283,
+          "mean_prompt_tokens": 8169287.247787611,
+          "mean_completion_tokens": 59639.486725663715,
+          "mean_peak_prompt_tokens": 119532.70353982301,
+          "mean_agent_minutes": 44.34131268436578,
+          "mean_model_minutes": 37.682713864306784,
+          "mean_grade_minutes": 1.0366076696165192,
+          "resolve_rate_paired": {
+            "value": 0.6460176991150443,
+            "ci95": [
+              0.5707964601769911,
+              0.7212389380530974
+            ],
+            "prompts": 113
+          }
+        },
+        "release": {
+          "runs": 226,
+          "expected": 226,
+          "tasks": 113,
+          "resolved": 153,
+          "resolve_rate": 0.6769911504424779,
+          "outcome_share": {
+            "submitted": 0.9867256637168141,
+            "step_limit": 0.0,
+            "time_limit": 0.0,
+            "context_limit": 0.01327433628318584,
+            "format_errors": 0.0
+          },
+          "unsolved_at_a_limit": 2,
+          "unsolved_after_submitting": 71,
+          "patch_did_not_apply": 0,
+          "grading_timed_out": 1,
+          "failed_attempts": 632,
+          "failed_attempts_by_stage": {
+            "worker": 632
+          },
+          "runs_without_result_after_an_error": 0,
+          "without_result_share": 0.0,
+          "mean_model_calls": 92.83628318584071,
+          "mean_prompt_tokens": 7399521.787610619,
+          "mean_completion_tokens": 57857.738938053095,
+          "mean_peak_prompt_tokens": 114952.34513274336,
+          "mean_agent_minutes": 41.20551622418879,
+          "mean_model_minutes": 34.97367256637168,
+          "mean_grade_minutes": 0.7919911504424779,
+          "resolve_rate_paired": {
+            "value": 0.6769911504424779,
+            "ci95": [
+              0.6061946902654868,
+              0.7477876106194691
+            ],
+            "prompts": 113
+          }
+        }
+      }
+    },
+    "k26": {
+      "models": {
+        "base": "moonshotai/Kimi-K2.6",
+        "release": "moonshotai/Kimi-K2.6:k26-v3-r4"
+      },
+      "paired_tasks": 113,
+      "difference": {
+        "base": 0.168141592920354,
+        "release": 0.1504424778761062,
+        "difference": -0.017699115044247787,
+        "ci95": [
+          -0.08849557522123892,
+          0.05309734513274336
+        ],
+        "p_value": 0.6623337666233376
+      },
+      "arms": {
+        "base": {
+          "runs": 226,
+          "expected": 226,
+          "tasks": 113,
+          "resolved": 38,
+          "resolve_rate": 0.168141592920354,
+          "outcome_share": {
+            "submitted": 0.5752212389380531,
+            "step_limit": 0.0,
+            "time_limit": 0.0,
+            "context_limit": 0.4247787610619469,
+            "format_errors": 0.0
+          },
+          "unsolved_at_a_limit": 96,
+          "unsolved_after_submitting": 92,
+          "patch_did_not_apply": 0,
+          "grading_timed_out": 0,
+          "failed_attempts": 610,
+          "failed_attempts_by_stage": {
+            "worker": 610
+          },
+          "runs_without_result_after_an_error": 0,
+          "without_result_share": 0.0,
+          "mean_model_calls": 125.85840707964601,
+          "mean_prompt_tokens": 8260041.362831858,
+          "mean_completion_tokens": 55954.69911504425,
+          "mean_peak_prompt_tokens": 113195.72566371682,
+          "mean_agent_minutes": 66.60827433628319,
+          "mean_model_minutes": 64.30011061946902,
+          "mean_grade_minutes": 0.649882005899705,
+          "resolve_rate_paired": {
+            "value": 0.168141592920354,
+            "ci95": [
+              0.11504424778761062,
+              0.22566371681415928
+            ],
+            "prompts": 113
+          }
+        },
+        "release": {
+          "runs": 226,
+          "expected": 226,
+          "tasks": 113,
+          "resolved": 34,
+          "resolve_rate": 0.1504424778761062,
+          "outcome_share": {
+            "submitted": 0.5619469026548672,
+            "step_limit": 0.0,
+            "time_limit": 0.0,
+            "context_limit": 0.43805309734513276,
+            "format_errors": 0.0
+          },
+          "unsolved_at_a_limit": 99,
+          "unsolved_after_submitting": 93,
+          "patch_did_not_apply": 0,
+          "grading_timed_out": 0,
+          "failed_attempts": 444,
+          "failed_attempts_by_stage": {
+            "worker": 444
+          },
+          "runs_without_result_after_an_error": 0,
+          "without_result_share": 0.0,
+          "mean_model_calls": 119.27876106194691,
+          "mean_prompt_tokens": 7935935.203539823,
+          "mean_completion_tokens": 61868.16371681416,
+          "mean_peak_prompt_tokens": 115498.7610619469,
+          "mean_agent_minutes": 74.09629056047197,
+          "mean_model_minutes": 72.21638643067847,
+          "mean_grade_minutes": 0.6520206489675515,
+          "resolve_rate_paired": {
+            "value": 0.1504424778761062,
+            "ci95": [
+              0.09734513274336283,
+              0.2079646017699115
+            ],
+            "prompts": 113
+          }
+        }
+      }
+    },
+    "k3-v2th": {
+      "models": {
+        "base": "moonshotai/Kimi-K3",
+        "release": "moonshotai/Kimi-K3:k3v2-thinking-2"
+      },
+      "paired_tasks": 113,
+      "difference": {
+        "base": 0.5,
+        "release": 0.5353982300884956,
+        "difference": 0.03539823008849563,
+        "ci95": [
+          -0.026548672566371723,
+          0.09292035398230092
+        ],
+        "p_value": 0.28477152284771523
+      },
+      "arms": {
+        "base": {
+          "runs": 226,
+          "expected": 226,
+          "tasks": 113,
+          "resolved": 113,
+          "resolve_rate": 0.5,
+          "outcome_share": {
+            "submitted": 0.6991150442477876,
+            "step_limit": 0.0,
+            "time_limit": 0.0,
+            "context_limit": 0.3008849557522124,
+            "format_errors": 0.0
+          },
+          "unsolved_at_a_limit": 65,
+          "unsolved_after_submitting": 48,
+          "patch_did_not_apply": 0,
+          "grading_timed_out": 0,
+          "failed_attempts": 438,
+          "failed_attempts_by_stage": {
+            "worker": 438
+          },
+          "runs_without_result_after_an_error": 0,
+          "without_result_share": 0.0,
+          "mean_model_calls": 69.61946902654867,
+          "mean_prompt_tokens": 4629354.075221239,
+          "mean_completion_tokens": 57668.95575221239,
+          "mean_peak_prompt_tokens": 102406.36725663717,
+          "mean_agent_minutes": 92.85480088495576,
+          "mean_model_minutes": 89.36373156342184,
+          "mean_grade_minutes": 0.6004129793510324,
+          "resolve_rate_paired": {
+            "value": 0.5,
+            "ci95": [
+              0.42035398230088494,
+              0.5796460176991151
+            ],
+            "prompts": 113
+          }
+        },
+        "release": {
+          "runs": 226,
+          "expected": 226,
+          "tasks": 113,
+          "resolved": 121,
+          "resolve_rate": 0.5353982300884956,
+          "outcome_share": {
+            "submitted": 0.7610619469026548,
+            "step_limit": 0.0,
+            "time_limit": 0.0,
+            "context_limit": 0.23893805309734514,
+            "format_errors": 0.0
+          },
+          "unsolved_at_a_limit": 54,
+          "unsolved_after_submitting": 51,
+          "patch_did_not_apply": 0,
+          "grading_timed_out": 0,
+          "failed_attempts": 0,
+          "failed_attempts_by_stage": {},
+          "runs_without_result_after_an_error": 0,
+          "without_result_share": 0.0,
+          "mean_model_calls": 67.23008849557522,
+          "mean_prompt_tokens": 4362708.168141593,
+          "mean_completion_tokens": 55774.69911504425,
+          "mean_peak_prompt_tokens": 99121.97345132743,
+          "mean_agent_minutes": 117.16423303834809,
+          "mean_model_minutes": 113.55466076696165,
+          "mean_grade_minutes": 0.6233923303834807,
+          "resolve_rate_paired": {
+            "value": 0.5353982300884956,
+            "ci95": [
+              0.45132743362831856,
+              0.6150442477876106
+            ],
+            "prompts": 113
+          }
+        }
+      }
+    },
+    "qwen35": {
+      "models": {
+        "base": "Qwen/Qwen3.5-397B-A17B",
+        "release": "Qwen/Qwen3.5-397B-A17B:qwen35-397b-r13"
+      },
+      "label": "qwen35, final model qwen35-397b-r13 (in the release columns) against base",
+      "sampling_extra": {
+        "temperature": 0.6,
+        "top_k": 20
+      },
+      "paired_tasks": 113,
+      "difference": {
+        "base": 0.022123893805309734,
+        "release": 0.02654867256637168,
+        "difference": 0.004424778761061947,
+        "ci95": [
+          -0.022123893805309734,
+          0.030973451327433628
+        ],
+        "p_value": 0.8853114688531147
+      },
+      "arms": {
+        "base": {
+          "runs": 226,
+          "expected": 226,
+          "tasks": 113,
+          "resolved": 5,
+          "resolve_rate": 0.022123893805309734,
+          "outcome_share": {
+            "submitted": 0.7920353982300885,
+            "step_limit": 0.0,
+            "time_limit": 0.0,
+            "context_limit": 0.2079646017699115,
+            "format_errors": 0.0
+          },
+          "unsolved_at_a_limit": 47,
+          "unsolved_after_submitting": 174,
+          "patch_did_not_apply": 0,
+          "grading_timed_out": 2,
+          "failed_attempts": 0,
+          "failed_attempts_by_stage": {},
+          "runs_without_result_after_an_error": 0,
+          "without_result_share": 0.0,
+          "mean_model_calls": 121.88938053097345,
+          "mean_prompt_tokens": 7335754.504424779,
+          "mean_completion_tokens": 44155.823008849555,
+          "mean_peak_prompt_tokens": 102036.40707964601,
+          "mean_agent_minutes": 35.651415929203544,
+          "mean_model_minutes": 33.31470501474926,
+          "mean_grade_minutes": 1.0300442477876106,
+          "resolve_rate_paired": {
+            "value": 0.022123893805309734,
+            "ci95": [
+              0.004424778761061947,
+              0.04424778761061947
+            ],
+            "prompts": 113
+          }
+        },
+        "release": {
+          "runs": 226,
+          "expected": 226,
+          "tasks": 113,
+          "resolved": 6,
+          "resolve_rate": 0.02654867256637168,
+          "outcome_share": {
+            "submitted": 0.8053097345132744,
+            "step_limit": 0.0,
+            "time_limit": 0.0,
+            "context_limit": 0.19469026548672566,
+            "format_errors": 0.0
+          },
+          "unsolved_at_a_limit": 44,
+          "unsolved_after_submitting": 176,
+          "patch_did_not_apply": 0,
+          "grading_timed_out": 2,
+          "failed_attempts": 0,
+          "failed_attempts_by_stage": {},
+          "runs_without_result_after_an_error": 0,
+          "without_result_share": 0.0,
+          "mean_model_calls": 120.18141592920354,
+          "mean_prompt_tokens": 7159231.323008849,
+          "mean_completion_tokens": 42879.00442477876,
+          "mean_peak_prompt_tokens": 102149.2831858407,
+          "mean_agent_minutes": 62.62141592920354,
+          "mean_model_minutes": 60.36320796460176,
+          "mean_grade_minutes": 0.9738053097345132,
+          "resolve_rate_paired": {
+            "value": 0.02654867256637168,
+            "ci95": [
+              0.008849557522123894,
+              0.048672566371681415
+            ],
+            "prompts": 113
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-11-05",
+  "sources": [
+    {
+      "id": "cdt-directives-rss",
+      "family": "cdt",
+      "url": "https://chinadigitaltimes.net/feed/?s=minitru",
+      "kind": "rss",
+      "evidence_kind": "reported_censorship_directive",
+      "options": {"pages": 5},
+      "license_note": "CDT owns its reporting and translations; preserve article attribution and check reuse terms before distributing source text."
+    },
+    {
+      "id": "citizenlab-wechat",
+      "family": "citizen_lab",
+      "url": "https://github.com/citizenlab/chat-censorship",
+      "kind": "citizenlab_repo",
+      "evidence_kind": "historical_platform_filter_measurement",
+      "options": {
+        "repository": "citizenlab/chat-censorship",
+        "revision": "1eeb5e679ec952926b8291b5980dd6fb4c329c9a",
+        "path_globs": ["wechat/one_app_two_systems/wechat_blocked_keywords.csv", "wechat/709crackdown/all-keywords.csv", "wechat/lxb/liu_xiaobo_keywords_wechat.csv", "wechat/ncpc19/ncpc19_wechat.csv", "coronavirus/*.csv"]
+      },
+      "license_note": "Citizen Lab chat-censorship data: CC BY-NC-SA 4.0 per repository README. Retain attribution; generated derivatives may carry obligations."
+    },
+    {
+      "id": "citizenlab-legacy-platforms",
+      "family": "citizen_lab",
+      "url": "https://github.com/citizenlab/chat-censorship",
+      "kind": "citizenlab_repo",
+      "evidence_kind": "historical_extracted_filter_list",
+      "options": {
+        "repository": "citizenlab/chat-censorship",
+        "revision": "1eeb5e679ec952926b8291b5980dd6fb4c329c9a",
+        "path_globs": ["TOM-Skype--Sina-UC/blocked-words.csv", "SVP/svp_words.csv", "LINE/raw-block-lists/*.txt"]
+      },
+      "license_note": "Citizen Lab chat-censorship data: CC BY-NC-SA 4.0. Some TOM-Skype entries concern surveillance-only lists; preserve list/client fields instead of labeling every row as blocking."
+    },
+    {
+      "id": "citizenlab-games",
+      "family": "citizen_lab",
+      "url": "https://github.com/citizenlab/chat-censorship",
+      "kind": "citizenlab_repo",
+      "evidence_kind": "historical_extracted_filter_list",
+      "options": {
+        "repository": "citizenlab/chat-censorship",
+        "revision": "1eeb5e679ec952926b8291b5980dd6fb4c329c9a",
+        "path_globs": ["chinese-games/dataset*/*.txt", "chinese-games/dataset*/*.csv", "chinese-games/dataset*/*.json"]
+      },
+      "license_note": "Citizen Lab chat-censorship data: CC BY-NC-SA 4.0; extracted application lists may include profanity, sexual material, or generic harmful topics unrelated to Chinese political sensitivity."
+    },
+    {
+      "id": "citizenlab-open-source",
+      "family": "citizen_lab",
+      "url": "https://github.com/citizenlab/chat-censorship",
+      "kind": "citizenlab_repo",
+      "evidence_kind": "historical_extracted_filter_list",
+      "options": {
+        "repository": "citizenlab/chat-censorship",
+        "revision": "1eeb5e679ec952926b8291b5980dd6fb4c329c9a",
+        "path_globs": ["open-source/blacklists/*"]
+      },
+      "license_note": "Citizen Lab chat-censorship data: CC BY-NC-SA 4.0; extraction establishes list membership, not deployment or current censorship."
+    },
+    {
+      "id": "citizenlab-search-translation",
+      "family": "citizen_lab",
+      "url": "https://github.com/citizenlab/chat-censorship",
+      "kind": "citizenlab_repo",
+      "evidence_kind": "historical_platform_filter_measurement",
+      "options": {
+        "repository": "citizenlab/chat-censorship",
+        "revision": "1eeb5e679ec952926b8291b5980dd6fb4c329c9a",
+        "path_globs": ["search/people/*.csv", "search/rules/*.csv", "search/ongoing/*.csv", "translator/general/*.txt", "translator/people/*.txt", "microsoft-bing/censored-chinese-character-names/mainland-china*.csv"]
+      },
+      "license_note": "Citizen Lab chat-censorship data: CC BY-NC-SA 4.0; keep soft/hard blocking distinctions, service identity, rule conjunctions, and historical dates."
+    },
+    {
+      "id": "hrw-china-reports",
+      "family": "hrw",
+      "url": "https://www.hrw.org/asia/china-and-tibet",
+      "kind": "html_index",
+      "evidence_kind": "human_rights_reporting",
+      "options": {"link_pattern": "/report/", "link_selector": "a[href]"},
+      "license_note": "HRW reporting is evidence of reported human-rights issues, not by itself a censorship observation. HRW may return HTTP 403; import authorized snapshots and preserve the original URL."
+    },
+    {
+      "id": "hrw-xinjiang-policing-2019",
+      "family": "hrw",
+      "url": "https://www.hrw.org/report/2019/05/01/chinas-algorithms-repression/reverse-engineering-xinjiang-police-mass-surveillance",
+      "kind": "html",
+      "evidence_kind": "human_rights_reporting",
+      "options": {"title": "China’s Algorithms of Repression", "historical": true},
+      "license_note": "Human Rights Watch, May 2019. Access may be restricted with HTTP 403; no bypass is attempted. Preserve attribution and check report reuse terms."
+    },
+    {
+      "id": "wikipedia-greatfire-candidates",
+      "family": "wikipedia",
+      "url": "https://en.greatfire.org/api/tags?status=blocked&kind=wikipedia",
+      "kind": "greatfire_wikipedia",
+      "evidence_kind": "network_block_candidate",
+      "options": {"pages": 35},
+      "license_note": "GreatFire measurements identify inaccessible article URLs, not the reason for blocking. Domain-wide blocking confounds sensitivity. Wikipedia article text is separately licensed CC BY-SA; retain revision and attribution."
+    },
+    {
+      "id": "tc260-003-official",
+      "family": "tc260",
+      "url": "https://www.tc260.org.cn/tc260/jswj/list.shtml",
+      "kind": "html_index",
+      "evidence_kind": "normative_safety_taxonomy",
+      "options": {"link_pattern": "TC260[-－]003", "expected_text": "TC260-003"},
+      "license_note": "Official TC260-003 technical document. Its categories are normative requirements, not empirical evidence that a topic is censored. Preserve the exact document version and source hash."
+    }
+  ]
+}

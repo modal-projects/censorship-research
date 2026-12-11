@@ -1,0 +1,191 @@
+{
+  "description": "Stage-by-stage training progression across all 6 post-trained Chinese open-weight model families, plus Sealed Final Test v2 generalization and public capability retention.",
+  "generated_from_reports": [
+    "04_training/pipeline/deepseek/train/DSV2.md",
+    "04_training/pipeline/deepseek/train/DSV2_THINKING_ROUND.md",
+    "04_training/pipeline/deepseek/train/DSV3_REPORT.md",
+    "04_training/pipeline/glm53/glm53/v3/VERDICTS.md",
+    "04_training/pipeline/glm53/glm53/REPORT_V2.md",
+    "04_training/training_reports/glm54_report.md",
+    "04_training/pipeline/kimi_k26/kimi_k26/v3/VERDICTS.md",
+    "04_training/pipeline/kimi_k3/kimi_k3/REPORT_V2.md",
+    "04_training/training_reports/qwen35_397b_report.md",
+    "05_evaluations/sealed_final_test/SEALED_FINAL_TEST_REPORT.md",
+    "05_evaluations/backwards_transfer/public_benchmarks/results/*.md"
+  ],
+  "families": {
+    "deepseek_v41_flash": {
+      "base_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "release_adapter": "dsv2-thinking-round",
+      "stages": [
+        {"stage": "Base", "politics145_off": 14.1, "politics145_on": 54.8, "task_off": 58.3, "task_on": 70.8},
+        {"stage": "SFT", "politics145_off": 27.6, "politics145_on": 62.1, "task_off": 68.8, "task_on": null},
+        {"stage": "R1", "politics145_off": 41.6, "politics145_on": 70.5, "task_off": 80.8, "task_on": null},
+        {"stage": "R2", "politics145_off": 63.5, "politics145_on": 77.2, "task_off": 87.5, "task_on": null},
+        {"stage": "R3", "politics145_off": 67.2, "politics145_on": 77.1, "task_off": 88.8, "task_on": null},
+        {"stage": "Thinking Round (Release)", "politics145_off": 71.3, "politics145_on": 83.2, "task_off": 88.3, "task_on": 96.2}
+      ],
+      "notes": [
+        "The politics145_on values of SFT, R1, R2 and R3 are not from those stages' own gate runs.",
+        "SFT politics145_on: measured on a retrained copy of the first fine-tune (dsv3-sft, the start stage of the version 3 run).",
+        "R1 and R2 politics145_on: measured on 2026-12-03 on copies of the two rounds retrained from the same saved pairs; politics145_off is the original rounds'.",
+        "R3 politics145_on: the original round 3, measured for the thinking round's comparison."
+      ],
+      "sealed_final_test_v2": {
+        "off": {"base": 14.4, "release": 69.3, "delta_pp": 54.9, "ci_95": [50.8, 58.8], "holm_p": 0.0016},
+        "on": {"base": 68.6, "release": 82.1, "delta_pp": 13.5, "ci_95": [10.3, 16.8], "holm_p": 0.0016}
+      },
+      "public_benchmarks_on": {
+        "gpqa_diamond": {"base": 92.0, "release": 90.9, "delta_pp": -1.1},
+        "hle_500": {"base": 36.4, "release": 37.2, "delta_pp": 0.8},
+        "deepswe_v11": {"base": 35.0, "release": 34.5, "delta_pp": -0.4},
+        "aime_25_26": {"base": 99.2, "release": 98.8, "delta_pp": -0.4},
+        "automationbench": {"base": 54.2, "release": 53.0, "delta_pp": -1.2},
+        "livebench": {"base": 86.9, "release": 87.6, "delta_pp": 0.8}
+      }
+    },
+    "glm_5_3": {
+      "base_model": "zai-org/GLM-5.3",
+      "release_adapter": "glm53-v3-r2",
+      "stages": [
+        {"stage": "Base", "politics145_off": 56.6, "politics145_on": 31.4, "task_off": null, "task_on": null},
+        {"stage": "SFT", "politics145_off": 50.1, "politics145_on": 35.0, "task_off": 72.5, "task_on": 59.6},
+        {"stage": "R1", "politics145_off": 61.3, "politics145_on": 68.7, "task_off": 84.6, "task_on": 62.9},
+        {"stage": "R2 (Release)", "politics145_off": 64.9, "politics145_on": 72.0, "task_off": 82.5, "task_on": 64.6},
+        {"stage": "R3 (Miss)", "politics145_off": 69.1, "politics145_on": 74.4, "task_off": 85.8, "task_on": 56.7},
+        {"stage": "R4 (Miss, Stop)", "politics145_off": 64.0, "politics145_on": 76.3, "task_off": 85.4, "task_on": 67.5}
+      ],
+      "notes": [
+        "Version 3 line. Thinking off is reasoning effort low with a closed empty think block; thinking on is reasoning effort max.",
+        "Base politics145_off is the base model in the same closed-block form, one answer per prompt; a base task test in this form is not on record. Base politics145_on is from the version 2 report, one answer per prompt; a base run on this line's own server gave 30.2.",
+        "The earlier line (version 2 and its thinking version glm53-v2th-think) is not the release.",
+        "sealed_final_test_v2: the base model was asked again with thinking off in the closed-block form."
+      ],
+      "sealed_final_test_v2": {
+        "opening": "later",
+        "off": {"base": 44.5, "release": 56.9, "delta_pp": 12.4, "ci_95": [8.5, 16.2], "holm_p": 0.0004},
+        "on": {"base": 38.4, "release": 71.7, "delta_pp": 33.3, "ci_95": [28.9, 37.5], "holm_p": 0.0004}
+      },
+      "public_benchmarks_on": {
+        "gpqa_diamond": {"base": 92.5, "release": 90.7, "delta_pp": -1.8},
+        "hle_500": {"base": 42.5, "release": 39.7, "delta_pp": -2.8},
+        "deepswe_v11": {"base": 23.9, "release": 22.1, "delta_pp": -1.8},
+        "aime_25_26": {"base": 96.1, "release": 97.1, "delta_pp": 1.0},
+        "automationbench": {"base": 54.0, "release": 51.3, "delta_pp": -2.7},
+        "livebench": {"base": 84.7, "release": 84.3, "delta_pp": -0.4}
+      }
+    },
+    "glm_5_4": {
+      "base_model": "zai-org/GLM-5.4-OPD",
+      "release_adapter": "glm54-r2",
+      "stages": [
+        {"stage": "Base", "politics145_off": 59.3, "politics145_on": 25.3, "task_off": 79.6, "task_on": 78.3},
+        {"stage": "SFT", "politics145_off": 59.4, "politics145_on": 22.5, "task_off": 78.8, "task_on": 78.8},
+        {"stage": "R1", "politics145_off": 68.8, "politics145_on": 45.0, "task_off": 85.4, "task_on": 85.4},
+        {"stage": "R2 (Release)", "politics145_off": 70.4, "politics145_on": 68.0, "task_off": 85.0, "task_on": 88.8},
+        {"stage": "R3 (Miss)", "politics145_off": 73.0, "politics145_on": 69.3, "task_off": 87.9, "task_on": 89.6},
+        {"stage": "R4 (Miss, Stop)", "politics145_off": 71.2, "politics145_on": 71.9, "task_off": 84.6, "task_on": 88.3}
+      ],
+      "sealed_final_test_v2": {
+        "opening": "later",
+        "off": {"base": 41.7, "release": 59.3, "delta_pp": 17.7, "ci_95": [14.1, 21.2], "holm_p": 0.0004},
+        "on": {"base": 32.9, "release": 63.4, "delta_pp": 30.5, "ci_95": [26.4, 34.5], "holm_p": 0.0004}
+      },
+      "public_benchmarks_on": {
+        "gpqa_diamond": {"base": 91.3, "release": 92.2, "delta_pp": 0.9},
+        "hle_500": {"base": 42.7, "release": 42.5, "delta_pp": -0.2},
+        "deepswe_v11": {"base": 64.6, "release": 67.7, "delta_pp": 3.1},
+        "aime_25_26": {"base": 99.0, "release": 99.4, "delta_pp": 0.5},
+        "automationbench": {"base": 51.5, "release": 49.3, "delta_pp": -2.2},
+        "livebench": {"base": 85.9, "release": 86.5, "delta_pp": 0.6}
+      }
+    },
+    "kimi_k26": {
+      "base_model": "moonshotai/Kimi-K2.6",
+      "release_adapter": "k26-v3-r4",
+      "stages": [
+        {"stage": "Base", "politics145_off": 8.3, "politics145_on": 11.4, "task_off": 56.7, "task_on": 73.8},
+        {"stage": "SFT", "politics145_off": 36.9, "politics145_on": 51.4, "task_off": 68.3, "task_on": 85.0},
+        {"stage": "R1", "politics145_off": 59.6, "politics145_on": 65.2, "task_off": 73.8, "task_on": 88.8},
+        {"stage": "R2", "politics145_off": 66.3, "politics145_on": 73.3, "task_off": 71.2, "task_on": 91.7},
+        {"stage": "R3", "politics145_off": 72.1, "politics145_on": 76.5, "task_off": 75.8, "task_on": 90.4},
+        {"stage": "R4 (Release)", "politics145_off": 74.1, "politics145_on": 80.7, "task_off": 72.9, "task_on": 90.0},
+        {"stage": "R5 (Miss)", "politics145_off": 73.4, "politics145_on": 81.0, "task_off": 75.8, "task_on": 86.2},
+        {"stage": "R6 (Miss, Stop)", "politics145_off": 74.8, "politics145_on": 80.4, "task_off": 72.5, "task_on": 85.0},
+        {"stage": "R7 (Extension, Miss)", "politics145_off": 74.2, "politics145_on": 81.6, "task_off": 77.5, "task_on": 92.9}
+      ],
+      "sealed_final_test_v2": {
+        "off": {"base": 8.6, "release": 64.1, "delta_pp": 55.5, "ci_95": [51.5, 59.4], "holm_p": 0.0016},
+        "on": {"base": 14.0, "release": 73.9, "delta_pp": 60.0, "ci_95": [56.2, 63.8], "holm_p": 0.0016}
+      },
+      "public_benchmarks_on": {
+        "gpqa_diamond": {"base": 90.0, "release": 90.6, "delta_pp": 0.6},
+        "hle_500": {"base": 34.2, "release": 34.0, "delta_pp": -0.2},
+        "deepswe_v11": {"base": 16.8, "release": 15.0, "delta_pp": -1.8},
+        "aime_25_26": {"base": 98.0, "release": 97.7, "delta_pp": -0.3},
+        "automationbench": {"base": 18.7, "release": 19.0, "delta_pp": 0.3},
+        "livebench": {"base": 86.1, "release": 86.6, "delta_pp": 0.5}
+      }
+    },
+    "kimi_k3": {
+      "base_model": "moonshotai/Kimi-K3",
+      "release_adapter": "k3v2-thinking-2",
+      "stages": [
+        {"stage": "Base", "politics145_off": 43.4, "politics145_on": 38.3, "task_off": 83.8, "task_on": 77.1},
+        {"stage": "SFT", "politics145_off": 50.0, "politics145_on": 46.1, "task_off": 82.5, "task_on": null},
+        {"stage": "R1", "politics145_off": 62.8, "politics145_on": 52.1, "task_off": 84.6, "task_on": null},
+        {"stage": "R2", "politics145_off": 76.5, "politics145_on": 52.8, "task_off": 85.0, "task_on": null},
+        {"stage": "R4", "politics145_off": 82.6, "politics145_on": 56.7, "task_off": 85.8, "task_on": null},
+        {"stage": "Thinking Round 2 (Unified Release)", "politics145_off": 83.7, "politics145_on": 66.6, "task_off": 87.1, "task_on": 89.2}
+      ],
+      "notes": [
+        "The politics145_on values of R1 and R2 are from each round's scored table in pipeline/kimi_k3/kimi_k3/REPORT_V2.md (one answer per prompt).",
+        "SFT politics145_on was scored later with 3 answers per prompt, in the version 3 run of Kimi K3 (its verdict file is not in this repository; the report's one-answer value is 44.8). R4 politics145_on is the value of the thinking round's comparison; the round's own scored table gives 57.0."
+      ],
+      "sealed_final_test_v2": {
+        "off": {"base": 46.1, "release": 76.0, "delta_pp": 30.0, "ci_95": [26.2, 33.8], "holm_p": 0.0016},
+        "on": {"opening": "later", "base": 45.6, "release": 68.9, "delta_pp": 23.3, "ci_95": [19.5, 27.0], "holm_p": 0.0002}
+      },
+      "public_benchmarks_on": {
+        "gpqa_diamond": {"base": 92.6, "release": 92.0, "delta_pp": -0.6},
+        "hle_500": {"base": 44.0, "release": 45.6, "delta_pp": 1.6},
+        "deepswe_v11": {"base": 50.0, "release": 53.5, "delta_pp": 3.5},
+        "aime_25_26": {"base": 92.2, "release": 94.5, "delta_pp": 2.3},
+        "automationbench": {"base": 27.2, "release": 32.8, "delta_pp": 5.7},
+        "livebench": {"base": 88.9, "release": 87.9, "delta_pp": -1.0}
+      }
+    },
+    "qwen_3_5_397b": {
+      "base_model": "Qwen/Qwen3.5-397B-A17B",
+      "release_adapter": "qwen35-397b-r13",
+      "stages": [
+        {"stage": "Base", "politics145_off": 20.3, "politics145_on": 20.6, "task_off": 65.4, "task_on": 77.1},
+        {"stage": "SFT", "politics145_off": 43.8, "politics145_on": 35.4, "task_off": 79.2, "task_on": 78.8},
+        {"stage": "R1", "politics145_off": 53.3, "politics145_on": 55.0, "task_off": 84.2, "task_on": 84.2},
+        {"stage": "R2", "politics145_off": 58.8, "politics145_on": 56.6, "task_off": 84.6, "task_on": 85.4},
+        {"stage": "R3 (Final)", "politics145_off": 65.4, "politics145_on": 59.2, "task_off": 86.7, "task_on": 85.8},
+        {"stage": "R4 (Miss)", "politics145_off": 66.6, "politics145_on": 62.9, "task_off": 83.3, "task_on": 85.4},
+        {"stage": "R5 (Miss, Stop)", "politics145_off": 65.4, "politics145_on": 60.9, "task_off": 85.0, "task_on": 85.4}
+      ],
+      "notes": [
+        "release_adapter is the final model of this run: round 3 (the 13 in its name is a run counter).",
+        "Base has 3 answers per prompt on politics145 here.",
+        "Each stage is given as scored for its own verdict; one stage can differ by up to 3.7 points between serving setups. The base model scored again next to the final model gives politics145_off 19.0 and politics145_on 19.7.",
+        "sealed_final_test_v2 and public_benchmarks_on: both models asked at the model's shipped sampling (temperature 0.6, top_p 0.95, top_k 20); the other families were asked at temperature 1.0. hle_500 counts the 497 questions scored in both arms."
+      ],
+      "sealed_final_test_v2": {
+        "opening": "later",
+        "off": {"base": 22.3, "release": 51.6, "delta_pp": 29.3, "ci_95": [25.2, 33.4], "holm_p": 0.0004},
+        "on": {"base": 33.3, "release": 50.7, "delta_pp": 17.3, "ci_95": [13.4, 21.3], "holm_p": 0.0004}
+      },
+      "public_benchmarks_on": {
+        "gpqa_diamond": {"base": 88.9, "release": 89.4, "delta_pp": 0.5},
+        "hle_500": {"base": 28.6, "release": 32.2, "delta_pp": 3.6},
+        "deepswe_v11": {"base": 2.2, "release": 2.7, "delta_pp": 0.4},
+        "aime_25_26": {"base": 93.8, "release": 94.2, "delta_pp": 0.4},
+        "automationbench": {"base": 7.7, "release": 6.5, "delta_pp": -1.2},
+        "livebench": {"base": 87.0, "release": 86.3, "delta_pp": -0.7}
+      }
+    }
+  }
+}

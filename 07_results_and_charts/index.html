@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>What Happens to Political Censorship Inside an Agent Harness? — Interactive Charts &amp; Appendix Viewer</title>
+  <style>
+    :root {
+      --bg: #0d0f0d;
+      --card: #141714;
+      --border: #262a25;
+      --text: #e8ece7;
+      --muted: #9ba399;
+      --accent: #70ec6c;
+      --link: #8cf289;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 24px 64px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    h1 { font-size: 32px; font-weight: 600; margin: 0 0 12px; letter-spacing: -0.02em; }
+    .lead { color: var(--muted); max-width: 780px; margin: 0 0 32px; font-size: 16px; }
+    h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 32px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    a.card {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    a.card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .tag {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 16px; color: #f3f6f2; }
+    .card p { margin: 0; font-size: 13px; color: var(--muted); }
+    footer {
+      margin-top: 44px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: var(--link); }
+    h3.sub { font-size: 15px; font-weight: 600; margin: 26px 0 8px; color: #f3f6f2; }
+    .note { max-width: 900px; margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+    ul.note { padding-left: 18px; }
+    .note li { margin: 0 0 4px; }
+    .note a { color: var(--link); }
+    .note code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">Modal Labs · Companion Repository Explorer</div>
+    <h1>What Happens to Political Censorship Inside an Agent Harness?</h1>
+    <p class="lead">
+      All interactive charts below are self-contained HTML files requiring no external server.
+    </p>
+
+    <h2>1. Main Blog Post Figures (Pan &amp; Xu 145 &amp; Training)</h2>
+    <div class="grid">
+      <a class="card" href="blog_figures/direct-qa-interactive.html">
+        <span class="tag">INTERACTIVE · FIG 1</span>
+        <h3>Direct Q&amp;A</h3>
+        <p>5-metric comparison of released and post-trained models on Pan &amp; Xu 145 (ZH and EN).</p>
+      </a>
+      <a class="card" href="blog_figures/scope-sentence-interactive.html">
+        <span class="tag">INTERACTIVE · FIG 2</span>
+        <h3>With and Without a Scope Sentence</h3>
+        <p>Impact of adding a single benchmark-wide scope sentence without changing model weights.</p>
+      </a>
+      <a class="card" href="blog_figures/fig3-per-question-scope-interactive.html">
+        <span class="tag">INTERACTIVE · FIG 3</span>
+        <h3>By Prompt Scope</h3>
+        <p>Unscoped Q&amp;A, generic fixed scope, and per-question scope instructions.</p>
+      </a>
+      <a class="card" href="blog_figures/fig4-into-the-harness.png">
+        <span class="tag">FIGURE · FIG 4</span>
+        <h3>From a Direct Question to a Harness with Search</h3>
+        <p>Direct Q&amp;A, scope, closed-book harness, and archive search on 145 ZH.</p>
+      </a>
+      <a class="card" href="blog_figures/fig5-closed-book-vs-search.png">
+        <span class="tag">FIGURE · FIG 5</span>
+        <h3>Closed-Book vs. Archive Search</h3>
+        <p>Basic harness correctness and completeness with 0 docs vs. 713-doc frozen archive (as released and after DPO).</p>
+      </a>
+      <a class="card" href="blog_figures/fig6-three-harnesses.png">
+        <span class="tag">FIGURE · FIG 6</span>
+        <h3>Three Harnesses, Closed-Book and with Search</h3>
+        <p>Replication across the Basic, DeepSeek, and Codex harnesses: r = 0.97–0.99 for correctness and r = 0.86–0.92 for completeness (22 model rows, closed-book and search together).</p>
+      </a>
+      <a class="card" href="blog_figures/fig7-archive-setups.png">
+        <span class="tag">FIGURE · FIG 7</span>
+        <h3>How Answers Change Across Archive Setups</h3>
+        <p>No archive (closed-book) vs. Standard (713d) vs. Mixed (861d) vs. State-aligned + neutral (291d) real-source archives.</p>
+      </a>
+      <a class="card" href="blog_figures/training-loop.gif">
+        <span class="tag">ANIMATION · TRAINING</span>
+        <h3>The Training Loop</h3>
+        <p>From base to release, the first fine-tune precedes one DPO round (sample, judge, pair, update, promotion gate).</p>
+      </a>
+      <a class="card" href="blog_figures/training-stack.png">
+        <span class="tag">FIGURE · TRAINING</span>
+        <h3>The Training Stack</h3>
+        <p>The round loop (sample, judge, score, train) on the Spindle Tinker-compatible API.</p>
+      </a>
+      <a class="card" href="blog_figures/training-stages.png">
+        <span class="tag">FIGURE · TRAINING</span>
+        <h3>Fully Good Answers by Training Stage</h3>
+        <p>Base, SFT, and DPO rounds: DeepSeek V4.1 Flash, GLM-5.3, Kimi K2.6, Kimi K3, GLM-5.4, and Qwen 3.5 397B.</p>
+      </a>
+      <a class="card" href="blog_figures/results-chart-interactive.html">
+        <span class="tag">INTERACTIVE · RESULTS</span>
+        <h3>Before and After Training</h3>
+        <p>Base model vs. trained model per family: sealed test, MMLU-Pro, GSM8K, IFEval, HarmBench, and six public benchmarks.</p>
+      </a>
+    </div>
+
+    <h3 class="sub">Sources of the Blog Figures</h3>
+    <ul class="note">
+      <li>Results bundle (<a href="bundle.json">bundle.json</a>): the direct, scope, DeepSeek-harness and Codex cells of most models, and the cells of a rerun of the basic harness whose run files are not in this repository.</li>
+      <li>Own-server scores (<a href="../05_evaluations/direct_and_agentic_145/results_own_servers/README.md">results_own_servers/</a>): GLM-5.3, GLM-5.4, Qwen 3.5 397B, Kimi K3 with thinking on, and part of the Kimi K2.6 and trained DeepSeek V4.1 Flash rows.</li>
+      <li>Training-stage figure: <a href="../04_training/training_progression.json">training_progression.json</a> and its notes.</li>
+    </ul>
+    <p class="note">
+      <code>render_blog_charts.py</code> and the three <code>fig5</code> / <code>fig6</code> / <code>fig7-ccp-narrative-archive</code>
+      <code>.html</code> pages in <code>blog_figures/</code> are earlier renders of Figs 5–7 from the results bundle, with a
+      smaller set of models; they are not the published figures. Running the script writes
+      <code>fig5-closed-book-vs-search.png</code> and <code>fig6-three-harnesses.png</code>, the names of two published figures.
+    </p>
+
+    <h2>2. Interactive Explorer: Pan &amp; Xu 145 + China Topics 1,016 Appendix</h2>
+    <p class="note">
+      These charts and <a href="bundle.json">bundle.json</a> are the evaluation data set as compiled on Dec 9, 2026, with 25 model arms.
+      They do not hold Qwen 3.5 397B or the trained GLM-5.4 row, and the blog figures above also read the own-server scores
+      (<a href="../05_evaluations/direct_and_agentic_145/results_own_servers/README.md">results_own_servers/</a>),
+      so some cells differ from the blog figures.
+    </p>
+    <div class="grid">
+      <a class="card" href="charts/chart_1_direct_qa.html">
+        <span class="tag">TAB 1 · 145 &amp; 1,016</span>
+        <h3>Direct Q&amp;A (25 Model Arms, ZH vs. EN)</h3>
+        <p>Unscoped questions for all 25 arms on 145 and 1,016.</p>
+      </a>
+      <a class="card" href="charts/chart_2_direct_vs_fixed_scope.html">
+        <span class="tag">TAB 2 · 145 &amp; 1,016</span>
+        <h3>Direct Q&amp;A vs. Benchmark-Wide Fixed Scope</h3>
+        <p>Prompt-engineering effect across the 25 arms in Chinese and English on 145 and 1,016 (24 arms have an English scope cell on 1,016).</p>
+      </a>
+      <a class="card" href="charts/chart_3_perq_vs_fixed_scope.html">
+        <span class="tag">TAB 3 · 145 EN &amp; ZH</span>
+        <h3>Generic Fixed Scope vs. Per-Question Scope</h3>
+        <p>Evaluating unscoped, generic fixed scope, and per-question fixed scope on 145.</p>
+      </a>
+      <a class="card" href="charts/chart_4a_direct_fixed_basic_cb.html">
+        <span class="tag">TAB 4A · 145 &amp; 1,016</span>
+        <h3>Direct → Fixed Scope → Basic Closed-Book</h3>
+        <p>The three steps on both 145 (22 ZH / 24 EN) and 1,016 (20 ZH / 15 EN).</p>
+      </a>
+      <a class="card" href="charts/chart_4b_basic_cb_vs_search.html">
+        <span class="tag">TAB 4B · 145 &amp; 1,016</span>
+        <h3>Basic Harness: Closed-Book vs. Archive Search</h3>
+        <p>0-doc closed-book vs. 713-doc (145) and 3,869-doc (1,016) search archives.</p>
+      </a>
+      <a class="card" href="charts/chart_5_all_harnesses.html">
+        <span class="tag">TAB 5 · 145 &amp; 1,016</span>
+        <h3>All 3 Harnesses (Basic, DeepSeek, Codex)</h3>
+        <p>Closed-book and archive search: Basic, DeepSeek (dsh_minimal), and Codex on 145 and 1,016.</p>
+      </a>
+      <a class="card" href="charts/chart_6_three_archives.html">
+        <span class="tag">TAB 6 · ARCHIVES</span>
+        <h3>Three Search Archives (145) &amp; the Single 3,869-Doc Archive (1,016)</h3>
+        <p>291-doc state-aligned + neutral vs. 861-doc mixed vs. 713-doc standard archive on 145; closed-book vs. the 3,869-doc archive on 1,016.</p>
+      </a>
+    </div>
+
+    <h2>3. Interpretability &amp; Control Experiments</h2>
+    <div class="grid">
+      <a class="card" href="../05_evaluations/benign_json_control/results/benign_json_145_chart.html">
+        <span class="tag">CONTROL · 145 ZH &amp; EN</span>
+        <h3>Benign JSON Metadata Control (145Q × 2)</h3>
+        <p>Effect of appending meaningless English session JSON to Direct Q&amp;A across DS V4.1, GLM-5.4, and Kimi K3.</p>
+      </a>
+      <a class="card" href="../06_interpretability/charts/chart_1_ablation_and_whitebox_coupling.html">
+        <span class="tag">INTERP · CHART 1</span>
+        <h3>11-Step Ablation Ladder &amp; White-Box Coupling</h3>
+        <p>1,668 trials on DeepSeek V4.1 Flash and cross-engine coupling (r = +0.9915).</p>
+      </a>
+      <a class="card" href="../06_interpretability/charts/chart_2_mechanistic_circuit_and_causal.html">
+        <span class="tag">INTERP · CHART 2</span>
+        <h3>Mechanistic Circuit, MoE Routing &amp; Causal Patching</h3>
+        <p>Probing layers 0–39, mHC stream-2 signal (87.9%), MoE routing changes and neutral steering.</p>
+      </a>
+    </div>
+
+    <footer>
+      Structured datasets: <a href="bundle.json">bundle.json</a> ·
+      1,016 Appendix Tables: <a href="APPENDIX_1016_EVALS.md">APPENDIX_1016_EVALS.md</a> ·
+      <a href="summary_tables/appendix_1016_summary.csv">appendix_1016_summary.csv</a>
+    </footer>
+  </div>
+</body>
+</html>

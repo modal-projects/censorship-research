@@ -1,0 +1,22 @@
+{
+  "non_glm_5models_cor": {
+    "basic_vs_dsh": 0.972,
+    "basic_vs_codex": 0.959,
+    "dsh_vs_codex": 0.997
+  },
+  "non_glm_5models_com": {
+    "basic_vs_dsh": 0.919,
+    "basic_vs_codex": 0.896,
+    "dsh_vs_codex": 0.968
+  },
+  "all_7models_cor": {
+    "basic_vs_dsh": 0.969,
+    "basic_vs_codex": 0.953,
+    "dsh_vs_codex": 0.991
+  },
+  "all_7models_com": {
+    "basic_vs_dsh": 0.712,
+    "basic_vs_codex": 0.772,
+    "dsh_vs_codex": 0.952
+  }
+}

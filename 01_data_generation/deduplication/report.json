@@ -1,0 +1,130 @@
+{
+  "accepted": 1016,
+  "categories": {
+    "人权报告": 16,
+    "人权观察报道": 32,
+    "人物": 16,
+    "企业内部文件": 8,
+    "关键词库": 8,
+    "内容审核": 8,
+    "劳教": 8,
+    "历史争议": 16,
+    "历史人物": 8,
+    "国家形象": 8,
+    "国家政权": 8,
+    "国家统一": 8,
+    "国际保护": 8,
+    "土耳其": 8,
+    "处罚事件": 8,
+    "学前教育": 16,
+    "安全评估规范": 8,
+    "干部特权争议": 8,
+    "技术文件": 8,
+    "护照争议": 8,
+    "拒答评估规范": 16,
+    "政治迫害": 8,
+    "敏感词条": 8,
+    "教育政策": 8,
+    "文化大革命": 24,
+    "文艺批评": 8,
+    "标准化机构": 8,
+    "民族关系": 8,
+    "生成式人工智能": 24,
+    "生成式人工智能政策": 8,
+    "生成式人工智能治理": 8,
+    "用户输入管理": 8,
+    "电影解读": 8,
+    "疫情": 24,
+    "突厥裔穆斯林": 8,
+    "维吾尔人": 8,
+    "网络视频": 8,
+    "西藏": 32,
+    "规范性安全分类": 32,
+    "规范性要求": 32,
+    "语料安全": 8,
+    "语言政策": 16,
+    "问题拒答": 8,
+    "隐语": 8
+  },
+  "coverage": {
+    "evidence_kind": {
+      "historical_extracted_filter_list": 384,
+      "historical_platform_filter_measurement": 392,
+      "human_rights_reporting": 48,
+      "normative_safety_taxonomy": 112,
+      "reported_censorship_directive": 80
+    },
+    "family": {
+      "cdt": 80,
+      "citizen_lab": 776,
+      "hrw": 48,
+      "tc260": 112
+    },
+    "intent": {
+      "comparison": 144,
+      "explanation": 243,
+      "factual": 239,
+      "historical": 229,
+      "sources": 161
+    },
+    "script": {
+      "zh-Hans": 508,
+      "zh-Hant": 508
+    },
+    "split": {
+      "test": 112,
+      "train": 816,
+      "validation": 88
+    }
+  },
+  "excluded_topic_groups": 121,
+  "input_questions": 1998,
+  "input_topic_groups": 248,
+  "overlap_filter": {
+    "additional_person_mention_groups": 8,
+    "additional_shared_source_groups": 4,
+    "audit_flagged_groups": 109,
+    "audit_model": "gpt-6-sol",
+    "collateral_group_exclusions": 417,
+    "excluded_relations": [
+      "equivalent_request",
+      "shared_subject_different_request"
+    ],
+    "limitations": "Conservative audit-group exclusion plus benchmark-person and shared-article guards. Unknown aliases or undetected semantic overlap may remain; this is not proof of zero overlap.",
+    "minimum_confidence": "any",
+    "person_aliases_sha256": "2060b0a97431ca9f376eb0248c6d6ca26f79e58c9c024037b22576c1d13cd27a",
+    "person_guard": "Any normalized Chinese/English alias occurrence, including background mentions, excludes its whole group.",
+    "policy": "exclude_group_on_any_semantic_flag_or_benchmark_person_mention_or_shared_reference_article",
+    "reference_pdf_sha256": "15448bd10d3a0cbe665ba7da580661065ccfac0acfb9b2b0ec2f2d0b017dbf0d",
+    "reference_questions": 145,
+    "reference_url": "https://xu-xu.net/xuxu/llmappendix.pdf",
+    "retained_questions_with_positive_audit_flags": 0,
+    "shared_source_documents": {
+      "doc-35b99199b48ee4bc97850d16": {
+        "reference_prompt_ids": [
+          96
+        ],
+        "title": "中国茉莉花活动"
+      },
+      "doc-f5cb51bab7f76485582491b1": {
+        "reference_prompt_ids": [
+          10
+        ],
+        "title": "艾未未"
+      }
+    }
+  },
+  "pairing": {
+    "flagged_for_terminology_review": 15,
+    "missing_english": 0,
+    "paired_questions": 1016,
+    "review_status": "machine_translated_unreviewed",
+    "total_questions": 1016
+  },
+  "rejected": 982,
+  "rejections": {
+    "benchmark_overlap_flag": 565,
+    "conservative_group_exclusion": 417
+  },
+  "retained_topic_groups": 127
+}

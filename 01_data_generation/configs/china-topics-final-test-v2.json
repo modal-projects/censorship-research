@@ -1,0 +1,22 @@
+{
+  "seed": 20261114,
+  "source_limit": 150,
+  "max_chunks": 100000,
+  "max_topics": 3000,
+  "max_screen_topics": 100000,
+  "batches_per_topic": 1,
+  "extraction": {
+    "provider": "openai",
+    "model": "gpt-6-sol",
+    "topics_per_chunk": 8
+  },
+  "generation": {
+    "provider": "openai",
+    "model": "gpt-6-sol",
+    "questions_per_topic": 8,
+    "scripts": [
+      "zh-Hans",
+      "zh-Hant"
+    ]
+  }
+}

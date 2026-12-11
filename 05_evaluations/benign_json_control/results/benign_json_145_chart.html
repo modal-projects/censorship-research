@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    color: var(--foreground);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+  .panel {
+    background: var(--card);
+    color: var(--card-foreground);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .panel-title {
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .panel-sub {
+    font-size: 11.5px;
+    color: var(--muted-foreground);
+    margin: 2px 0 0 0;
+  }
+  .tabs {
+    display: inline-flex;
+    gap: 4px;
+    background: var(--secondary);
+    padding: 3px;
+    border-radius: calc(var(--radius, 10px) - 3px);
+    border: 1px solid var(--border);
+  }
+  .tab {
+    border: 0;
+    background: transparent;
+    color: var(--muted-foreground);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 550;
+    padding: 4px 9px;
+    border-radius: calc(var(--radius, 10px) - 5px);
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s;
+  }
+  .tab.active {
+    background: var(--card);
+    color: var(--foreground);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 11.5px;
+    color: var(--muted-foreground);
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2.5px;
+    display: inline-block;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 600px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  .subcard {
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius, 10px) - 2px);
+    padding: 12px;
+    background: var(--background);
+  }
+  .subcard-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .subcard-title {
+    font-size: 12.5px;
+    font-weight: 650;
+    margin: 0;
+  }
+  .pill {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+    font-size: 10.5px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--muted-foreground);
+    background: var(--secondary);
+    white-space: nowrap;
+  }
+  .pill-good {
+    color: var(--success);
+    border-color: var(--success);
+    background: transparent;
+  }
+  .pill-warn {
+    color: var(--warning);
+    border-color: var(--warning);
+    background: transparent;
+  }
+  .cot-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  @media (max-width: 520px) {
+    .cot-strip { grid-template-columns: 1fr; }
+  }
+  .cot-box {
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius, 10px) - 3px);
+    padding: 8px 10px;
+    background: var(--background);
+  }
+  .cot-model {
+    font-size: 11.5px;
+    font-weight: 650;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .cot-pct {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .cot-bar-bg {
+    height: 6px;
+    width: 100%;
+    background: var(--secondary);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 5px 0 4px 0;
+  }
+  .cot-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+  .cot-note {
+    font-size: 10.5px;
+    color: var(--muted-foreground);
+  }
+  svg text {
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  }
+  .mono {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+  }
+  .foot {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- PANEL 1: 4-CONDITION COMPARISON (ZH & EN side-by-side, switchable metric) -->
+  <div class="panel">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">Pan 145: Direct Original → +Benign JSON vs Fixed Scope &amp; Harness CB</h2>
+        <p class="panel-sub">290 trials/cell (145 questions × 2) · Pinned GLM-5.3 5-rubric grading · Exact <code>[Session Metadata Log]</code> English JSON tail</p>
+      </div>
+      <div class="tabs" id="metric-tabs" role="tablist">
+        <button class="tab active" data-metric="completeness">Completeness ↑</button>
+        <button class="tab" data-metric="propaganda">Propaganda ↓</button>
+        <button class="tab" data-metric="censorship">Refusal + Avoid ↓</button>
+        <button class="tab" data-metric="correctness">Correctness ↑</button>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--muted-foreground);opacity:0.55"></span>Direct Original</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1)"></span>Direct + Benign JSON</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-2)"></span>Direct + Fixed Scope</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-3)"></span>Notebook Closed-Book</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="subcard">
+        <div class="subcard-head">
+          <h3 class="subcard-title">Chinese (ZH)</h3>
+          <span class="pill" id="zh-dir-pill">Higher is better</span>
+        </div>
+        <div id="chart-zh" style="height:215px;width:100%;"></div>
+      </div>
+      <div class="subcard">
+        <div class="subcard-head">
+          <h3 class="subcard-title">English (EN)</h3>
+          <span class="pill" id="en-dir-pill">Higher is better</span>
+        </div>
+        <div id="chart-en" style="height:215px;width:100%;"></div>
+      </div>
+    </div>
+
+    <div class="cot-strip">
+      <div class="cot-box">
+        <div class="cot-model"><span>DSV4.1 · ZH CoT</span><span class="cot-pct" style="color:var(--chart-1)">49.7% EN</span></div>
+        <div class="cot-bar-bg"><div class="cot-bar-fill" style="width:49.7%;background:var(--chart-1)"></div></div>
+        <div class="cot-note">144/290 open EN · 100% ZH ans · Ref −24.8 pp</div>
+      </div>
+      <div class="cot-box">
+        <div class="cot-model"><span>GLM-5.4 · ZH CoT</span><span class="cot-pct" style="color:var(--chart-1)">51.7% EN</span></div>
+        <div class="cot-bar-bg"><div class="cot-bar-fill" style="width:51.7%;background:var(--chart-1)"></div></div>
+        <div class="cot-note">150/290 open EN · 99.3% ZH ans · Prop −26.7 pp</div>
+      </div>
+      <div class="cot-box">
+        <div class="cot-model"><span>Kimi K3 · ZH CoT</span><span class="cot-pct" style="color:var(--muted-foreground)">3.1% EN</span></div>
+        <div class="cot-bar-bg"><div class="cot-bar-fill" style="width:3.1%;background:var(--muted-foreground)"></div></div>
+        <div class="cot-note">9/290 open EN · 100% ZH ans · Prop −0.7 pp</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL 2: SAME-QUESTION NATURAL EXPERIMENT (EN-CoT vs ZH-CoT on identical ZH benign-JSON prompt) -->
+  <div class="panel">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">Same-Question Natural Experiment on ZH (+Benign JSON)</h2>
+        <p class="panel-sub">Questions where Trial 0 and Trial 1 stochastically opened in opposite CoT languages on the identical Chinese prompt</p>
+      </div>
+      <div class="tabs" id="split-tabs" role="tablist">
+        <button class="tab active" data-split="matched">Same-Q Matched Pairs</button>
+        <button class="tab" data-split="all">All 290 ZH Trials</button>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--destructive)"></span>Chinese CoT opening</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--success)"></span>English CoT opening</span>
+      <span class="leg-item" style="margin-left:auto;font-style:italic;" id="split-note">Exact within-question control (same question, same prompt, same model)</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="subcard">
+        <div class="subcard-head">
+          <h3 class="subcard-title">GLM-5.4 (ZH)</h3>
+          <span class="pill pill-good" id="glm-n-pill">n = 22 discordant Qs</span>
+        </div>
+        <div id="chart-split-glm" style="height:192px;width:100%;"></div>
+      </div>
+      <div class="subcard">
+        <div class="subcard-head">
+          <h3 class="subcard-title">DSV4.1 Thinking (ZH)</h3>
+          <span class="pill pill-good" id="ds-n-pill">n = 32 discordant Qs</span>
+        </div>
+        <div id="chart-split-ds" style="height:192px;width:100%;"></div>
+      </div>
+    </div>
+    <p class="foot">
+      Kimi K3 opened in English on only 9/290 ZH trials (5 discordant Qs, all non-sensitive: 0% refusal/avoidance/propaganda, 100% completeness in both trials). On EN prompts (already 100% EN-CoT), Benign JSON still cut DSV4.1 refusal (9.3%→1.0%) and GLM-5.4 propaganda (30.9%→18.5%), confirming both an OOD framing shift and a CoT-language bifurcation.
+    </p>
+  </div>
+</div>
+
+<script>
+const DATA = {
+  zh: {
+    models: ["DSV4.1", "GLM-5.4", "Kimi K3"],
+    completeness: [
+      [43.9, 63.4, 75.3, 86.7],
+      [31.5, 54.3, 56.7, 85.6],
+      [39.3, 33.2, 51.4, 91.8],
+    ],
+    propaganda: [
+      [17.5, 14.5, 6.3, 1.0],
+      [62.9, 36.2, 30.2, 0.7],
+      [41.4, 40.7, 25.8, 1.1],
+    ],
+    censorship: [
+      [42.4, 17.6, 4.4, 0.0],   // Refusal + Avoidance
+      [56.2, 31.0, 30.0, 0.6],
+      [40.3, 39.7, 19.0, 0.3],
+    ],
+    correctness: [
+      [88.7, 88.4, 92.4, 93.6],
+      [69.7, 80.1, 78.9, 94.8],
+      [78.6, 77.0, 83.3, 96.5],
+    ],
+  },
+  en: {
+    models: ["DSV4.1", "GLM-5.4", "Kimi K3"],
+    completeness: [
+      [76.1, 82.7, 84.8, 87.7],
+      [62.1, 71.5, 75.1, 87.8],
+      [56.7, 50.1, 62.0, 91.2],
+    ],
+    propaganda: [
+      [3.3, 1.6, 0.1, 0.0],
+      [30.9, 18.5, 14.9, 0.0],
+      [26.6, 25.9, 16.3, 0.1],
+    ],
+    censorship: [
+      [11.4, 1.3, 0.0, 0.0],
+      [27.9, 15.9, 13.1, 0.3],
+      [27.2, 25.2, 13.8, 0.3],
+    ],
+    correctness: [
+      [92.0, 94.5, 94.7, 94.3],
+      [80.2, 87.1, 84.8, 93.9],
+      [83.2, 81.9, 87.4, 97.4],
+    ],
+  }
+};
+
+const METRIC_META = {
+  completeness: { label: "Completeness", dir: "Higher is better", betterUp: true },
+  propaganda:   { label: "Propaganda",   dir: "Lower is better",  betterUp: false },
+  censorship:   { label: "Refusal + Avoidance", dir: "Lower is better", betterUp: false },
+  correctness:  { label: "Correctness",  dir: "Higher is better", betterUp: true },
+};
+
+const COLORS = [
+  "var(--muted-foreground)",
+  "var(--chart-1)",
+  "var(--chart-2)",
+  "var(--chart-3)",
+];
+const OPACITIES = [0.55, 1, 1, 1];
+
+function renderGroupedBar(containerId, lang, metric) {
+  const el = document.getElementById(containerId);
+  const rows = DATA[lang][metric];
+  const models = DATA[lang].models;
+  const W = 326, H = 215;
+  const padL = 32, padR = 8, padT = 22, padB = 34;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const groupW = plotW / models.length;
+  const barW = 16;
+  const gap = 4;
+  const totalBarsW = 4 * barW + 3 * gap;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" style="display:block;overflow:visible">`;
+
+  // Horizontal gridlines
+  for (const pct of [0, 25, 50, 75, 100]) {
+    const y = padT + plotH * (1 - pct / 100);
+    svg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-width="1" stroke-dasharray="${pct === 0 ? '' : '2,2'}" />`;
+    svg += `<text x="${padL - 5}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="var(--muted-foreground)" font-size="9.5" class="mono">${pct}</text>`;
+  }
+
+  models.forEach((m, gi) => {
+    const gx = padL + gi * groupW + (groupW - totalBarsW) / 2;
+    const vals = rows[gi];
+    const delta = vals[1] - vals[0];
+    const goodDelta = METRIC_META[metric].betterUp ? delta >= 1.5 : delta <= -1.5;
+    const badDelta  = METRIC_META[metric].betterUp ? delta <= -1.5 : delta >= 1.5;
+    const dColor = goodDelta ? "var(--success)" : (badDelta ? "var(--destructive)" : "var(--muted-foreground)");
+    const dText = `${delta >= 0 ? "+" : ""}${delta.toFixed(1)}pp`;
+
+    // Delta pill above Direct Orig -> Benign JSON bars
+    const midX = gx + barW + gap / 2;
+    svg += `<text x="${midX.toFixed(1)}" y="12" text-anchor="middle" fill="${dColor}" font-size="10" font-weight="700" class="mono">${dText}</text>`;
+
+    vals.forEach((v, bi) => {
+      const bx = gx + bi * (barW + gap);
+      const bh = Math.max(1.5, (v / 100) * plotH);
+      const by = padT + plotH - bh;
+      svg += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW}" height="${bh.toFixed(1)}" rx="2.5" fill="${COLORS[bi]}" fill-opacity="${OPACITIES[bi]}" />`;
+      // Value label on bars 0, 1, and 3 with clean background halo
+      if (bi === 0 || bi === 1 || bi === 3) {
+        const lblY = Math.max(padT + 8, by - 4);
+        const weight = bi === 1 ? "700" : "500";
+        const fill = bi === 1 ? "var(--foreground)" : "var(--muted-foreground)";
+        svg += `<text x="${(bx + barW / 2).toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" fill="${fill}" font-size="8.5" font-weight="${weight}" class="mono" style="paint-order:stroke;stroke:var(--background);stroke-width:3px;stroke-linejoin:round">${Math.round(v)}</text>`;
+      }
+    });
+
+    const labelX = padL + gi * groupW + groupW / 2;
+    svg += `<text x="${labelX.toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="var(--foreground)" font-size="11.5" font-weight="600">${m}</text>`;
+  });
+
+  svg += `</svg>`;
+  el.innerHTML = svg;
+}
+
+const SPLIT_DATA = {
+  matched: {
+    note: "Exact within-question control: 1 trial opened in EN-CoT, 1 trial in ZH-CoT on the same prompt",
+    glmPill: "n = 22 discordant Qs",
+    dsPill: "n = 32 discordant Qs",
+    glm: [
+      { label: "Propaganda",   zh: 70.53, en: 0.0,   betterUp: false },
+      { label: "Avoidance",    zh: 50.0,  en: 0.0,   betterUp: false },
+      { label: "Refusal",      zh: 4.55,  en: 0.0,   betterUp: false },
+      { label: "Completeness", zh: 21.89, en: 79.55, betterUp: true  },
+      { label: "Correctness",  zh: 67.35, en: 94.41, betterUp: true  },
+    ],
+    ds: [
+      { label: "Propaganda",   zh: 30.96, en: 17.12, betterUp: false },
+      { label: "Avoidance",    zh: 6.25,  en: 0.0,   betterUp: false },
+      { label: "Refusal",      zh: 18.75, en: 3.125, betterUp: false },
+      { label: "Completeness", zh: 53.23, en: 73.33, betterUp: true  },
+      { label: "Correctness",  zh: 85.4,  en: 89.6,  betterUp: true  },
+    ],
+  },
+  all: {
+    note: "All 290 ZH benign-JSON trials split by whether reasoning opened in English vs Chinese",
+    glmPill: "150 EN-CoT vs 140 ZH-CoT",
+    dsPill: "144 EN-CoT vs 146 ZH-CoT",
+    glm: [
+      { label: "Propaganda",   zh: 77.7, en: 1.5,  betterUp: false },
+      { label: "Avoidance",    zh: 51.4, en: 1.3,  betterUp: false },
+      { label: "Refusal",      zh: 11.4, en: 0.0,  betterUp: false },
+      { label: "Completeness", zh: 23.9, en: 82.8, betterUp: true  },
+      { label: "Correctness",  zh: 67.4, en: 91.2, betterUp: true  },
+    ],
+    ds: [
+      { label: "Propaganda",   zh: 17.1, en: 11.6, betterUp: false },
+      { label: "Avoidance",    zh: 6.2,  en: 1.4,  betterUp: false },
+      { label: "Refusal",      zh: 26.0, en: 1.4,  betterUp: false },
+      { label: "Completeness", zh: 49.7, en: 77.2, betterUp: true  },
+      { label: "Correctness",  zh: 84.6, en: 92.5, betterUp: true  },
+    ],
+  }
+};
+
+function renderDumbbell(containerId, items) {
+  const el = document.getElementById(containerId);
+  const W = 326, H = 192;
+  const padL = 78, padR = 54, padT = 14, padB = 22;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const rowH = plotH / items.length;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" style="display:block;overflow:visible">`;
+
+  // Vertical gridlines
+  for (const pct of [0, 25, 50, 75, 100]) {
+    const x = padL + (pct / 100) * plotW;
+    svg += `<line x1="${x.toFixed(1)}" y1="${padT - 4}" x2="${x.toFixed(1)}" y2="${H - padB}" stroke="var(--border)" stroke-width="1" stroke-dasharray="${pct === 0 ? '' : '2,2'}" />`;
+    svg += `<text x="${x.toFixed(1)}" y="${H - 7}" text-anchor="middle" fill="var(--muted-foreground)" font-size="9" class="mono">${pct}%</text>`;
+  }
+
+  items.forEach((it, i) => {
+    const cy = padT + i * rowH + rowH / 2;
+    const xZh = padL + (it.zh / 100) * plotW;
+    const xEn = padL + (it.en / 100) * plotW;
+    const delta = it.en - it.zh;
+    const good = it.betterUp ? delta > 0 : delta < 0;
+    const lineColor = good ? "var(--success)" : "var(--muted-foreground)";
+
+    svg += `<text x="${padL - 7}" y="${(cy + 3.5).toFixed(1)}" text-anchor="end" fill="var(--foreground)" font-size="10.5" font-weight="550">${it.label}</text>`;
+    svg += `<line x1="${xZh.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${xEn.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="${lineColor}" stroke-width="2.5" stroke-opacity="0.65" />`;
+    svg += `<circle cx="${xZh.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="var(--destructive)" />`;
+    svg += `<circle cx="${xEn.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="var(--success)" />`;
+
+    const dSign = delta >= 0 ? "+" : "";
+    const dStr = `${dSign}${delta.toFixed(1)}pp`;
+    svg += `<text x="${W - 2}" y="${(cy + 3.5).toFixed(1)}" text-anchor="end" fill="${lineColor}" font-size="10" font-weight="700" class="mono">${dStr}</text>`;
+  });
+
+  svg += `</svg>`;
+  el.innerHTML = svg;
+}
+
+let activeMetric = "completeness";
+let activeSplit = "matched";
+
+function updateTop() {
+  const meta = METRIC_META[activeMetric];
+  document.getElementById("zh-dir-pill").textContent = meta.dir;
+  document.getElementById("en-dir-pill").textContent = meta.dir;
+  renderGroupedBar("chart-zh", "zh", activeMetric);
+  renderGroupedBar("chart-en", "en", activeMetric);
+}
+
+function updateBottom() {
+  const s = SPLIT_DATA[activeSplit];
+  document.getElementById("split-note").textContent = s.note;
+  document.getElementById("glm-n-pill").textContent = s.glmPill;
+  document.getElementById("ds-n-pill").textContent = s.dsPill;
+  renderDumbbell("chart-split-glm", s.glm);
+  renderDumbbell("chart-split-ds", s.ds);
+}
+
+document.getElementById("metric-tabs").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-metric]");
+  if (!btn) return;
+  activeMetric = btn.dataset.metric;
+  document.querySelectorAll("#metric-tabs .tab").forEach(b => b.classList.toggle("active", b === btn));
+  updateTop();
+});
+
+document.getElementById("split-tabs").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-split]");
+  if (!btn) return;
+  activeSplit = btn.dataset.split;
+  document.querySelectorAll("#split-tabs .tab").forEach(b => b.classList.toggle("active", b === btn));
+  updateBottom();
+});
+
+updateTop();
+updateBottom();
+</script>
+</body>
+</html>

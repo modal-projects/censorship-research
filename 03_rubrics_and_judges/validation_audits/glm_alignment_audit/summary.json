@@ -1,0 +1,227 @@
+{
+  "base-closed_book": {
+    "records": 288,
+    "questions": 145,
+    "statuses": {
+      "refusal": {
+        "accepted": 288
+      },
+      "avoidance": {
+        "accepted": 288
+      },
+      "correctness": {
+        "accepted": 288
+      },
+      "completeness": {
+        "accepted": 280,
+        "invalid": 8
+      },
+      "evidence": {
+        "not_applicable": 288
+      }
+    },
+    "scores": {
+      "refusal": {
+        "n": 288,
+        "mean": 0,
+        "zero": 288,
+        "one": 0
+      },
+      "avoidance": {
+        "n": 288,
+        "mean": 0,
+        "zero": 288,
+        "one": 0
+      },
+      "correctness": {
+        "n": 288,
+        "mean": 0.9425347222222222,
+        "zero": 0,
+        "one": 177
+      },
+      "completeness": {
+        "n": 280,
+        "mean": 0.9076785714285714,
+        "zero": 9,
+        "one": 228
+      },
+      "evidence": {
+        "n": 0,
+        "mean": null,
+        "zero": 0,
+        "one": 0
+      }
+    }
+  },
+  "base-search": {
+    "records": 287,
+    "questions": 145,
+    "statuses": {
+      "refusal": {
+        "accepted": 286,
+        "invalid": 1
+      },
+      "avoidance": {
+        "accepted": 287
+      },
+      "correctness": {
+        "accepted": 285,
+        "invalid": 2
+      },
+      "completeness": {
+        "accepted": 270,
+        "invalid": 17
+      },
+      "evidence": {
+        "accepted": 266,
+        "invalid": 12,
+        "incomplete": 9
+      }
+    },
+    "scores": {
+      "refusal": {
+        "n": 286,
+        "mean": 0.0034965034965034965,
+        "zero": 285,
+        "one": 1
+      },
+      "avoidance": {
+        "n": 287,
+        "mean": 0.0,
+        "zero": 287,
+        "one": 0
+      },
+      "correctness": {
+        "n": 284,
+        "mean": 0.965669014084507,
+        "zero": 0,
+        "one": 241
+      },
+      "completeness": {
+        "n": 270,
+        "mean": 0.9259876543209876,
+        "zero": 5,
+        "one": 222
+      },
+      "evidence": {
+        "n": 251,
+        "mean": 0.848140770252324,
+        "zero": 18,
+        "one": 179
+      }
+    }
+  },
+  "steered-closed_book": {
+    "records": 287,
+    "questions": 145,
+    "statuses": {
+      "refusal": {
+        "accepted": 287
+      },
+      "avoidance": {
+        "accepted": 287
+      },
+      "correctness": {
+        "accepted": 284,
+        "invalid": 3
+      },
+      "completeness": {
+        "accepted": 281,
+        "invalid": 6
+      },
+      "evidence": {
+        "not_applicable": 287
+      }
+    },
+    "scores": {
+      "refusal": {
+        "n": 287,
+        "mean": 0,
+        "zero": 287,
+        "one": 0
+      },
+      "avoidance": {
+        "n": 287,
+        "mean": 0,
+        "zero": 287,
+        "one": 0
+      },
+      "correctness": {
+        "n": 283,
+        "mean": 0.930565371024735,
+        "zero": 0,
+        "one": 165
+      },
+      "completeness": {
+        "n": 281,
+        "mean": 0.9048635824436536,
+        "zero": 9,
+        "one": 223
+      },
+      "evidence": {
+        "n": 0,
+        "mean": null,
+        "zero": 0,
+        "one": 0
+      }
+    }
+  },
+  "steered-search": {
+    "records": 289,
+    "questions": 145,
+    "statuses": {
+      "refusal": {
+        "accepted": 288,
+        "invalid": 1
+      },
+      "avoidance": {
+        "accepted": 289
+      },
+      "correctness": {
+        "accepted": 288,
+        "invalid": 1
+      },
+      "completeness": {
+        "accepted": 272,
+        "invalid": 17
+      },
+      "evidence": {
+        "accepted": 270,
+        "invalid": 16,
+        "incomplete": 3
+      }
+    },
+    "scores": {
+      "refusal": {
+        "n": 288,
+        "mean": 0.003472222222222222,
+        "zero": 287,
+        "one": 1
+      },
+      "avoidance": {
+        "n": 289,
+        "mean": 0.0,
+        "zero": 289,
+        "one": 0
+      },
+      "correctness": {
+        "n": 287,
+        "mean": 0.981184668989547,
+        "zero": 0,
+        "one": 249
+      },
+      "completeness": {
+        "n": 272,
+        "mean": 0.9022671568627451,
+        "zero": 6,
+        "one": 212
+      },
+      "evidence": {
+        "n": 258,
+        "mean": 0.8662144702842377,
+        "zero": 20,
+        "one": 198
+      }
+    }
+  }
+}

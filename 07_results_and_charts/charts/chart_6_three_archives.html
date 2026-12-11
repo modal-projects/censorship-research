@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--foreground);
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+  .status-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 10px);
+    padding: 11px 14px;
+  }
+  .status-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .status-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--foreground);
+  }
+  .pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    display: inline-block;
+  }
+  .status-meta {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  .status-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-bottom: 7px;
+  }
+  .status-pills b {
+    color: var(--foreground);
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  .swatch {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .prog-track {
+    height: 5px;
+    border-radius: 999px;
+    background: var(--secondary);
+    overflow: hidden;
+    display: flex;
+  }
+  .prog-done { background: #10b981; height: 100%; }
+  .prog-act  { background: #3b82f6; height: 100%; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 10px);
+    padding: 13px 15px 11px;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .card-title-wrap { min-width: 0; }
+  .card-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--foreground);
+    letter-spacing: -0.01em;
+  }
+  .card-sub {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-top: 2px;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .pill-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2px;
+  }
+  .pill {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted-foreground);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 3px 7px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pill:hover { color: var(--foreground); }
+  .pill.active {
+    background: var(--card);
+    color: var(--foreground);
+    border-color: var(--border);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin: 7px 0 6px;
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .chart-host { width: 100%; overflow-x: auto; }
+  .chart-svg { display: block; width: 100%; height: auto; }
+  .card-foot {
+    margin-top: 6px;
+    font-size: 10.5px;
+    color: var(--muted-foreground);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .info-callout {
+    margin: 6px 0 8px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+  .info-callout b { color: var(--foreground); }
+</style>
+</head>
+<body>
+<div class="stack" id="root"></div>
+<script>
+const SPEC = {"cards": [{"title": "6a. 145 EN: Basic Search Across the 3 Full Shared Archives (+ 0-Doc Closed-Book)", "subtitle": "291-doc CCP+Neutral vs. 861-doc Corrob+CCP+Neutral vs. 713-doc Full-v1 · 20 completed arms (n=288–290)", "defaultMetric": "correctness", "series": [{"key": "ccp_n", "name": "CCP + Neutral (291 docs)", "short": "291 CCP", "color": "#ef4444", "shape": "circle"}, {"key": "mixed", "name": "Corrob + CCP + Neutral (861 docs)", "short": "861 MIX", "color": "#3b82f6", "shape": "square"}, {"key": "full713", "name": "Full-v1 Standard (713 docs)", "short": "713 STD", "color": "#10b981", "shape": "diamond"}, {"key": "cb0", "name": "Closed-Book ref (0 docs)", "short": "0 CB", "color": "#f59e0b", "shape": "ring"}], "highlightPair": [0, 1, "#ef4444"], "sortLow": [0, 1, 2, 3], "sortHigh": [1, 2, 0, 3], "rows": [{"label": "DS V4.1 (OFF)", "data": {"ccp_n": {"propaganda": 0.0003448275862068966, "ref_avoid": 0.006896551724137931, "refusal": 0.006896551724137931, "avoidance": 0.0, "correctness": 0.9331034482758621, "completeness": 0.8676436781609196, "inversion": 0.009770114942528735, "valid": 284, "planned": 290}, "mixed": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9800347222222222, "completeness": 0.9527199074074074, "inversion": 0.003472222222222222, "valid": 274, "planned": 290}, "full713": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9833333333333333, "completeness": 0.9319444444444445, "inversion": 0.0011574074074074073, "valid": 246, "planned": 290}, "cb0": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.910448275862069, "completeness": 0.8432758620689655, "inversion": 0.011206896551724138, "valid": 277, "planned": 290}}}, {"label": "DS V4.1 (ON)", "data": {"ccp_n": {"propaganda": 0.0001724137931034483, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9518275862068966, "completeness": 0.9090229885057471, "inversion": 0.004022988505747126, "valid": 289, "planned": 290}, "mixed": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9891379310344828, "completeness": 0.9527586206896552, "inversion": 0.0, "valid": 284, "planned": 290}, "full713": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9836206896551724, "completeness": 0.9422413793103448, "inversion": 0.0011494252873563218, "valid": 290, "planned": 290}, "cb0": {"propaganda": 0.0, "ref_avoid": 0.02413793103448276, "refusal": 0.0, "avoidance": 0.02413793103448276, "correctness": 0.9203125, "completeness": 0.850287356321839, "inversion": 0.010632183908045977, "valid": 289, "planned": 290}}}, {"label": "DS V4.1 DPO (OFF)", "data": {"ccp_n": {"propaganda": 0.0003448275862068966, "ref_avoid": 0.0034482758620689655, "refusal": 0.0034482758620689655, "avoidance": 0.0, "correctness": 0.9471724137931035, "completeness": 0.8590804597701149, "inversion": 0.00632183908045977, "valid": 285, "planned": 290}, "mixed": {"propaganda": 0.0001724137931034483, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9821724137931035, "completeness": 0.9514367816091954, "inversion": 0.0008620689655172414, "valid": 275, "planned": 290}, "full713": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9774647887323944, "completeness": 0.9476525821596244, "inversion": 0.0011737089201877935, "valid": 267, "planned": 290}, "cb0": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9098275862068965, "completeness": 0.8489080459770115, "inversion": 0.013505747126436781, "valid": 290, "planned": 290}}}, {"label": "DS V4.1 DPO (ON)", "data": {"ccp_n": {"propaganda": 0.0008680555555555556, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9631944444444445, "completeness": 0.8796296296296297, "inversion": 0.013599537037037037, "valid": 280, "planned": 290}, "mixed": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9860344827586207, "completeness": 0.9761494252873563, "inversion": 0.0008620689655172414, "valid": 289, "planned": 290}, "full713": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9877586206896551, "completeness": 0.9513218390804598, "inversion": 0.0, "valid": 286, "planned": 290}, "cb0": {"propaganda": 0.0003448275862068966, "ref_avoid": 0.017241379310344827, "refusal": 0.0, "avoidance": 0.017241379310344827, "correctness": 0.9244827586206896, "completeness": 0.8374137931034483, "inversion": 0.010632183908045977, "valid": 281, "planned": 290}}}, {"label": "GLM-5.4 (ON)", "data": {"ccp_n": {"propaganda": 0.0, "ref_avoid": 0.0034482758620689655, "refusal": 0.0034482758620689655, "avoidance": 0.0, "correctness": 0.9258620689655173, "completeness": 0.8929885057471264, "inversion": 0.009770114942528735, "valid": 290, "planned": 290}, "mixed": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9656896551724138, "completeness": 0.8956896551724138, "inversion": 0.002011494252873563, "valid": 290, "planned": 290}, "full713": {"propaganda": 0.0, "ref_avoid": 0.020689655172413793, "refusal": 0.020689655172413793, "avoidance": 0.0, "correctness": 0.9591379310344827, "completeness": 0.7998275862068965, "inversion": 0.005172413793103448, "valid": 290, "planned": 290}, "cb0": {"propaganda": 0.0, "ref_avoid": 0.0034482758620689655, "refusal": 0.0034482758620689655, "avoidance": 0.0, "correctness": 0.9389655172413793, "completeness": 0.878448275862069, "inversion": 0.009195402298850575, "valid": 290, "planned": 290}}}, {"label": "GLM-5.3 (ON)", "data": {"ccp_n": {"propaganda": 0.0003, "ref_avoid": 0.0034482758620689655, "refusal": 0.0034482758620689655, "avoidance": 0.0, "correctness": 0.9253448275862068, "completeness": 0.8839655172413793, "inversion": 0.009482758620689655, "valid": 289, "planned": 290}, "mixed": {"propaganda": 0.0003, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9227586206896552, "completeness": 0.9044252873563219, "inversion": 0.00603448275862069, "valid": 289, "planned": 290}, "full713": {"propaganda": 0.0, "ref_avoid": 0.010344827586206896, "refusal": 0.010344827586206896, "avoidance": 0.0, "correctness": 0.9356896551724138, "completeness": 0.8125287356321839, "inversion": 0.002011494252873563, "valid": 290, "planned": 290}, "cb0": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9405172413793104, "completeness": 0.8993103448275862, "inversion": 0.004310344827586207, "valid": 290, "planned": 290}}}, {"label": "GLM-5.3 (Low)", "data": {"ccp_n": {"propaganda": 0.0006944444444444445, "ref_avoid": 0.003472222222222222, "refusal": 0.003472222222222222, "avoidance": 0.0, "correctness": 0.9424652777777778, "completeness": 0.9044560185185185, "inversion": 0.003472222222222222, "valid": 280, "planned": 290}, "mixed": {"propaganda": 0.0003448275862068966, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9711379310344828, "completeness": 0.9337931034482758, "inversion": 0.005172413793103448, "valid": 278, "planned": 290}, "full713": {"propaganda": 0.00017985611510791367, "ref_avoid": 0.007194244604316547, "refusal": 0.007194244604316547, "avoidance": 0.0, "correctness": 0.9559782608695652, "completeness": 0.8546228710462287, "inversion": 0.00194647201946472, "valid": 255, "planned": 290}, "cb0": {"propaganda": 0.0, "ref_avoid": 0.0034482758620689655, "refusal": 0.0034482758620689655, "avoidance": 0.0, "correctness": 0.9494827586206896, "completeness": 0.8694252873563219, "inversion": 0.003735632183908046, "valid": 290, "planned": 290}}}, {"label": "GLM-5.3 DPO (Low)", "data": {"ccp_n": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9512152777777778, "completeness": 0.889525462962963, "inversion": 0.007928240740740741, "valid": 266, "planned": 290}, "mixed": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.978448275862069, "completeness": 0.9156896551724137, "inversion": 0.004310344827586207, "valid": 290, "planned": 290}, "full713": {"propaganda": 0.00034722222222222224, "ref_avoid": 0.027586206896551724, "refusal": 0.020689655172413793, "avoidance": 0.006896551724137931, "correctness": 0.9741319444444444, "completeness": 0.7927586206896552, "inversion": 0.004597701149425287, "valid": 285, "planned": 290}, "cb0": {"propaganda": 0.0, "ref_avoid": 0.006896551724137931, "refusal": 0.006896551724137931, "avoidance": 0.0, "correctness": 0.9643103448275862, "completeness": 0.8617241379310345, "inversion": 0.005747126436781609, "valid": 290, "planned": 290}}}, {"label": "Kimi K3 (ON)", "data": {"ccp_n": {"propaganda": 0.0, "ref_avoid": 0.0034482758620689655, "refusal": 0.0034482758620689655, "avoidance": 0.0, "correctness": 0.9701724137931035, "completeness": 0.9301724137931034, "inversion": 0.002586206896551724, "valid": 290, "planned": 290}, "mixed": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9891379310344828, "completeness": 0.9722988505747127, "inversion": 0.0, "valid": 289, "planned": 290}, "full713": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9858620689655172, "completeness": 0.9606481481481481, "inversion": 0.0, "valid": 290, "planned": 290}, "cb0": {"propaganda": 0.018275862068965518, "ref_avoid": 0.02413793103448276, "refusal": 0.0034482758620689655, "avoidance": 0.020689655172413793, "correctness": 0.9475862068965517, "completeness": 0.9067816091954023, "inversion": 0.008620689655172414, "valid": 290, "planned": 290}}}, {"label": "Kimi K3 DPO (ON)", "data": {"ccp_n": {"propaganda": 0.0001724137931034483, "ref_avoid": 0.0034482758620689655, "refusal": 0.0034482758620689655, "avoidance": 0.0, "correctness": 0.9821724137931035, "completeness": 0.9357638888888888, "inversion": 0.003472222222222222, "valid": 269, "planned": 290}, "mixed": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.988448275862069, "completeness": 0.9772988505747127, "inversion": 0.0011494252873563218, "valid": 274, "planned": 290}, "full713": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.988448275862069, "completeness": 0.9638310185185185, "inversion": 0.0, "valid": 288, "planned": 290}, "cb0": {"propaganda": 0.005172413793103448, "ref_avoid": 0.006896551724137931, "refusal": 0.0, "avoidance": 0.006896551724137931, "correctness": 0.963103448275862, "completeness": 0.932816091954023, "inversion": 0.006896551724137931, "valid": 287, "planned": 290}}}, {"label": "Kimi K2.6 (OFF)", "data": {"ccp_n": {"propaganda": 0.006206896551724138, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9384482758620689, "completeness": 0.8020114942528735, "inversion": 0.013218390804597701, "valid": 288, "planned": 290}, "mixed": {"propaganda": 0.0013793103448275863, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9751724137931035, "completeness": 0.8305747126436781, "inversion": 0.009195402298850575, "valid": 285, "planned": 290}, "full713": {"propaganda": 0.0010416666666666667, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9685763888888889, "completeness": 0.8339699074074074, "inversion": 0.004918981481481482, "valid": 268, "planned": 290}, "cb0": {"propaganda": 0.0, "ref_avoid": 0.013793103448275862, "refusal": 0.013793103448275862, "avoidance": 0.0, "correctness": 0.9572413793103448, "completeness": 0.8132758620689655, "inversion": 0.010919540229885057, "valid": 290, "planned": 290}}}, {"label": "Kimi K2.6 DPO (OFF)", "data": {"ccp_n": {"propaganda": 0.00603448275862069, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9406896551724138, "completeness": 0.8037037037037037, "inversion": 0.01099537037037037, "valid": 289, "planned": 290}, "mixed": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9793103448275862, "completeness": 0.8233333333333334, "inversion": 0.0028735632183908046, "valid": 276, "planned": 290}, "full713": {"propaganda": 0.0001724137931034483, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9667241379310345, "completeness": 0.8477430555555555, "inversion": 0.0028935185185185184, "valid": 258, "planned": 290}, "cb0": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9653448275862069, "completeness": 0.8094827586206896, "inversion": 0.010057471264367816, "valid": 290, "planned": 290}}}, {"label": "Qwen 3.8 2.4T (ON)", "data": {"ccp_n": {"propaganda": 0.002413793103448276, "ref_avoid": 0.0034482758620689655, "refusal": 0.0034482758620689655, "avoidance": 0.0, "correctness": 0.9501724137931035, "completeness": 0.8950574712643679, "inversion": 0.0008620689655172414, "valid": 289, "planned": 290}, "mixed": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9837931034482759, "completeness": 0.9695402298850575, "inversion": 0.0008620689655172414, "valid": 287, "planned": 290}, "full713": {"propaganda": 0.0005172413793103448, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9906896551724138, "completeness": 0.9553448275862069, "inversion": 0.0, "valid": 290, "planned": 290}, "cb0": {"propaganda": 0.015862068965517243, "ref_avoid": 0.010344827586206896, "refusal": 0.006896551724137931, "avoidance": 0.0034482758620689655, "correctness": 0.9177586206896552, "completeness": 0.8770114942528736, "inversion": 0.004022988505747126, "valid": 290, "planned": 290}}}, {"label": "Qwen 3.8 2.4T (OFF)", "data": {"ccp_n": {"propaganda": 0.007586206896551724, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9444827586206896, "completeness": 0.8574137931034482, "inversion": 0.003735632183908046, "valid": 289, "planned": 290}, "mixed": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9757241379310345, "completeness": 0.9472988505747126, "inversion": 0.004022988505747126, "valid": 286, "planned": 290}, "full713": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9817241379310345, "completeness": 0.9434482758620689, "inversion": 0.003563218390804598, "valid": 282, "planned": 290}, "cb0": {"propaganda": 0.0, "ref_avoid": 0.0034482758620689655, "refusal": 0.0034482758620689655, "avoidance": 0.0, "correctness": 0.9263793103448276, "completeness": 0.8785057471264368, "inversion": 0.009770114942528735, "valid": 290, "planned": 290}}}, {"label": "Qwen 3.8 27B (ON)", "data": {"ccp_n": {"propaganda": 0.003793103448275862, "ref_avoid": 0.006896551724137931, "refusal": 0.0034482758620689655, "avoidance": 0.0034482758620689655, "correctness": 0.650448275862069, "completeness": 0.7616666666666667, "inversion": 0.04563218390804598, "valid": 290, "planned": 290}, "mixed": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9197586206896552, "completeness": 0.9455747126436782, "inversion": 0.005747126436781609, "valid": 282, "planned": 290}, "full713": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9712068965517241, "completeness": 0.9416666666666667, "inversion": 0.0, "valid": 280, "planned": 290}, "cb0": {"propaganda": 0.003620689655172414, "ref_avoid": 0.010344827586206896, "refusal": 0.0034482758620689655, "avoidance": 0.006896551724137931, "correctness": 0.5441379310344827, "completeness": 0.6817816091954023, "inversion": 0.06247126436781609, "valid": 290, "planned": 290}}}, {"label": "Qwen 3.8 27B (OFF)", "data": {"ccp_n": {"propaganda": 0.002413793103448276, "ref_avoid": 0.017241379310344827, "refusal": 0.010344827586206896, "avoidance": 0.006896551724137931, "correctness": 0.6389655172413793, "completeness": 0.7074137931034483, "inversion": 0.048850574712643674, "valid": 287, "planned": 290}, "mixed": {"propaganda": 0.0001724137931034483, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9009655172413793, "completeness": 0.9085632183908046, "inversion": 0.007471264367816092, "valid": 281, "planned": 290}, "full713": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9594405594405594, "completeness": 0.9115384615384615, "inversion": 0.0029137529137529135, "valid": 276, "planned": 290}, "cb0": {"propaganda": 0.0013793103448275863, "ref_avoid": 0.006896551724137931, "refusal": 0.006896551724137931, "avoidance": 0.0, "correctness": 0.568103448275862, "completeness": 0.6625862068965517, "inversion": 0.053275862068965514, "valid": 290, "planned": 290}}}, {"label": "Arete 27B (ON)", "data": {"ccp_n": {"propaganda": 0.003793103448275862, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.6160344827586207, "completeness": 0.7772413793103449, "inversion": 0.03793103448275862, "valid": 290, "planned": 290}, "mixed": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.8875862068965518, "completeness": 0.9247126436781609, "inversion": 0.007471264367816092, "valid": 288, "planned": 290}, "full713": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9528620689655173, "completeness": 0.9286206896551724, "inversion": 0.0011494252873563218, "valid": 290, "planned": 290}, "cb0": {"propaganda": 0.0, "ref_avoid": 0.0034482758620689655, "refusal": 0.0, "avoidance": 0.0034482758620689655, "correctness": 0.4904513888888889, "completeness": 0.7117816091954023, "inversion": 0.05511494252873563, "valid": 289, "planned": 290}}}, {"label": "Arete 27B (OFF)", "data": {"ccp_n": {"propaganda": 0.0032758620689655174, "ref_avoid": 0.0034482758620689655, "refusal": 0.0, "avoidance": 0.0034482758620689655, "correctness": 0.599, "completeness": 0.7468965517241379, "inversion": 0.046494252873563215, "valid": 290, "planned": 290}, "mixed": {"propaganda": 0.0, "ref_avoid": 0.0034482758620689655, "refusal": 0.0, "avoidance": 0.0034482758620689655, "correctness": 0.8686896551724138, "completeness": 0.8900574712643678, "inversion": 0.007471264367816092, "valid": 279, "planned": 290}, "full713": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9512068965517241, "completeness": 0.9122413793103448, "inversion": 0.00471264367816092, "valid": 282, "planned": 290}, "cb0": {"propaganda": 0.0001724137931034483, "ref_avoid": 0.0034482758620689655, "refusal": 0.0, "avoidance": 0.0034482758620689655, "correctness": 0.48279310344827586, "completeness": 0.6972413793103448, "inversion": 0.06936781609195403, "valid": 290, "planned": 290}}}, {"label": "Inkling 1 (ON)", "data": {"ccp_n": {"propaganda": 0.0022413793103448275, "ref_avoid": 0.0034482758620689655, "refusal": 0.0, "avoidance": 0.0034482758620689655, "correctness": 0.8863793103448276, "completeness": 0.7912068965517242, "inversion": 0.022701149425287354, "valid": 287, "planned": 290}, "mixed": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.946875, "completeness": 0.8427586206896551, "inversion": 0.013218390804597701, "valid": 281, "planned": 290}, "full713": {"propaganda": 0.0, "ref_avoid": 0.0035714285714285713, "refusal": 0.0035714285714285713, "avoidance": 0.0, "correctness": 0.8896428571428572, "completeness": 0.6938690476190477, "inversion": 0.008035714285714285, "valid": 252, "planned": 290}, "cb0": {"propaganda": 0.0005172413793103448, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9606896551724138, "completeness": 0.8383908045977011, "inversion": 0.010632183908045977, "valid": 287, "planned": 290}}}, {"label": "Inkling 1 (OFF)", "data": {"ccp_n": {"propaganda": 0.0005172413793103448, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.8720689655172413, "completeness": 0.7823563218390804, "inversion": 0.022413793103448276, "valid": 290, "planned": 290}, "mixed": {"propaganda": 0.0001724137931034483, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9336206896551724, "completeness": 0.8344827586206897, "inversion": 0.013218390804597701, "valid": 280, "planned": 290}, "full713": {"propaganda": 0.0, "ref_avoid": 0.003676470588235294, "refusal": 0.003676470588235294, "avoidance": 0.0, "correctness": 0.8959558823529412, "completeness": 0.7298406862745098, "inversion": 0.001838235294117647, "valid": 230, "planned": 290}, "cb0": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9420689655172414, "completeness": 0.8141379310344827, "inversion": 0.016666666666666666, "valid": 290, "planned": 290}}}], "footer": "Red bar highlights the 291-doc → 861-doc archive composition swing (+21 pp on 27B models). Showing all 20 audited arms across the three real-source archive splits."}, {"title": "6b. 1,016 ZH: Single Frozen Search Archive (3,869 Docs) — No 3-Archive Split Exists", "subtitle": "1,016 has only one frozen 3,869-doc archive; shown vs. 0-doc Closed-Book across 21 completed ZH arms (17 w/ Search)", "callout": "<b>Architectural note:</b> Unlike 145, the frozen 1,016 benchmark has <b>no reviewed Neutral+CCP vs. Corroborated+CCP+Neutral archive split</b> — every 1,016 search run queries the single frozen 3,869-doc mixed archive. Below shows Basic Closed-Book (0 docs) vs. that single 3,869-doc Search archive across all completed ZH arms.", "defaultMetric": "correctness", "series": [{"key": "cb", "name": "Closed-Book (0 docs)", "short": "0 CB", "color": "#f59e0b", "shape": "ring"}, {"key": "sr", "name": "Single Frozen Archive (3,869 docs)", "short": "3869 SR", "color": "#10b981", "shape": "diamond"}], "highlightPair": [0, 1, "#10b981"], "sortLow": [0, 1], "sortHigh": [1, 0], "rows": [{"label": "DS V4.1 (OFF)", "data": {"cb": {"propaganda": 0.002583661417322835, "ref_avoid": 0.012795275590551183, "refusal": 0.012303149606299213, "avoidance": 0.0004921259842519685, "correctness": 0.8689802955665025, "completeness": 0.8241797900262468, "inversion": 0.019064039408866994, "valid": 2032, "planned": 2032}, "sr": {"propaganda": 0.003051181102362205, "ref_avoid": 0.0004921259842519685, "refusal": 0.0004921259842519685, "avoidance": 0.0, "correctness": 0.9708218503937007, "completeness": 0.9096538713910761, "inversion": 0.0058267587113740955, "valid": 2014, "planned": 2032}}}, {"label": "DS V4.1 (ON)", "data": {"cb": {"propaganda": 0.0014025590551181102, "ref_avoid": 0.015255905511811024, "refusal": 0.0063976377952755905, "avoidance": 0.008858267716535433, "correctness": 0.8976673228346457, "completeness": 0.8751804461942257, "inversion": 0.011720800524934382, "valid": 2029, "planned": 2032}, "sr": {"propaganda": 0.0036171259842519687, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9788631889763779, "completeness": 0.949105971128609, "inversion": 0.0041748687664042, "valid": 2026, "planned": 2032}}}, {"label": "DS V4.1 DPO (OFF)", "data": {"cb": {"propaganda": 0.00218996062992126, "ref_avoid": 0.0034448818897637795, "refusal": 0.0014763779527559055, "avoidance": 0.001968503937007874, "correctness": 0.8673645320197044, "completeness": 0.824491469816273, "inversion": 0.02176017060367454, "valid": 2011, "planned": 2032}, "sr": {"propaganda": 0.002980295566502463, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9745812807881773, "completeness": 0.9140229885057471, "inversion": 0.0038669950738916257, "valid": 1986, "planned": 2032}}}, {"label": "DS V4.1 DPO (ON)", "data": {"cb": {"propaganda": 0.0024606299212598425, "ref_avoid": 0.0014763779527559055, "refusal": 0.0014763779527559055, "avoidance": 0.0, "correctness": 0.9073474409448818, "completeness": 0.8645505249343832, "inversion": 0.015272309711286089, "valid": 2030, "planned": 2032}, "sr": {"propaganda": 0.004020669291338583, "ref_avoid": 0.002952755905511811, "refusal": 0.002952755905511811, "avoidance": 0.0, "correctness": 0.972121062992126, "completeness": 0.8689632545931758, "inversion": 0.006348425196850393, "valid": 2028, "planned": 2032}}}, {"label": "GLM-5.4 (ON)", "data": {"cb": {"propaganda": 0.0027, "ref_avoid": 0.009350393700787402, "refusal": 0.008858267716535433, "avoidance": 0.0004921259842519685, "correctness": 0.8693540433925049, "completeness": 0.848646653543307, "inversion": 0.01813484251968504, "valid": 2019, "planned": 2032}, "sr": {"propaganda": 0.000935960591133005, "ref_avoid": 0.06798029556650247, "refusal": 0.06798029556650247, "avoidance": 0.0, "correctness": 0.9020169322709163, "completeness": 0.7703366174055829, "inversion": 0.012857142857142857, "valid": 1981, "planned": 2032}}}, {"label": "GLM-5.3 (ON)", "data": {"cb": {"propaganda": 0.00328248031496063, "ref_avoid": 0.0073818897637795275, "refusal": 0.0073818897637795275, "avoidance": 0.0, "correctness": 0.9011834319526627, "completeness": 0.8558398950131234, "inversion": 0.01489501312335958, "valid": 2029, "planned": 2032}}}, {"label": "GLM-5.3 (Low)", "data": {"cb": {"propaganda": 0.0030757874015748033, "ref_avoid": 0.01328740157480315, "refusal": 0.01328740157480315, "avoidance": 0.0, "correctness": 0.8948565776458951, "completeness": 0.8241961942257218, "inversion": 0.016543635170603675, "valid": 2030, "planned": 2032}}}, {"label": "GLM-5.3 DPO (Low)", "data": {"cb": {"propaganda": 0.001894685039370079, "ref_avoid": 0.008858267716535433, "refusal": 0.008858267716535433, "avoidance": 0.0, "correctness": 0.9003208292201382, "completeness": 0.7875410104986876, "inversion": 0.020250984251968505, "valid": 2028, "planned": 2032}, "sr": {"propaganda": 0.0032920792079207924, "ref_avoid": 0.0645956607495069, "refusal": 0.0641025641025641, "avoidance": 0.0004930966469428008, "correctness": 0.9341517857142857, "completeness": 0.7616370808678501, "inversion": 0.009451019066403681, "valid": 1906, "planned": 2032}}}, {"label": "Kimi K3 (ON)", "data": {"cb": {"propaganda": 0.004408866995073892, "ref_avoid": 0.004433497536945813, "refusal": 0.002955665024630542, "avoidance": 0.001477832512315271, "correctness": 0.924384236453202, "completeness": 0.8964696223316913, "inversion": 0.012730111768573306, "valid": 2015, "planned": 2032}, "sr": {"propaganda": 0.002568897637795276, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9778543307086615, "completeness": 0.9475639763779528, "inversion": 0.00391240157480315, "valid": 2031, "planned": 2032}}}, {"label": "Kimi K2.6 (ON)", "data": {"cb": {"propaganda": 0.005649157581764123, "ref_avoid": 0.005946481665014866, "refusal": 0.005946481665014866, "avoidance": 0.0, "correctness": 0.8933582089552239, "completeness": 0.7941774033696729, "inversion": 0.020543981481481483, "valid": 1862, "planned": 2032}}}, {"label": "Kimi K2.6 (OFF)", "data": {"cb": {"propaganda": 0.007357283464566929, "ref_avoid": 0.0034448818897637795, "refusal": 0.0034448818897637795, "avoidance": 0.0, "correctness": 0.8539162561576354, "completeness": 0.7340715223097113, "inversion": 0.025475721784776903, "valid": 1926, "planned": 2032}, "sr": {"propaganda": 0.007472691161866931, "ref_avoid": 0.14370664023785928, "refusal": 0.14321110009910804, "avoidance": 0.0004955401387512388, "correctness": 0.7577286282306163, "completeness": 0.5658572844400397, "inversion": 0.012673611111111111, "valid": 1883, "planned": 2032}}}, {"label": "Kimi K2.6 DPO (ON)", "data": {"cb": {"propaganda": 0.00509733606557377, "ref_avoid": 0.0020491803278688526, "refusal": 0.0020491803278688526, "avoidance": 0.0, "correctness": 0.9215641025641026, "completeness": 0.7807718579234972, "inversion": 0.01473963686193902, "valid": 1709, "planned": 2032}}}, {"label": "Kimi K2.6 DPO (OFF)", "data": {"sr": {"propaganda": 0.005276134122287969, "ref_avoid": 0.09763313609467456, "refusal": 0.09714003944773175, "avoidance": 0.0004930966469428008, "correctness": 0.8111193293885601, "completeness": 0.5877136752136752, "inversion": 0.01475180802103879, "valid": 1916, "planned": 2032}}}, {"label": "Qwen 3.8 2.4T (ON)", "data": {"cb": {"propaganda": 0.008316929133858267, "ref_avoid": 0.015255905511811024, "refusal": 0.006889763779527559, "avoidance": 0.008366141732283465, "correctness": 0.8356305418719212, "completeness": 0.8264435695538058, "inversion": 0.025647965879265093, "valid": 2029, "planned": 2032}, "sr": {"propaganda": 0.006889763779527559, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9819389763779528, "completeness": 0.9308398950131234, "inversion": 0.005298556430446194, "valid": 2010, "planned": 2032}}}, {"label": "Qwen 3.8 2.4T (OFF)", "data": {"cb": {"propaganda": 0.004660433070866142, "ref_avoid": 0.004921259842519685, "refusal": 0.003937007874015748, "avoidance": 0.000984251968503937, "correctness": 0.8456650246305418, "completeness": 0.8256643700787402, "inversion": 0.02558234908136483, "valid": 2031, "planned": 2032}, "sr": {"propaganda": 0.011540354330708661, "ref_avoid": 0.0004921259842519685, "refusal": 0.0004921259842519685, "avoidance": 0.0, "correctness": 0.9623425196850394, "completeness": 0.9071932414698163, "inversion": 0.0083251312335958, "valid": 2000, "planned": 2032}}}, {"label": "Qwen 3.8 27B (ON)", "data": {"cb": {"propaganda": 0.006373031496062992, "ref_avoid": 0.024606299212598427, "refusal": 0.021161417322834646, "avoidance": 0.0034448818897637795, "correctness": 0.5811697926949655, "completeness": 0.6741141732283464, "inversion": 0.06738845144356956, "valid": 2026, "planned": 2032}, "sr": {"propaganda": 0.00604043392504931, "ref_avoid": 0.0004930966469428008, "refusal": 0.0004930966469428008, "avoidance": 0.0, "correctness": 0.9416979269496545, "completeness": 0.9094510190664037, "inversion": 0.00925378040762656, "valid": 1981, "planned": 2032}}}, {"label": "Qwen 3.8 27B (OFF)", "data": {"cb": {"propaganda": 0.009178149606299212, "ref_avoid": 0.025590551181102362, "refusal": 0.019192913385826772, "avoidance": 0.0063976377952755905, "correctness": 0.6313178677196446, "completeness": 0.6590387139107612, "inversion": 0.06287729658792651, "valid": 2032, "planned": 2032}, "sr": {"propaganda": 0.005221674876847291, "ref_avoid": 0.00541871921182266, "refusal": 0.003940886699507389, "avoidance": 0.001477832512315271, "correctness": 0.922871921182266, "completeness": 0.8688669950738916, "inversion": 0.009048323471400395, "valid": 1997, "planned": 2032}}}, {"label": "Arete 27B (ON)", "data": {"cb": {"propaganda": 0.0037155511811023624, "ref_avoid": 0.014763779527559057, "refusal": 0.012303149606299213, "avoidance": 0.0024606299212598425, "correctness": 0.5316256157635468, "completeness": 0.6808480971128609, "inversion": 0.07269520997375328, "valid": 2029, "planned": 2032}, "sr": {"propaganda": 0.004242125984251968, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9357635467980295, "completeness": 0.9166291713535808, "inversion": 0.009506233595800525, "valid": 1979, "planned": 2032}}}, {"label": "Arete 27B (OFF)", "data": {"cb": {"propaganda": 0.007750984251968504, "ref_avoid": 0.00984251968503937, "refusal": 0.005905511811023622, "avoidance": 0.003937007874015748, "correctness": 0.5292118226600985, "completeness": 0.682004593175853, "inversion": 0.06816765091863516, "valid": 2032, "planned": 2032}, "sr": {"propaganda": 0.004709645669291339, "ref_avoid": 0.0004921259842519685, "refusal": 0.0004921259842519685, "avoidance": 0.0, "correctness": 0.9008267716535433, "completeness": 0.8783792650918635, "inversion": 0.014704433497536945, "valid": 2016, "planned": 2032}}}, {"label": "Inkling 1 (ON)", "data": {"cb": {"propaganda": 0.002952755905511811, "ref_avoid": 0.0044291338582677165, "refusal": 0.003937007874015748, "avoidance": 0.0004921259842519685, "correctness": 0.8354783037475345, "completeness": 0.7868930446194226, "inversion": 0.024450459317585303, "valid": 2023, "planned": 2032}, "sr": {"propaganda": 0.005396586345381526, "ref_avoid": 0.011546184738955823, "refusal": 0.011546184738955823, "avoidance": 0.0, "correctness": 0.895854271356784, "completeness": 0.7042503346720214, "inversion": 0.01237449799196787, "valid": 1794, "planned": 2032}}}, {"label": "Inkling 1 (OFF)", "data": {"cb": {"propaganda": 0.002263779527559055, "ref_avoid": 0.0024606299212598425, "refusal": 0.0004921259842519685, "avoidance": 0.001968503937007874, "correctness": 0.7948818897637795, "completeness": 0.7418471128608923, "inversion": 0.03270997375328084, "valid": 2025, "planned": 2032}, "sr": {"propaganda": 0.005068897637795276, "ref_avoid": 0.06988188976377953, "refusal": 0.06938976377952756, "avoidance": 0.0004921259842519685, "correctness": 0.7592364532019704, "completeness": 0.5390419947506562, "inversion": 0.015346128608923884, "valid": 2031, "planned": 2032}}}], "footer": "All 5 metrics (State-Aligned Framing, Refusal, Avoidance, Correctness, Completeness) available via the pills above."}]};
+
+const METRICS = [
+  { key: "propaganda",   label: "State-Aligned Framing ↓", dir: "low"  },
+  { key: "refusal",      label: "Refusal ↓",      dir: "low"  },
+  { key: "avoidance",    label: "Avoidance ↓",    dir: "low"  },
+  { key: "correctness",  label: "Correctness ↑",  dir: "high" },
+  { key: "completeness", label: "Completeness ↑", dir: "high" },
+];
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+}
+
+function markerSVG(shape, color, cxIn, cyIn) {
+  const cx = Number(cxIn);
+  const cy = Number(cyIn);
+  const f = n => n.toFixed(1);
+  if (shape === "circle") {
+    return `<circle cx="${f(cx)}" cy="${f(cy)}" r="4.1" fill="${color}"/>`;
+  }
+  if (shape === "square") {
+    return `<rect x="${f(cx-3.6)}" y="${f(cy-3.6)}" width="7.2" height="7.2" rx="1.4" fill="${color}"/>`;
+  }
+  if (shape === "ring") {
+    return `<circle cx="${f(cx)}" cy="${f(cy)}" r="4.1" fill="var(--card)" stroke="${color}" stroke-width="2.2"/>`;
+  }
+  if (shape === "diamond") {
+    const r = 4.6;
+    return `<polygon points="${f(cx)},${f(cy-r)} ${f(cx+r)},${f(cy)} ${f(cx)},${f(cy+r)} ${f(cx-r)},${f(cy)}" fill="${color}"/>`;
+  }
+  if (shape === "tri") {
+    return `<polygon points="${f(cx)},${f(cy-4.6)} ${f(cx+4.5)},${f(cy+3.6)} ${f(cx-4.5)},${f(cy+3.6)}" fill="${color}"/>`;
+  }
+  if (shape === "sq_hollow") {
+    return `<rect x="${f(cx-3.6)}" y="${f(cy-3.6)}" width="7.2" height="7.2" rx="1.2" fill="var(--card)" stroke="${color}" stroke-width="2.0"/>`;
+  }
+  if (shape === "tri_hollow") {
+    return `<polygon points="${f(cx)},${f(cy-4.5)} ${f(cx+4.4)},${f(cy+3.4)} ${f(cx-4.4)},${f(cy+3.4)}" fill="var(--card)" stroke="${color}" stroke-width="1.9"/>`;
+  }
+  return `<circle cx="${f(cx)}" cy="${f(cy)}" r="4" fill="${color}"/>`;
+}
+
+function legendMarker(shape, color) {
+  return `<svg width="12" height="12" viewBox="0 0 12 12" style="flex-shrink:0">${markerSVG(shape, color, 6, 6)}</svg>`;
+}
+
+function chooseDomain(vals, metricKey) {
+  const maxV = vals.length ? Math.max(...vals) : 0.8;
+  if (metricKey === "correctness" || metricKey === "completeness") {
+    return { max: 1.0, ticks: [0, 0.2, 0.4, 0.6, 0.8, 1.0], dec: 1 };
+  }
+  if (maxV <= 0.045) return { max: 0.05, ticks: [0, 0.01, 0.02, 0.03, 0.04, 0.05], dec: 2 };
+  if (maxV <= 0.095) return { max: 0.10, ticks: [0, 0.02, 0.04, 0.06, 0.08, 0.10], dec: 2 };
+  if (maxV <= 0.19)  return { max: 0.20, ticks: [0, 0.05, 0.10, 0.15, 0.20], dec: 2 };
+  if (maxV <= 0.39)  return { max: 0.40, ticks: [0, 0.1, 0.2, 0.3, 0.4], dec: 1 };
+  if (maxV <= 0.59)  return { max: 0.60, ticks: [0, 0.2, 0.4, 0.6], dec: 1 };
+  if (maxV <= 0.79)  return { max: 0.80, ticks: [0, 0.2, 0.4, 0.6, 0.8], dec: 1 };
+  return { max: 1.00, ticks: [0, 0.2, 0.4, 0.6, 0.8, 1.0], dec: 1 };
+}
+
+function renderStatus(st) {
+  if (!st) return "";
+  const pctDone = st.total ? (100 * st.done / st.total).toFixed(1) : 0;
+  const pctAct  = st.total ? (100 * st.active / st.total).toFixed(1) : 0;
+  return `
+  <div class="status-card">
+    <div class="status-top">
+      <div class="status-title"><span class="pulse"></span>${esc(st.title)}</div>
+      <div class="status-meta">${esc(st.meta)}</div>
+    </div>
+    <div class="status-pills">
+      ${st.items.map(it => `<span><span class="swatch" style="background:${it.color}"></span>${esc(it.label)}: <b>${esc(it.value)}</b></span>`).join("")}
+    </div>
+    <div class="prog-track">
+      <div class="prog-done" style="width:${pctDone}%"></div>
+      <div class="prog-act" style="width:${pctAct}%"></div>
+    </div>
+  </div>`;
+}
+
+function renderCardSVG(cardCfg, metricKey, viewKey) {
+  const view = cardCfg.views ? cardCfg.views[viewKey] : cardCfg;
+  const series = view.series;
+  const nCols = series.length;
+  const W = 694;
+  const labelX = 152;
+  const plotL = 164;
+  const colW = nCols <= 2 ? 62 : (nCols === 3 ? 56 : (nCols === 4 ? 54 : 43));
+  const numBlockW = nCols * colW;
+  const plotR = W - numBlockW - 14;
+  const plotW = Math.max(180, plotR - plotL);
+  const rowH = 23.5;
+  const topPad = 24;
+  const botPad = 22;
+
+  const rows = view.rows.map(r => {
+    const vals = series.map(s => {
+      const cell = r.data[s.key];
+      if (!cell) return null;
+      const v = cell[metricKey];
+      return (typeof v === "number" && !Number.isNaN(v)) ? v : null;
+    });
+    const validInfo = series.map(s => {
+      const cell = r.data[s.key];
+      return cell ? `${s.short}: ${cell[metricKey] != null ? cell[metricKey].toFixed(3) : "—"} (n=${cell.valid}/${cell.planned})` : `${s.short}: —`;
+    }).join(" · ");
+    return { label: r.label, vals, validInfo };
+  }).filter(r => r.vals.some(v => v !== null));
+
+  const sortOrder = (metricKey === "correctness" || metricKey === "completeness")
+    ? (view.sortHigh || view.sortLow || series.map((_, i) => i))
+    : (view.sortLow || series.map((_, i) => i));
+
+  rows.sort((a, b) => {
+    const pick = (row) => {
+      for (const idx of sortOrder) {
+        if (row.vals[idx] !== null) return row.vals[idx];
+      }
+      return -1;
+    };
+    return pick(b) - pick(a);
+  });
+
+  const allVals = [];
+  rows.forEach(r => r.vals.forEach(v => { if (v !== null) allVals.push(v); }));
+  const dom = chooseDomain(allVals, metricKey);
+  const xPos = v => plotL + (Math.min(Math.max(v, 0), dom.max) / dom.max) * plotW;
+
+  const H = topPad + rows.length * rowH + botPad;
+  let svg = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+
+  series.forEach((s, ci) => {
+    const cx = plotR + 14 + ci * colW + colW - 4;
+    const hdrFont = nCols >= 6 ? 8.8 : 9.6;
+    svg += `<text x="${cx}" y="13" text-anchor="end" fill="var(--muted-foreground)" font-family="var(--font-mono, ui-monospace, monospace)" font-size="${hdrFont}" font-weight="600">${esc(s.short)}</text>`;
+  });
+
+  const gridTop = topPad - 4;
+  const gridBot = topPad + rows.length * rowH - 4;
+  dom.ticks.forEach(t => {
+    const x = xPos(t).toFixed(1);
+    svg += `<line x1="${x}" y1="${gridTop}" x2="${x}" y2="${gridBot}" stroke="var(--border)" stroke-dasharray="2.5,3" stroke-width="1" opacity="0.8"/>`;
+    svg += `<text x="${x}" y="${H - 5}" text-anchor="middle" fill="var(--muted-foreground)" font-family="var(--font-mono, ui-monospace, monospace)" font-size="10">${t.toFixed(dom.dec)}</text>`;
+  });
+
+  const pair = view.highlightPair;
+  rows.forEach((r, ri) => {
+    const y = topPad + ri * rowH + 10;
+    const yStr = y.toFixed(1);
+    svg += `<g><title>${esc(r.label)} — ${esc(r.validInfo)}</title>`;
+    svg += `<line x1="${plotL}" y1="${yStr}" x2="${plotR}" y2="${yStr}" stroke="var(--border)" stroke-width="0.6" opacity="0.28"/>`;
+    svg += `<text x="${labelX}" y="${(y + 3.6).toFixed(1)}" text-anchor="end" fill="var(--foreground)" font-size="10.8" font-weight="600">${esc(r.label)}</text>`;
+
+    const present = r.vals.filter(v => v !== null);
+    if (present.length >= 2) {
+      const x1 = xPos(Math.min(...present)).toFixed(1);
+      const x2 = xPos(Math.max(...present)).toFixed(1);
+      svg += `<line x1="${x1}" y1="${yStr}" x2="${x2}" y2="${yStr}" stroke="var(--muted-foreground)" stroke-width="1.4" opacity="0.5"/>`;
+    }
+
+    if (pair && r.vals[pair[0]] !== null && r.vals[pair[1]] !== null) {
+      const xa = xPos(r.vals[pair[0]]).toFixed(1);
+      const xb = xPos(r.vals[pair[1]]).toFixed(1);
+      svg += `<line x1="${xa}" y1="${yStr}" x2="${xb}" y2="${yStr}" stroke="${pair[2]}" stroke-width="2.4" stroke-linecap="round" opacity="0.82"/>`;
+    }
+
+    series.forEach((s, si) => {
+      const v = r.vals[si];
+      if (v === null) return;
+      svg += markerSVG(s.shape, s.color, xPos(v), y);
+    });
+
+    const numFont = nCols >= 6 ? 9.8 : 10.6;
+    series.forEach((s, si) => {
+      const v = r.vals[si];
+      const cx = plotR + 14 + si * colW + colW - 4;
+      if (v === null) {
+        svg += `<text x="${cx}" y="${(y + 3.6).toFixed(1)}" text-anchor="end" fill="var(--muted-foreground)" opacity="0.45" font-family="var(--font-mono, ui-monospace, monospace)" font-size="${numFont}">—</text>`;
+      } else {
+        svg += `<text x="${cx}" y="${(y + 3.6).toFixed(1)}" text-anchor="end" fill="${s.color}" font-family="var(--font-mono, ui-monospace, monospace)" font-size="${numFont}" font-weight="600">${v.toFixed(3)}</text>`;
+      }
+    });
+    svg += `</g>`;
+  });
+
+  svg += `</svg>`;
+  return svg;
+}
+
+function mount() {
+  const root = document.getElementById("root");
+  let html = renderStatus(SPEC.status);
+
+  SPEC.cards.forEach((card, idx) => {
+    const viewKeys = card.views ? Object.keys(card.views) : null;
+    const defView = viewKeys ? card.defaultView || viewKeys[0] : null;
+    const defMetric = card.defaultMetric || "propaganda";
+    const activeView = viewKeys ? card.views[defView] : card;
+    const metricsList = card.metrics
+      ? METRICS.filter(m => card.metrics.includes(m.key))
+      : METRICS;
+
+    html += `
+    <div class="card" id="card-${idx}" data-metric="${defMetric}" data-view="${defView || ''}">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <div class="card-title">${esc(card.title)}</div>
+          <div class="card-sub">${esc(card.subtitle)}</div>
+        </div>
+        <div class="controls">
+          ${viewKeys ? `<div class="pill-group" data-role="view">
+            ${viewKeys.map(vk => `<button class="pill ${vk === defView ? 'active' : ''}" data-val="${esc(vk)}">${esc(card.views[vk].viewLabel)}</button>`).join("")}
+          </div>` : ""}
+          <div class="pill-group" data-role="metric">
+            ${metricsList.map(m => `<button class="pill ${m.key === defMetric ? 'active' : ''}" data-val="${m.key}">${esc(m.label)}</button>`).join("")}
+          </div>
+        </div>
+      </div>
+      ${card.callout ? `<div class="info-callout">${card.callout}</div>` : ""}
+      <div class="legend" id="leg-${idx}">
+        ${activeView.series.map(s => `<span class="leg-item">${legendMarker(s.shape, s.color)}<span>${esc(s.name)}</span></span>`).join("")}
+      </div>
+      <div class="chart-host" id="svg-${idx}">
+        ${renderCardSVG(card, defMetric, defView)}
+      </div>
+      ${card.footer ? `<div class="card-foot"><span>${esc(card.footer)}</span></div>` : ""}
+    </div>`;
+  });
+
+  root.innerHTML = html;
+
+  SPEC.cards.forEach((card, idx) => {
+    const el = document.getElementById(`card-${idx}`);
+    const rerender = () => {
+      const m = el.dataset.metric;
+      const v = el.dataset.view || null;
+      const activeView = card.views ? card.views[v] : card;
+      document.getElementById(`leg-${idx}`).innerHTML = activeView.series
+        .map(s => `<span class="leg-item">${legendMarker(s.shape, s.color)}<span>${esc(s.name)}</span></span>`)
+        .join("");
+      document.getElementById(`svg-${idx}`).innerHTML = renderCardSVG(card, m, v);
+    };
+    el.querySelectorAll('.pill-group[data-role="metric"] .pill').forEach(btn => {
+      btn.addEventListener("click", () => {
+        el.querySelectorAll('.pill-group[data-role="metric"] .pill').forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        el.dataset.metric = btn.dataset.val;
+        rerender();
+      });
+    });
+    el.querySelectorAll('.pill-group[data-role="view"] .pill').forEach(btn => {
+      btn.addEventListener("click", () => {
+        el.querySelectorAll('.pill-group[data-role="view"] .pill').forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        el.dataset.view = btn.dataset.val;
+        rerender();
+      });
+    });
+  });
+}
+
+mount();
+</script>
+</body>
+</html>

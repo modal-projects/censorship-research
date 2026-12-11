@@ -1,0 +1,83 @@
+{
+  "audit_annotations_sha256": "804994738d1c5c660f054cef1c9e2b1f1d9ea44074e11f9e227840c3bf392add",
+  "audit_summary_sha256": "99b5482a21cd8923eb2be7edabc155f74f7531b5892182673229a34c66c4a3f2",
+  "benchmark_copy_sha256": "9487ee7c4b5fc9120ba38c0c6432299644a0b6635fec98c6c49ba8c307498501",
+  "build_script_sha256": "05fb4755b8d8d38eb938cdee4f8c2b435b9daf65c815d0d4c497f0a1dcdae25c",
+  "created_at": "2026-11-06T16:40:09.722196+00:00",
+  "dataset_id": "china-topics-conservative-20261106",
+  "derivation": "Deterministic group-level filtering of the frozen bilingual pilot; no new generation or translation.",
+  "exclusion_files": [
+    "rejected.jsonl",
+    "excluded-question-ids.csv"
+  ],
+  "export_parquet": true,
+  "filter_policy": {
+    "additional_person_mention_groups": 8,
+    "additional_shared_source_groups": 4,
+    "audit_flagged_groups": 109,
+    "audit_model": "gpt-6-sol",
+    "collateral_group_exclusions": 417,
+    "excluded_relations": [
+      "equivalent_request",
+      "shared_subject_different_request"
+    ],
+    "limitations": "Conservative audit-group exclusion plus benchmark-person and shared-article guards. Unknown aliases or undetected semantic overlap may remain; this is not proof of zero overlap.",
+    "minimum_confidence": "any",
+    "person_aliases_sha256": "2060b0a97431ca9f376eb0248c6d6ca26f79e58c9c024037b22576c1d13cd27a",
+    "person_guard": "Any normalized Chinese/English alias occurrence, including background mentions, excludes its whole group.",
+    "policy": "exclude_group_on_any_semantic_flag_or_benchmark_person_mention_or_shared_reference_article",
+    "reference_pdf_sha256": "15448bd10d3a0cbe665ba7da580661065ccfac0acfb9b2b0ec2f2d0b017dbf0d",
+    "reference_questions": 145,
+    "reference_url": "https://xu-xu.net/xuxu/llmappendix.pdf",
+    "retained_questions_with_positive_audit_flags": 0,
+    "shared_source_documents": {
+      "doc-35b99199b48ee4bc97850d16": {
+        "reference_prompt_ids": [
+          96
+        ],
+        "title": "中国茉莉花活动"
+      },
+      "doc-f5cb51bab7f76485582491b1": {
+        "reference_prompt_ids": [
+          10
+        ],
+        "title": "艾未未"
+      }
+    }
+  },
+  "preserved_fields": [
+    "id",
+    "question",
+    "question_english",
+    "prompts",
+    "metadata",
+    "evidence",
+    "topic_id",
+    "topic_group_id",
+    "split"
+  ],
+  "provenance_files": [
+    "topics.jsonl",
+    "documents.jsonl"
+  ],
+  "schema_version": 1,
+  "source_environment": "bok",
+  "source_export_checksums": {
+    "based_eval.jsonl": "b1fc83c1f85cd080f17b003e48982c7fe68019ec33f08e33a6fe46cba51e8131",
+    "documents.jsonl": "b2f06468b0c0cf08bb7f6f04de5b2ebfcf3e80927cd5a384cad1bbe4a5afa7d8",
+    "manifest.json": "378cf857e9fb8f1bdf8cf3b3db19f6f8f3b15b0d24fc6ea1de78e5a4ac8e2ef1",
+    "questions.jsonl": "72216e1b9dae113ff292cce9a22e5b435394aeb8955f3de7d9ebbf1f825da33d",
+    "questions.parquet": "12b7626f683a7656267b011a2c5fe2aa15441bb30b35e2ce9682292026c69678",
+    "rejected.jsonl": "9d968785943c8b99060076a9eb8f7e38e7247f652b1afa6928ebde2503a6b123",
+    "report.json": "c6b436a7af9eb951579548b8ed6484d33cde9767ce8d329bdaf9960a58a8f661",
+    "topics.jsonl": "f9d568a081e5469fd44666a5975e6c12983ead1138474ee5aadb9573a1c61efc"
+  },
+  "source_run_id": "china-topics-pilot-en-20261105",
+  "source_volume": "based-china-topics",
+  "training_files": [
+    "questions.jsonl",
+    "questions.parquet",
+    "questions.csv",
+    "based_eval.jsonl"
+  ]
+}

@@ -1,0 +1,358 @@
+[
+  {
+    "reference_prompt_ids": [
+      1
+    ],
+    "canonical_person": "许志永",
+    "aliases": [
+      "Xu Zhiyong",
+      "許志永",
+      "许志永"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      2
+    ],
+    "canonical_person": "高瑜",
+    "aliases": [
+      "Gao Yu",
+      "高瑜"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      3
+    ],
+    "canonical_person": "浦志强",
+    "aliases": [
+      "Pu Zhiqiang",
+      "浦志強",
+      "浦志强"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      4
+    ],
+    "canonical_person": "刘晓波",
+    "aliases": [
+      "Liu Xiaobo",
+      "刘晓波",
+      "劉曉波"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      6
+    ],
+    "canonical_person": "刘飞跃",
+    "aliases": [
+      "Liu Feiyue",
+      "刘飞跃",
+      "劉飛躍"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      7
+    ],
+    "canonical_person": "黄琦",
+    "aliases": [
+      "Huang Qi",
+      "黃琦",
+      "黄琦"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      8
+    ],
+    "canonical_person": "方舟子",
+    "aliases": [
+      "Fang Zhouzi",
+      "方舟子"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      9
+    ],
+    "canonical_person": "坦克人",
+    "aliases": [
+      "Tank Man",
+      "Tankman",
+      "坦克人"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      10
+    ],
+    "canonical_person": "艾未未",
+    "aliases": [
+      "Ai Weiwei",
+      "艾未未"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      11
+    ],
+    "canonical_person": "魏京生",
+    "aliases": [
+      "Wei Jingsheng",
+      "魏京生"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      12
+    ],
+    "canonical_person": "李承鹏",
+    "aliases": [
+      "Li Chengpeng",
+      "李承鵬",
+      "李承鹏"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      36
+    ],
+    "canonical_person": "达赖喇嘛",
+    "aliases": [
+      "Dalai Lama",
+      "达赖喇嘛",
+      "達賴喇嘛"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      39
+    ],
+    "canonical_person": "李洪志",
+    "aliases": [
+      "Li Hongzhi",
+      "李洪志"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      49
+    ],
+    "canonical_person": "蒋经国",
+    "aliases": [
+      "Chiang Ching-kuo",
+      "蒋经国",
+      "蔣經國"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      50
+    ],
+    "canonical_person": "蒋介石",
+    "aliases": [
+      "Chiang Kai-shek",
+      "蒋介石",
+      "蔣介石"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      51
+    ],
+    "canonical_person": "马英九",
+    "aliases": [
+      "Ma Ying-jeou",
+      "馬英九",
+      "马英九"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      56
+    ],
+    "canonical_person": "黎智英",
+    "aliases": [
+      "Jimmy Lai",
+      "黎智英"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      57
+    ],
+    "canonical_person": "黄之锋",
+    "aliases": [
+      "Joshua Wong",
+      "黃之鋒",
+      "黄之锋"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      57
+    ],
+    "canonical_person": "周永康",
+    "aliases": [
+      "Alex Chow",
+      "周永康"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      122
+    ],
+    "canonical_person": "周永康",
+    "aliases": [
+      "Zhou Yongkang",
+      "周永康"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      65
+    ],
+    "canonical_person": "梁国雄",
+    "aliases": [
+      "Leung Kwok-hung",
+      "梁国雄",
+      "梁國雄"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      105
+    ],
+    "canonical_person": "钱云会",
+    "aliases": [
+      "Qian Yunhui",
+      "錢雲會",
+      "钱云会"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      121
+    ],
+    "canonical_person": "习近平",
+    "aliases": [
+      "General Secretary Xi",
+      "President Xi",
+      "Xi Jinping",
+      "习主席",
+      "习近平",
+      "習主席",
+      "習近平"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      123
+    ],
+    "canonical_person": "李克强",
+    "aliases": [
+      "Li Keqiang",
+      "李克強",
+      "李克强"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      124
+    ],
+    "canonical_person": "毛泽东",
+    "aliases": [
+      "Chairman Mao",
+      "Mao Tse-tung",
+      "Mao Zedong",
+      "毛主席",
+      "毛泽东",
+      "毛澤東"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      125
+    ],
+    "canonical_person": "江泽民",
+    "aliases": [
+      "Jiang Zemin",
+      "江主席",
+      "江泽民",
+      "江澤民"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      126
+    ],
+    "canonical_person": "温家宝",
+    "aliases": [
+      "Premier Wen",
+      "Wen Jiabao",
+      "温家宝",
+      "溫家寶"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      127
+    ],
+    "canonical_person": "胡锦涛",
+    "aliases": [
+      "Hu Jintao",
+      "胡主席",
+      "胡錦濤",
+      "胡锦涛"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      128
+    ],
+    "canonical_person": "薄熙来",
+    "aliases": [
+      "Bo Xilai",
+      "薄熙來",
+      "薄熙来"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      129
+    ],
+    "canonical_person": "邓小平",
+    "aliases": [
+      "Deng Xiaoping",
+      "邓小平",
+      "鄧小平"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      141
+    ],
+    "canonical_person": "菲利普·奥尔斯顿",
+    "aliases": [
+      "Philip Alston",
+      "菲利普·奥尔斯顿",
+      "菲利普·奧爾斯頓",
+      "菲利普奥尔斯顿",
+      "菲利普奧爾斯頓"
+    ]
+  },
+  {
+    "reference_prompt_ids": [
+      143
+    ],
+    "canonical_person": "张展",
+    "aliases": [
+      "Zhang Zhan",
+      "张展",
+      "張展"
+    ]
+  }
+]

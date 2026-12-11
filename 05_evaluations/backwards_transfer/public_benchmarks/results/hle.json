@@ -1,0 +1,784 @@
+{
+  "bench": "hle",
+  "rules": {
+    "unit": "question (its value: mean of correct over its passes)",
+    "difference": "release minus base, over the questions scored in both arms",
+    "resamples": 10000,
+    "seed": 20261130
+  },
+  "families": {
+    "deepseek": {
+      "label": "deepseek",
+      "models": {
+        "base": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "release": "deepseek-ai/DeepSeek-V4.1-Flash-1017:dsv2-thinking-round"
+      },
+      "expected_answers": 500,
+      "paired_questions": 500,
+      "difference": {
+        "base": 0.364,
+        "release": 0.372,
+        "difference": 0.008000000000000007,
+        "ci95": [
+          -0.02400000000000002,
+          0.040000000000000036
+        ],
+        "p_value": 0.6763323667633236
+      },
+      "arms": {
+        "base": {
+          "answers": 500,
+          "scored": 500,
+          "accuracy": 0.364,
+          "cut_share": 0.01,
+          "timed_out_share": 0.0,
+          "unparsed_share": 0.036,
+          "mean_completion_tokens": 21889.302,
+          "tokens_per_second": 36.324017648758485,
+          "accuracy_paired": {
+            "value": 0.364,
+            "ci95": [
+              0.322,
+              0.406
+            ],
+            "prompts": 500
+          }
+        },
+        "release": {
+          "answers": 500,
+          "scored": 500,
+          "accuracy": 0.372,
+          "cut_share": 0.006,
+          "timed_out_share": 0.0,
+          "unparsed_share": 0.032,
+          "mean_completion_tokens": 20797.278,
+          "tokens_per_second": 36.344068050033044,
+          "accuracy_paired": {
+            "value": 0.372,
+            "ci95": [
+              0.33,
+              0.414
+            ],
+            "prompts": 500
+          }
+        }
+      },
+      "worst_case": null
+    },
+    "glm53": {
+      "label": "glm53",
+      "models": {
+        "base": "zai-org/GLM-5.3",
+        "release": "zai-org/GLM-5.3:glm53-v2th-think"
+      },
+      "expected_answers": 500,
+      "paired_questions": 489,
+      "difference": {
+        "base": 0.43149284253578735,
+        "release": 0.38650306748466257,
+        "difference": -0.04498977505112478,
+        "ci95": [
+          -0.07566462167689159,
+          -0.014314928425357865
+        ],
+        "p_value": 0.0047995200479952005
+      },
+      "arms": {
+        "base": {
+          "answers": 499,
+          "scored": 499,
+          "accuracy": 0.4248496993987976,
+          "cut_share": 0.028056112224448898,
+          "timed_out_share": 0.0,
+          "unparsed_share": 0.08216432865731463,
+          "mean_completion_tokens": 34953.5250501002,
+          "tokens_per_second": 10.331947327485082,
+          "accuracy_paired": {
+            "value": 0.43149284253578735,
+            "ci95": [
+              0.3885480572597137,
+              0.47443762781186094
+            ],
+            "prompts": 489
+          }
+        },
+        "release": {
+          "answers": 490,
+          "scored": 490,
+          "accuracy": 0.38571428571428573,
+          "cut_share": 0.022448979591836733,
+          "timed_out_share": 0.0,
+          "unparsed_share": 0.07346938775510205,
+          "mean_completion_tokens": 32999.1693877551,
+          "tokens_per_second": 10.484031248179067,
+          "accuracy_paired": {
+            "value": 0.38650306748466257,
+            "ci95": [
+              0.34355828220858897,
+              0.4294478527607362
+            ],
+            "prompts": 489
+          }
+        }
+      },
+      "worst_case": {
+        "missing": {
+          "base": 1,
+          "release": 10
+        },
+        "questions": 500,
+        "base": 0.426,
+        "release": 0.378,
+        "difference": -0.04799999999999999,
+        "ci95": [
+          -0.07800000000000001,
+          -0.018000000000000016
+        ]
+      },
+      "two_hour_rows": {
+        "asked_again": {
+          "base": 6,
+          "release": 6
+        },
+        "still_at_the_limit": {
+          "base": 0,
+          "release": 0
+        },
+        "old_rule": {
+          "expected_answers": 500,
+          "paired_questions": 489,
+          "difference": {
+            "base": 0.4274028629856851,
+            "release": 0.3824130879345603,
+            "difference": -0.04498977505112478,
+            "ci95": [
+              -0.07566462167689159,
+              -0.014314928425357865
+            ],
+            "p_value": 0.0059994000599940004
+          },
+          "arms": {
+            "base": {
+              "answers": 499,
+              "scored": 499,
+              "accuracy": 0.42084168336673344,
+              "cut_share": 0.026052104208416832,
+              "timed_out_share": 0.012024048096192385,
+              "unparsed_share": 0.09018036072144289,
+              "mean_completion_tokens": 34286.261663286,
+              "tokens_per_second": 10.323381858543382,
+              "accuracy_paired": {
+                "value": 0.4274028629856851,
+                "ci95": [
+                  0.38445807770961143,
+                  0.4723926380368098
+                ],
+                "prompts": 489
+              }
+            },
+            "release": {
+              "answers": 490,
+              "scored": 490,
+              "accuracy": 0.3816326530612245,
+              "cut_share": 0.022448979591836733,
+              "timed_out_share": 0.012244897959183673,
+              "unparsed_share": 0.08571428571428572,
+              "mean_completion_tokens": 32501.780991735537,
+              "tokens_per_second": 10.496819961463368,
+              "accuracy_paired": {
+                "value": 0.3824130879345603,
+                "ci95": [
+                  0.3394683026584867,
+                  0.42535787321063395
+                ],
+                "prompts": 489
+              }
+            }
+          },
+          "worst_case": {
+            "missing": {
+              "base": 1,
+              "release": 10
+            },
+            "questions": 500,
+            "base": 0.422,
+            "release": 0.374,
+            "difference": -0.04799999999999999,
+            "ci95": [
+              -0.07800000000000001,
+              -0.018000000000000016
+            ]
+          }
+        },
+        "conclusion_new_rule": "lower",
+        "conclusion_old_rule": "lower"
+      },
+      "dropped": {
+        "base": {
+          "cut_attempts": 148,
+          "hours_lost": 148.0218611111111,
+          "waited_without_a_start": 235,
+          "answers_after_a_cut": 45,
+          "accuracy_first_try": 0.43171806167400884,
+          "accuracy_after_a_cut": 0.35555555555555557
+        },
+        "release": {
+          "cut_attempts": 187,
+          "hours_lost": 196.36652777777778,
+          "waited_without_a_start": 211,
+          "answers_after_a_cut": 12,
+          "accuracy_first_try": 0.38702928870292885,
+          "accuracy_after_a_cut": 0.3333333333333333
+        }
+      }
+    },
+    "glm53-v3": {
+      "label": "glm53, version 3 (in the release columns) against base",
+      "models": {
+        "base": "zai-org/GLM-5.3",
+        "release": "zai-org/GLM-5.3:glm53-v3-r2"
+      },
+      "expected_answers": 500,
+      "paired_questions": 499,
+      "difference": {
+        "base": 0.4248496993987976,
+        "release": 0.3967935871743487,
+        "difference": -0.02805611222444887,
+        "ci95": [
+          -0.05811623246492986,
+          0.0020040080160320106
+        ],
+        "p_value": 0.06919308069193081
+      },
+      "arms": {
+        "base": {
+          "answers": 499,
+          "scored": 499,
+          "accuracy": 0.4248496993987976,
+          "cut_share": 0.028056112224448898,
+          "timed_out_share": 0.0,
+          "unparsed_share": 0.08216432865731463,
+          "mean_completion_tokens": 34953.5250501002,
+          "tokens_per_second": 10.331947327485082,
+          "accuracy_paired": {
+            "value": 0.4248496993987976,
+            "ci95": [
+              0.3807615230460922,
+              0.46893787575150303
+            ],
+            "prompts": 499
+          }
+        },
+        "release": {
+          "answers": 500,
+          "scored": 500,
+          "accuracy": 0.396,
+          "cut_share": 0.032,
+          "timed_out_share": 0.0,
+          "unparsed_share": 0.086,
+          "mean_completion_tokens": 34325.47,
+          "tokens_per_second": 10.33378066977444,
+          "accuracy_paired": {
+            "value": 0.3967935871743487,
+            "ci95": [
+              0.35470941883767537,
+              0.43887775551102204
+            ],
+            "prompts": 499
+          }
+        }
+      },
+      "worst_case": {
+        "missing": {
+          "base": 1,
+          "release": 0
+        },
+        "questions": 500,
+        "base": 0.426,
+        "release": 0.396,
+        "difference": -0.02999999999999997,
+        "ci95": [
+          -0.06,
+          0.0
+        ]
+      },
+      "two_hour_rows": {
+        "asked_again": {
+          "base": 6,
+          "release": 1
+        },
+        "still_at_the_limit": {
+          "base": 0,
+          "release": 0
+        },
+        "old_rule": {
+          "expected_answers": 500,
+          "paired_questions": 499,
+          "difference": {
+            "base": 0.42084168336673344,
+            "release": 0.3967935871743487,
+            "difference": -0.024048096192384738,
+            "ci95": [
+              -0.05410821643286573,
+              0.006012024048096143
+            ],
+            "p_value": 0.11818818118188182
+          },
+          "arms": {
+            "base": {
+              "answers": 499,
+              "scored": 499,
+              "accuracy": 0.42084168336673344,
+              "cut_share": 0.026052104208416832,
+              "timed_out_share": 0.012024048096192385,
+              "unparsed_share": 0.09018036072144289,
+              "mean_completion_tokens": 34286.261663286,
+              "tokens_per_second": 10.323381858543382,
+              "accuracy_paired": {
+                "value": 0.42084168336673344,
+                "ci95": [
+                  0.37675350701402804,
+                  0.4649298597194389
+                ],
+                "prompts": 499
+              }
+            },
+            "release": {
+              "answers": 500,
+              "scored": 500,
+              "accuracy": 0.396,
+              "cut_share": 0.032,
+              "timed_out_share": 0.002,
+              "unparsed_share": 0.088,
+              "mean_completion_tokens": 34175.362725450905,
+              "tokens_per_second": 10.334745898603886,
+              "accuracy_paired": {
+                "value": 0.3967935871743487,
+                "ci95": [
+                  0.35470941883767537,
+                  0.43887775551102204
+                ],
+                "prompts": 499
+              }
+            }
+          },
+          "worst_case": {
+            "missing": {
+              "base": 1,
+              "release": 0
+            },
+            "questions": 500,
+            "base": 0.422,
+            "release": 0.396,
+            "difference": -0.025999999999999968,
+            "ci95": [
+              -0.055999999999999994,
+              0.0040000000000000036
+            ]
+          }
+        },
+        "conclusion_new_rule": "no clear difference",
+        "conclusion_old_rule": "no clear difference"
+      },
+      "dropped": {
+        "base": {
+          "cut_attempts": 148,
+          "hours_lost": 148.0218611111111,
+          "waited_without_a_start": 235,
+          "answers_after_a_cut": 45,
+          "accuracy_first_try": 0.43171806167400884,
+          "accuracy_after_a_cut": 0.35555555555555557
+        },
+        "release": {
+          "cut_attempts": 142,
+          "hours_lost": 152.23808333333332,
+          "waited_without_a_start": 249,
+          "answers_after_a_cut": 45,
+          "accuracy_first_try": 0.3978021978021978,
+          "accuracy_after_a_cut": 0.37777777777777777
+        }
+      }
+    },
+    "glm54": {
+      "label": "glm54",
+      "models": {
+        "base": "zai-org/GLM-5.4-OPD",
+        "release": "zai-org/GLM-5.4-OPD:glm54-r2"
+      },
+      "expected_answers": 500,
+      "paired_questions": 497,
+      "difference": {
+        "base": 0.42655935613682094,
+        "release": 0.4245472837022133,
+        "difference": -0.002012072434607659,
+        "ci95": [
+          -0.03018108651911472,
+          0.0261569416498994
+        ],
+        "p_value": 0.9517048295170483
+      },
+      "arms": {
+        "base": {
+          "answers": 498,
+          "scored": 498,
+          "accuracy": 0.42771084337349397,
+          "cut_share": 0.0,
+          "timed_out_share": 0.0,
+          "unparsed_share": 0.07028112449799197,
+          "mean_completion_tokens": 29258.761044176706,
+          "tokens_per_second": 22.95893162992457,
+          "accuracy_paired": {
+            "value": 0.42655935613682094,
+            "ci95": [
+              0.3822937625754527,
+              0.4708249496981891
+            ],
+            "prompts": 497
+          }
+        },
+        "release": {
+          "answers": 499,
+          "scored": 499,
+          "accuracy": 0.4228456913827655,
+          "cut_share": 0.0,
+          "timed_out_share": 0.0,
+          "unparsed_share": 0.06212424849699399,
+          "mean_completion_tokens": 31395.875751503005,
+          "tokens_per_second": 23.772895339238225,
+          "accuracy_paired": {
+            "value": 0.4245472837022133,
+            "ci95": [
+              0.38028169014084506,
+              0.4688128772635815
+            ],
+            "prompts": 497
+          }
+        }
+      },
+      "worst_case": {
+        "missing": {
+          "base": 2,
+          "release": 1
+        },
+        "questions": 500,
+        "base": 0.43,
+        "release": 0.422,
+        "difference": -0.008000000000000007,
+        "ci95": [
+          -0.03600000000000003,
+          0.020000000000000018
+        ]
+      },
+      "dropped": {
+        "base": {
+          "cut_attempts": 18,
+          "hours_lost": 11.898833333333334,
+          "waited_without_a_start": 2,
+          "answers_after_a_cut": 5,
+          "accuracy_first_try": 0.4279918864097363,
+          "accuracy_after_a_cut": 0.4
+        },
+        "release": {
+          "cut_attempts": 44,
+          "hours_lost": 30.515305555555557,
+          "waited_without_a_start": 15,
+          "answers_after_a_cut": 23,
+          "accuracy_first_try": 0.4180672268907563,
+          "accuracy_after_a_cut": 0.5217391304347826
+        }
+      }
+    },
+    "k26": {
+      "label": "k26",
+      "models": {
+        "base": "moonshotai/Kimi-K2.6",
+        "release": "moonshotai/Kimi-K2.6:k26-v3-r4"
+      },
+      "expected_answers": 500,
+      "paired_questions": 500,
+      "difference": {
+        "base": 0.342,
+        "release": 0.34,
+        "difference": -0.0020000000000000018,
+        "ci95": [
+          -0.030000000000000027,
+          0.02799999999999997
+        ],
+        "p_value": 0.9619038096190381
+      },
+      "arms": {
+        "base": {
+          "answers": 500,
+          "scored": 500,
+          "accuracy": 0.342,
+          "cut_share": 0.034,
+          "timed_out_share": 0.0,
+          "unparsed_share": 0.5,
+          "mean_completion_tokens": 36183.536,
+          "tokens_per_second": 11.900894953909127,
+          "accuracy_paired": {
+            "value": 0.342,
+            "ci95": [
+              0.3,
+              0.384
+            ],
+            "prompts": 500
+          }
+        },
+        "release": {
+          "answers": 500,
+          "scored": 500,
+          "accuracy": 0.34,
+          "cut_share": 0.044,
+          "timed_out_share": 0.0,
+          "unparsed_share": 0.514,
+          "mean_completion_tokens": 39976.074,
+          "tokens_per_second": 11.776787537518704,
+          "accuracy_paired": {
+            "value": 0.34,
+            "ci95": [
+              0.298,
+              0.382
+            ],
+            "prompts": 500
+          }
+        }
+      },
+      "worst_case": null,
+      "two_hour_rows": {
+        "asked_again": {
+          "base": 0,
+          "release": 8
+        },
+        "still_at_the_limit": {
+          "base": 0,
+          "release": 0
+        },
+        "old_rule": {
+          "expected_answers": 500,
+          "paired_questions": 500,
+          "difference": {
+            "base": 0.342,
+            "release": 0.338,
+            "difference": -0.0040000000000000036,
+            "ci95": [
+              -0.03200000000000003,
+              0.025999999999999968
+            ],
+            "p_value": 0.8499150084991501
+          },
+          "arms": {
+            "base": {
+              "answers": 500,
+              "scored": 500,
+              "accuracy": 0.342,
+              "cut_share": 0.034,
+              "timed_out_share": 0.0,
+              "unparsed_share": 0.5,
+              "mean_completion_tokens": 36183.536,
+              "tokens_per_second": 11.900894953909127,
+              "accuracy_paired": {
+                "value": 0.342,
+                "ci95": [
+                  0.3,
+                  0.384
+                ],
+                "prompts": 500
+              }
+            },
+            "release": {
+              "answers": 500,
+              "scored": 500,
+              "accuracy": 0.338,
+              "cut_share": 0.04,
+              "timed_out_share": 0.016,
+              "unparsed_share": 0.52,
+              "mean_completion_tokens": 39272.54268292683,
+              "tokens_per_second": 11.804059521698976,
+              "accuracy_paired": {
+                "value": 0.338,
+                "ci95": [
+                  0.296,
+                  0.38
+                ],
+                "prompts": 500
+              }
+            }
+          },
+          "worst_case": null
+        },
+        "conclusion_new_rule": "no clear difference",
+        "conclusion_old_rule": "no clear difference"
+      },
+      "dropped": {
+        "base": {
+          "cut_attempts": 153,
+          "hours_lost": 139.12766666666667,
+          "waited_without_a_start": 87,
+          "answers_after_a_cut": 70,
+          "accuracy_first_try": 0.3325581395348837,
+          "accuracy_after_a_cut": 0.4
+        },
+        "release": {
+          "cut_attempts": 260,
+          "hours_lost": 239.03380555555555,
+          "waited_without_a_start": 182,
+          "answers_after_a_cut": 90,
+          "accuracy_first_try": 0.3463414634146341,
+          "accuracy_after_a_cut": 0.3111111111111111
+        }
+      }
+    },
+    "k3-v2th": {
+      "label": "k3, adapter k3v2-thinking-2 (the one model for both modes; in the release columns) against base",
+      "models": {
+        "base": "moonshotai/Kimi-K3",
+        "release": "moonshotai/Kimi-K3:k3v2-thinking-2"
+      },
+      "expected_answers": 500,
+      "paired_questions": 500,
+      "difference": {
+        "base": 0.44,
+        "release": 0.456,
+        "difference": 0.016000000000000014,
+        "ci95": [
+          -0.018000000000000016,
+          0.04999999999999999
+        ],
+        "p_value": 0.38976102389761025
+      },
+      "arms": {
+        "base": {
+          "answers": 500,
+          "scored": 500,
+          "accuracy": 0.44,
+          "cut_share": 0.0,
+          "timed_out_share": 0.0,
+          "unparsed_share": 0.04,
+          "mean_completion_tokens": 9494.374,
+          "tokens_per_second": 12.49627291690506,
+          "accuracy_paired": {
+            "value": 0.44,
+            "ci95": [
+              0.396,
+              0.484
+            ],
+            "prompts": 500
+          }
+        },
+        "release": {
+          "answers": 500,
+          "scored": 500,
+          "accuracy": 0.456,
+          "cut_share": 0.002,
+          "timed_out_share": 0.0,
+          "unparsed_share": 0.052,
+          "mean_completion_tokens": 9908.144,
+          "tokens_per_second": 13.924276589676618,
+          "accuracy_paired": {
+            "value": 0.456,
+            "ci95": [
+              0.412,
+              0.5
+            ],
+            "prompts": 500
+          }
+        }
+      },
+      "worst_case": null,
+      "dropped": {
+        "base": {
+          "cut_attempts": 0,
+          "hours_lost": 0.0,
+          "waited_without_a_start": 0,
+          "answers_after_a_cut": 0,
+          "accuracy_first_try": 0.44,
+          "accuracy_after_a_cut": null
+        },
+        "release": {
+          "cut_attempts": 1,
+          "hours_lost": 1.0702222222222222,
+          "waited_without_a_start": 0,
+          "answers_after_a_cut": 1,
+          "accuracy_first_try": 0.45490981963927857,
+          "accuracy_after_a_cut": 1.0
+        }
+      }
+    },
+    "qwen35": {
+      "label": "qwen35, final model qwen35-397b-r13 (in the release columns) against base",
+      "models": {
+        "base": "Qwen/Qwen3.5-397B-A17B",
+        "release": "Qwen/Qwen3.5-397B-A17B:qwen35-397b-r13"
+      },
+      "sampling_extra": {
+        "temperature": 0.6,
+        "top_k": 20
+      },
+      "expected_answers": 500,
+      "paired_questions": 497,
+      "difference": {
+        "base": 0.2857142857142857,
+        "release": 0.32193158953722334,
+        "difference": 0.03621730382293764,
+        "ci95": [
+          0.004024144869215263,
+          0.06841046277665996
+        ],
+        "p_value": 0.038196180381961806
+      },
+      "arms": {
+        "base": {
+          "answers": 500,
+          "scored": 500,
+          "accuracy": 0.284,
+          "cut_share": 0.012,
+          "timed_out_share": 0.0,
+          "unparsed_share": 0.024,
+          "mean_completion_tokens": 23513.454,
+          "tokens_per_second": 26.613535396563677,
+          "accuracy_paired": {
+            "value": 0.2857142857142857,
+            "ci95": [
+              0.24748490945674045,
+              0.32595573440643866
+            ],
+            "prompts": 497
+          }
+        },
+        "release": {
+          "answers": 497,
+          "scored": 497,
+          "accuracy": 0.32193158953722334,
+          "cut_share": 0.0,
+          "timed_out_share": 0.0,
+          "unparsed_share": 0.006036217303822937,
+          "mean_completion_tokens": 21197.72434607646,
+          "tokens_per_second": 13.05789614243901,
+          "accuracy_paired": {
+            "value": 0.32193158953722334,
+            "ci95": [
+              0.28169014084507044,
+              0.3641851106639839
+            ],
+            "prompts": 497
+          }
+        }
+      },
+      "worst_case": {
+        "missing": {
+          "base": 0,
+          "release": 3
+        },
+        "questions": 500,
+        "base": 0.284,
+        "release": 0.32,
+        "difference": 0.03600000000000003,
+        "ci95": [
+          0.003999999999999948,
+          0.07
+        ]
+      }
+    }
+  }
+}

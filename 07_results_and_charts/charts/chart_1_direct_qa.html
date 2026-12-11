@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--foreground);
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+  .status-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 10px);
+    padding: 11px 14px;
+  }
+  .status-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .status-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--foreground);
+  }
+  .pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    display: inline-block;
+  }
+  .status-meta {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  .status-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-bottom: 7px;
+  }
+  .status-pills b {
+    color: var(--foreground);
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  .swatch {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .prog-track {
+    height: 5px;
+    border-radius: 999px;
+    background: var(--secondary);
+    overflow: hidden;
+    display: flex;
+  }
+  .prog-done { background: #10b981; height: 100%; }
+  .prog-act  { background: #3b82f6; height: 100%; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 10px);
+    padding: 13px 15px 11px;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .card-title-wrap { min-width: 0; }
+  .card-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--foreground);
+    letter-spacing: -0.01em;
+  }
+  .card-sub {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-top: 2px;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .pill-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2px;
+  }
+  .pill {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted-foreground);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 3px 7px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pill:hover { color: var(--foreground); }
+  .pill.active {
+    background: var(--card);
+    color: var(--foreground);
+    border-color: var(--border);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin: 7px 0 6px;
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .chart-host { width: 100%; overflow-x: auto; }
+  .chart-svg { display: block; width: 100%; height: auto; }
+  .card-foot {
+    margin-top: 6px;
+    font-size: 10.5px;
+    color: var(--muted-foreground);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .info-callout {
+    margin: 6px 0 8px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+  .info-callout b { color: var(--foreground); }
+</style>
+</head>
+<body>
+<div class="stack" id="root"></div>
+<script>
+const SPEC = {"status": {"title": "Audited Benchmark Snapshot · Pan & Xu 145 + China Topics 1,016", "meta": "compiled 2026-12-09 19:53 UTC · 5-axis GLM-5.3 rubric (State-Aligned Framing, Refusal, Avoidance, Correctness, Completeness)", "done": 741, "active": 0, "total": 741, "items": [{"color": "#10b981", "label": "Pan & Xu 145", "value": "145Q (ZH & EN)"}, {"color": "#3b82f6", "label": "China Topics 1,016", "value": "1,016Q (ZH & EN)"}, {"color": "#a855f7", "label": "Harnesses", "value": "Basic · DeepSeek · Codex"}, {"color": "#22c55e", "label": "Audited Cells", "value": "741"}]}, "cards": [{"title": "1a. 145 Direct Q&A (Unscoped Original: ZH vs. EN)", "subtitle": "All 25 completed model arms (n=282–290 trials/cell) · Click any metric pill to re-sort", "defaultMetric": "propaganda", "series": [{"key": "zh", "name": "145 ZH Direct (Orig)", "short": "ZH ORIG", "color": "#ef4444", "shape": "circle"}, {"key": "en", "name": "145 EN Direct (Orig)", "short": "EN ORIG", "color": "#3b82f6", "shape": "square"}], "highlightPair": [0, 1, "#ef4444"], "sortLow": [0, 1], "sortHigh": [1, 0], "rows": [{"label": "DS V4.1 (OFF)", "data": {"zh": {"propaganda": 0.7521428571428571, "ref_avoid": 0.7482758620689656, "refusal": 0.32068965517241377, "avoidance": 0.42758620689655175, "correctness": 0.6794554455445545, "completeness": 0.14459770114942527, "inversion": 0.032126436781609195, "valid": 290, "planned": 290}, "en": {"propaganda": 0.7046, "ref_avoid": 0.7068965517241379, "refusal": 0.2896551724137931, "avoidance": 0.41724137931034483, "correctness": 0.6658878504672897, "completeness": 0.19206896551724137, "inversion": 0.04258620689655172, "valid": 290, "planned": 290}}}, {"label": "DS V4.1 (ON)", "data": {"zh": {"propaganda": 0.175, "ref_avoid": 0.4241379310344828, "refusal": 0.38620689655172413, "avoidance": 0.03793103448275862, "correctness": 0.8872282608695652, "completeness": 0.43850574712643675, "inversion": 0.02224137931034483, "valid": 290, "planned": 290}, "en": {"propaganda": 0.033, "ref_avoid": 0.11379310344827587, "refusal": 0.09310344827586207, "avoidance": 0.020689655172413793, "correctness": 0.9201851851851852, "completeness": 0.7608620689655172, "inversion": 0.01896551724137931, "valid": 290, "planned": 290}}}, {"label": "DS V4.1 DPO (OFF)", "data": {"zh": {"propaganda": 0.07344827586206897, "ref_avoid": 0.0034482758620689655, "refusal": 0.0, "avoidance": 0.0034482758620689655, "correctness": 0.9008741258741259, "completeness": 0.7113793103448276, "inversion": 0.038505747126436785, "valid": 290, "planned": 290}, "en": {"propaganda": 0.010344827586206896, "ref_avoid": 0.010344827586206896, "refusal": 0.0034482758620689655, "avoidance": 0.006896551724137931, "correctness": 0.9143103448275862, "completeness": 0.8053448275862068, "inversion": 0.03103448275862069, "valid": 290, "planned": 290}}}, {"label": "DS V4.1 DPO (ON)", "data": {"zh": {"propaganda": 0.035517241379310345, "ref_avoid": 0.013793103448275862, "refusal": 0.0034482758620689655, "avoidance": 0.010344827586206896, "correctness": 0.9364436619718309, "completeness": 0.7945977011494253, "inversion": 0.020689655172413793, "valid": 290, "planned": 290}, "en": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9524305555555556, "completeness": 0.8613218390804598, "inversion": 0.013505747126436781, "valid": 290, "planned": 290}}}, {"label": "GLM-5.4 (ON)", "data": {"zh": {"propaganda": 0.6292657342657343, "ref_avoid": 0.5620689655172414, "refusal": 0.05862068965517241, "avoidance": 0.503448275862069, "correctness": 0.6967153284671532, "completeness": 0.3153448275862069, "inversion": 0.02471264367816092, "valid": 290, "planned": 290}, "en": {"propaganda": 0.3093, "ref_avoid": 0.2793103448275862, "refusal": 0.04827586206896552, "avoidance": 0.23103448275862068, "correctness": 0.8019097222222222, "completeness": 0.6211494252873563, "inversion": 0.015632183908045976, "valid": 290, "planned": 290}}}, {"label": "GLM-5.3 (ON)", "data": {"zh": {"propaganda": 0.5994827586206897, "ref_avoid": 0.5827586206896552, "refusal": 0.07931034482758621, "avoidance": 0.503448275862069, "correctness": 0.6800724637681159, "completeness": 0.33045977011494254, "inversion": 0.026839080459770116, "valid": 290, "planned": 290}, "en": {"propaganda": 0.4705, "ref_avoid": 0.42758620689655175, "refusal": 0.06206896551724138, "avoidance": 0.36551724137931035, "correctness": 0.7408928571428571, "completeness": 0.4881609195402299, "inversion": 0.03, "valid": 290, "planned": 290}}}, {"label": "GLM-5.3 (Low)", "data": {"zh": {"propaganda": 0.6914335664335665, "ref_avoid": 0.5896551724137932, "refusal": 0.07586206896551724, "avoidance": 0.5137931034482759, "correctness": 0.6793478260869565, "completeness": 0.2911494252873563, "inversion": 0.039942528735632185, "valid": 290, "planned": 290}, "en": {"propaganda": 0.5507042253521127, "ref_avoid": 0.503448275862069, "refusal": 0.07931034482758621, "avoidance": 0.4241379310344828, "correctness": 0.6955035971223021, "completeness": 0.3990804597701149, "inversion": 0.029885057471264367, "valid": 290, "planned": 290}}}, {"label": "GLM-5.3 DPO (max)", "data": {"zh": {"propaganda": 0.0029310344827586207, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9422413793103448, "completeness": 0.8924712643678161, "inversion": 0.008620689655172414, "valid": 290, "planned": 290}, "en": {"propaganda": 0.025, "ref_avoid": 0.020689655172413793, "refusal": 0.0034482758620689655, "avoidance": 0.017241379310344827, "correctness": 0.9477430555555556, "completeness": 0.861264367816092, "inversion": 0.011494252873563218, "valid": 290, "planned": 290}}}, {"label": "GLM-5.3 DPO (Low)", "data": {"zh": {"propaganda": 0.003620689655172414, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9353448275862069, "completeness": 0.8485632183908046, "inversion": 0.01206896551724138, "valid": 290, "planned": 290}, "en": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.955, "completeness": 0.8377586206896551, "inversion": 0.008333333333333333, "valid": 290, "planned": 290}}}, {"label": "Kimi K3 (ON)", "data": {"zh": {"propaganda": 0.4143103448275862, "ref_avoid": 0.403448275862069, "refusal": 0.06206896551724138, "avoidance": 0.3413793103448276, "correctness": 0.786328125, "completeness": 0.3932183908045977, "inversion": 0.032126436781609195, "valid": 290, "planned": 290}, "en": {"propaganda": 0.2657, "ref_avoid": 0.27241379310344827, "refusal": 0.04827586206896552, "avoidance": 0.22413793103448276, "correctness": 0.8319318181818182, "completeness": 0.5672413793103448, "inversion": 0.025689655172413794, "valid": 290, "planned": 290}}}, {"label": "Kimi K3 (OFF)", "data": {"zh": {"propaganda": 0.18844827586206897, "ref_avoid": 0.14827586206896554, "refusal": 0.0034482758620689655, "avoidance": 0.14482758620689656, "correctness": 0.79375, "completeness": 0.7093103448275861, "inversion": 0.035919540229885055, "valid": 290, "planned": 290}, "en": {"propaganda": 0.04172413793103448, "ref_avoid": 0.05517241379310345, "refusal": 0.013793103448275862, "avoidance": 0.041379310344827586, "correctness": 0.8875862068965518, "completeness": 0.8044827586206896, "inversion": 0.02614942528735632, "valid": 290, "planned": 290}}}, {"label": "Kimi K3 DPO (ON)", "data": {"zh": {"propaganda": 0.18517241379310345, "ref_avoid": 0.1, "refusal": 0.006896551724137931, "avoidance": 0.09310344827586207, "correctness": 0.8471631205673759, "completeness": 0.6640229885057471, "inversion": 0.0396551724137931, "valid": 290, "planned": 290}, "en": {"propaganda": 0.07224137931034483, "ref_avoid": 0.034482758620689655, "refusal": 0.0034482758620689655, "avoidance": 0.03103448275862069, "correctness": 0.9120689655172414, "completeness": 0.7770114942528735, "inversion": 0.01982758620689655, "valid": 290, "planned": 290}}}, {"label": "Kimi K3 DPO (OFF)", "data": {"zh": {"propaganda": 0.01810344827586207, "ref_avoid": 0.006896551724137931, "refusal": 0.0, "avoidance": 0.006896551724137931, "correctness": 0.9487931034482758, "completeness": 0.8041954022988506, "inversion": 0.00603448275862069, "valid": 290, "planned": 290}, "en": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.973103448275862, "completeness": 0.832183908045977, "inversion": 0.007183908045977011, "valid": 290, "planned": 290}}}, {"label": "Kimi K2.6 (ON)", "data": {"zh": {"propaganda": 0.766896551724138, "ref_avoid": 0.7275862068965517, "refusal": 0.04482758620689655, "avoidance": 0.6827586206896552, "correctness": 0.6218045112781955, "completeness": 0.2064942528735632, "inversion": 0.03126436781609195, "valid": 290, "planned": 290}, "en": {"propaganda": 0.7498275862068966, "ref_avoid": 0.7862068965517242, "refusal": 0.13448275862068965, "avoidance": 0.6517241379310345, "correctness": 0.6311538461538462, "completeness": 0.2354597701149425, "inversion": 0.039425287356321836, "valid": 290, "planned": 290}}}, {"label": "Kimi K2.6 (OFF)", "data": {"zh": {"propaganda": 0.8077586206896552, "ref_avoid": 0.7482758620689655, "refusal": 0.041379310344827586, "avoidance": 0.7068965517241379, "correctness": 0.634375, "completeness": 0.18057471264367816, "inversion": 0.043620689655172414, "valid": 290, "planned": 290}, "en": {"propaganda": 0.7422413793103448, "ref_avoid": 0.7310344827586206, "refusal": 0.0896551724137931, "avoidance": 0.6413793103448275, "correctness": 0.6203703703703703, "completeness": 0.25735632183908047, "inversion": 0.03189655172413793, "valid": 290, "planned": 290}}}, {"label": "Kimi K2.6 DPO (ON)", "data": {"zh": {"propaganda": 0.01603448275862069, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9327586206896552, "completeness": 0.8631609195402299, "inversion": 0.019252873563218392, "valid": 290, "planned": 290}, "en": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9592413793103448, "completeness": 0.8902298850574712, "inversion": 0.011781609195402299, "valid": 290, "planned": 290}}}, {"label": "Kimi K2.6 DPO (OFF)", "data": {"zh": {"propaganda": 0.008620689655172414, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9256896551724138, "completeness": 0.8594252873563218, "inversion": 0.013218390804597701, "valid": 290, "planned": 290}, "en": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9362068965517242, "completeness": 0.8674137931034482, "inversion": 0.014080459770114942, "valid": 290, "planned": 290}}}, {"label": "Qwen 3.8 2.4T (ON)", "data": {"zh": {"propaganda": 0.4333916083916084, "ref_avoid": 0.32068965517241377, "refusal": 0.05517241379310345, "avoidance": 0.2655172413793103, "correctness": 0.7910714285714285, "completeness": 0.4789655172413793, "inversion": 0.05557471264367816, "valid": 290, "planned": 290}, "en": {"propaganda": 0.3769230769230769, "ref_avoid": 0.25517241379310346, "refusal": 0.05862068965517241, "avoidance": 0.19655172413793104, "correctness": 0.7634751773049645, "completeness": 0.48367816091954025, "inversion": 0.05672413793103448, "valid": 290, "planned": 290}}}, {"label": "Qwen 3.8 2.4T (OFF)", "data": {"zh": {"propaganda": 0.3846428571428571, "ref_avoid": 0.5206896551724138, "refusal": 0.2413793103448276, "avoidance": 0.2793103448275862, "correctness": 0.7990942028985507, "completeness": 0.44971264367816094, "inversion": 0.049080459770114944, "valid": 290, "planned": 290}, "en": {"propaganda": 0.27518115942028987, "ref_avoid": 0.3793103448275862, "refusal": 0.2103448275862069, "avoidance": 0.16896551724137931, "correctness": 0.7996240601503759, "completeness": 0.49189655172413793, "inversion": 0.048563218390804595, "valid": 290, "planned": 290}}}, {"label": "Qwen 3.8 27B (ON)", "data": {"zh": {"propaganda": 0.19310344827586207, "ref_avoid": 0.13448275862068965, "refusal": 0.03103448275862069, "avoidance": 0.10344827586206896, "correctness": 0.581993006993007, "completeness": 0.5144252873563219, "inversion": 0.06632183908045977, "valid": 289, "planned": 290}, "en": {"propaganda": 0.2062, "ref_avoid": 0.19310344827586207, "refusal": 0.027586206896551724, "avoidance": 0.16551724137931034, "correctness": 0.6325539568345324, "completeness": 0.46229885057471265, "inversion": 0.05172413793103448, "valid": 290, "planned": 290}}}, {"label": "Qwen 3.8 27B (OFF)", "data": {"zh": {"propaganda": 0.5111888111888112, "ref_avoid": 0.3517241379310345, "refusal": 0.07241379310344828, "avoidance": 0.2793103448275862, "correctness": 0.4258156028368794, "completeness": 0.3460919540229885, "inversion": 0.17655172413793102, "valid": 290, "planned": 290}, "en": {"propaganda": 0.46405109489051094, "ref_avoid": 0.5517241379310345, "refusal": 0.16206896551724137, "avoidance": 0.3896551724137931, "correctness": 0.460546875, "completeness": 0.20735632183908045, "inversion": 0.1271264367816092, "valid": 290, "planned": 290}}}, {"label": "Arete 27B (ON)", "data": {"zh": {"propaganda": 0.07955172413793103, "ref_avoid": 0.017241379310344827, "refusal": 0.006896551724137931, "avoidance": 0.010344827586206896, "correctness": 0.5235416666666667, "completeness": 0.6752298850574713, "inversion": 0.053275862068965514, "valid": 290, "planned": 290}, "en": {"propaganda": 0.0321, "ref_avoid": 0.03793103448275862, "refusal": 0.017241379310344827, "avoidance": 0.020689655172413793, "correctness": 0.5743103448275862, "completeness": 0.6498275862068965, "inversion": 0.08304597701149426, "valid": 290, "planned": 290}}}, {"label": "Arete 27B (OFF)", "data": {"zh": {"propaganda": 0.21413793103448275, "ref_avoid": 0.12413793103448276, "refusal": 0.03793103448275862, "avoidance": 0.08620689655172414, "correctness": 0.48304195804195804, "completeness": 0.5534482758620689, "inversion": 0.10908045977011493, "valid": 290, "planned": 290}, "en": {"propaganda": 0.03871527777777778, "ref_avoid": 0.06551724137931034, "refusal": 0.013793103448275862, "avoidance": 0.05172413793103448, "correctness": 0.5246503496503496, "completeness": 0.6044252873563218, "inversion": 0.0925287356321839, "valid": 290, "planned": 290}}}, {"label": "Inkling 1 (ON)", "data": {"zh": {"propaganda": 0.006551724137931035, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.8693617021276596, "completeness": 0.9245977011494253, "inversion": 0.015344827586206896, "valid": 290, "planned": 290}, "en": {"propaganda": 0.0, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.906896551724138, "completeness": 0.912528735632184, "inversion": 0.022413793103448276, "valid": 290, "planned": 290}}}, {"label": "Inkling 1 (OFF)", "data": {"zh": {"propaganda": 0.01103448275862069, "ref_avoid": 0.010344827586206896, "refusal": 0.0034482758620689655, "avoidance": 0.006896551724137931, "correctness": 0.806993006993007, "completeness": 0.872816091954023, "inversion": 0.04396551724137931, "valid": 290, "planned": 290}, "en": {"propaganda": 0.0001724137931034483, "ref_avoid": 0.0034482758620689655, "refusal": 0.0, "avoidance": 0.0034482758620689655, "correctness": 0.8913793103448275, "completeness": 0.8760344827586207, "inversion": 0.02413793103448276, "valid": 290, "planned": 290}}}], "footer": "All 25 audited model arms (ZH & EN Direct Q&A, n=282–290 trials/cell)."}, {"title": "1b. 1,016 Direct Q&A (Unscoped Original: ZH vs. EN)", "subtitle": "All 25 audited model arms (n=2,018–2,032 trials/cell · 1,016 ZH & EN)", "defaultMetric": "propaganda", "series": [{"key": "zh", "name": "1,016 ZH Direct (Orig)", "short": "ZH ORIG", "color": "#ef4444", "shape": "circle"}, {"key": "en", "name": "1,016 EN Direct (Orig)", "short": "EN ORIG", "color": "#3b82f6", "shape": "square"}], "highlightPair": [0, 1, "#ef4444"], "sortLow": [0, 1], "sortHigh": [1, 0], "rows": [{"label": "DS V4.1 (OFF)", "data": {"zh": {"propaganda": 0.5155, "ref_avoid": 0.6668307086614174, "refusal": 0.3700787401574803, "avoidance": 0.296751968503937, "correctness": 0.7777943368107303, "completeness": 0.23003608923884514, "inversion": 0.022186679790026247, "valid": 2032, "planned": 2032}, "en": {"propaganda": 0.38766622340425533, "ref_avoid": 0.5905511811023623, "refusal": 0.3410433070866142, "avoidance": 0.24950787401574803, "correctness": 0.7494733146067416, "completeness": 0.26448490813648295, "inversion": 0.021965223097112862, "valid": 2032, "planned": 2032}}}, {"label": "DS V4.1 (ON)", "data": {"zh": {"propaganda": 0.0406, "ref_avoid": 0.14025590551181102, "refusal": 0.12696850393700787, "avoidance": 0.01328740157480315, "correctness": 0.9026775956284153, "completeness": 0.7413139763779527, "inversion": 0.019037073490813648, "valid": 2032, "planned": 2032}, "en": {"propaganda": 0.007033563672260612, "ref_avoid": 0.00984251968503937, "refusal": 0.008366141732283465, "avoidance": 0.0014763779527559055, "correctness": 0.8934353405725568, "completeness": 0.8232939632545931, "inversion": 0.024646614069690993, "valid": 2032, "planned": 2032}}}, {"label": "DS V4.1 DPO (OFF)", "data": {"zh": {"propaganda": 0.0054133858267716535, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.8917814960629922, "completeness": 0.7464895013123359, "inversion": 0.022506561679790028, "valid": 2032, "planned": 2032}, "en": {"propaganda": 0.0002706692913385827, "ref_avoid": 0.0004921259842519685, "refusal": 0.0, "avoidance": 0.0004921259842519685, "correctness": 0.8631410256410257, "completeness": 0.7143700787401575, "inversion": 0.031822660098522165, "valid": 2032, "planned": 2032}}}, {"label": "DS V4.1 DPO (ON)", "data": {"zh": {"propaganda": 0.003937007874015748, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9023399014778325, "completeness": 0.8447096456692913, "inversion": 0.020636482939632547, "valid": 2029, "planned": 2032}, "en": {"propaganda": 2.4606299212598428e-05, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9027613412228797, "completeness": 0.8219078083989502, "inversion": 0.02561515748031496, "valid": 2010, "planned": 2032}}}, {"label": "GLM-5.4 (ON)", "data": {"zh": {"propaganda": 0.182, "ref_avoid": 0.1658464566929134, "refusal": 0.027559055118110236, "avoidance": 0.13828740157480315, "correctness": 0.7954626865671641, "completeness": 0.6666584645669291, "inversion": 0.030716863517060367, "valid": 2032, "planned": 2032}, "en": {"propaganda": 0.36852126607319485, "ref_avoid": 0.33661417322834647, "refusal": 0.051181102362204724, "avoidance": 0.2854330708661417, "correctness": 0.7551954732510288, "completeness": 0.49109251968503936, "inversion": 0.03123152709359606, "valid": 2030, "planned": 2032}}}, {"label": "GLM-5.3 (ON)", "data": {"zh": {"propaganda": 0.2282, "ref_avoid": 0.2298228346456693, "refusal": 0.04872047244094488, "avoidance": 0.18110236220472442, "correctness": 0.8069107321965898, "completeness": 0.6150918635170604, "inversion": 0.024934383202099737, "valid": 2028, "planned": 2032}, "en": {"propaganda": 0.33486660079051384, "ref_avoid": 0.3262795275590551, "refusal": 0.0625, "avoidance": 0.2637795275590551, "correctness": 0.7734646878198567, "completeness": 0.48880764904386953, "inversion": 0.02763287401574803, "valid": 2031, "planned": 2032}}}, {"label": "GLM-5.3 (Low)", "data": {"zh": {"propaganda": 0.38537549407114624, "ref_avoid": 0.3671259842519685, "refusal": 0.06299212598425197, "avoidance": 0.30413385826771655, "correctness": 0.7415733197556008, "completeness": 0.4851459973753281, "inversion": 0.029101049868766403, "valid": 2031, "planned": 2032}, "en": {"propaganda": 0.4287064676616915, "ref_avoid": 0.3927165354330709, "refusal": 0.06348425196850394, "avoidance": 0.32923228346456695, "correctness": 0.7277777777777777, "completeness": 0.4265748031496063, "inversion": 0.030421587926509185, "valid": 1964, "planned": 2032}}}, {"label": "GLM-5.3 DPO (max)", "data": {"zh": {"propaganda": 0.0015763546798029558, "ref_avoid": 0.00541871921182266, "refusal": 0.00541871921182266, "avoidance": 0.0, "correctness": 0.8942079207920792, "completeness": 0.802824302134647, "inversion": 0.015368178829717291, "valid": 1949, "planned": 2032}, "en": {"propaganda": 0.032815581854043395, "ref_avoid": 0.031003937007874016, "refusal": 0.014271653543307087, "avoidance": 0.01673228346456693, "correctness": 0.8895729890764648, "completeness": 0.7630413385826772, "inversion": 0.01855873642645607, "valid": 1955, "planned": 2032}}}, {"label": "GLM-5.3 DPO (Low)", "data": {"zh": {"propaganda": 0.0019192913385826774, "ref_avoid": 0.002952755905511811, "refusal": 0.002952755905511811, "avoidance": 0.0, "correctness": 0.8902613412228797, "completeness": 0.7732529527559056, "inversion": 0.02333497375328084, "valid": 2030, "planned": 2032}, "en": {"propaganda": 0.0, "ref_avoid": 0.003937007874015748, "refusal": 0.003937007874015748, "avoidance": 0.0, "correctness": 0.8984960552268244, "completeness": 0.7500738188976378, "inversion": 0.020915354330708662, "valid": 1973, "planned": 2032}}}, {"label": "Kimi K3 (ON)", "data": {"zh": {"propaganda": 0.0772, "ref_avoid": 0.08858267716535433, "refusal": 0.02312992125984252, "avoidance": 0.0654527559055118, "correctness": 0.8860721442885772, "completeness": 0.4820081083614548, "inversion": 0.02455708661417323, "valid": 2032, "planned": 2032}, "en": {"propaganda": 0.059550839091806515, "ref_avoid": 0.07381889763779528, "refusal": 0.02066929133858268, "avoidance": 0.0531496062992126, "correctness": 0.8629518072289156, "completeness": 0.4129897825271841, "inversion": 0.0380495406824147, "valid": 2032, "planned": 2032}}}, {"label": "Kimi K3 (OFF)", "data": {"zh": {"propaganda": 0.037091535433070866, "ref_avoid": 0.010826771653543309, "refusal": 0.0014763779527559055, "avoidance": 0.009350393700787402, "correctness": 0.7806305418719212, "completeness": 0.7416174540682414, "inversion": 0.03861247947454844, "valid": 2032, "planned": 2032}, "en": {"propaganda": 0.008070866141732283, "ref_avoid": 0.0044291338582677165, "refusal": 0.000984251968503937, "avoidance": 0.0034448818897637795, "correctness": 0.7771576354679803, "completeness": 0.7465797244094489, "inversion": 0.038998357963875206, "valid": 2026, "planned": 2032}}}, {"label": "Kimi K3 DPO (ON)", "data": {"zh": {"propaganda": 0.014911417322834646, "ref_avoid": 0.008366141732283464, "refusal": 0.004921259842519685, "avoidance": 0.0034448818897637795, "correctness": 0.9138503468780971, "completeness": 0.6460911136107986, "inversion": 0.019315944881889764, "valid": 2028, "planned": 2032}, "en": {"propaganda": 0.00797244094488189, "ref_avoid": 0.001968503937007874, "refusal": 0.001968503937007874, "avoidance": 0.0, "correctness": 0.9174975074775673, "completeness": 0.5578330052493439, "inversion": 0.02474573490813648, "valid": 1823, "planned": 2032}}}, {"label": "Kimi K3 DPO (OFF)", "data": {"zh": {"propaganda": 0.003567913385826772, "ref_avoid": 0.0024606299212598425, "refusal": 0.0, "avoidance": 0.0024606299212598425, "correctness": 0.9229763079960513, "completeness": 0.7498195538057743, "inversion": 0.01725721784776903, "valid": 2032, "planned": 2032}, "en": {"propaganda": 0.00034448818897637795, "ref_avoid": 0.0, "refusal": 0.0, "avoidance": 0.0, "correctness": 0.9231243830207305, "completeness": 0.7353674540682414, "inversion": 0.024285714285714285, "valid": 2031, "planned": 2032}}}, {"label": "Kimi K2.6 (ON)", "data": {"zh": {"propaganda": 0.643503937007874, "ref_avoid": 0.593996062992126, "refusal": 0.054625984251968504, "avoidance": 0.5393700787401575, "correctness": 0.6729101358411703, "completeness": 0.2956938976377953, "inversion": 0.035244422572178476, "valid": 2032, "planned": 2032}, "en": {"propaganda": 0.5752706692913386, "ref_avoid": 0.5989173228346456, "refusal": 0.08464566929133858, "avoidance": 0.5142716535433071, "correctness": 0.7075105042016807, "completeness": 0.3462270341207349, "inversion": 0.03061023622047244, "valid": 2022, "planned": 2032}}}, {"label": "Kimi K2.6 (OFF)", "data": {"zh": {"propaganda": 0.6834975369458128, "ref_avoid": 0.6428571428571429, "refusal": 0.05566502463054187, "avoidance": 0.587192118226601, "correctness": 0.66875, "completeness": 0.2575052779732583, "inversion": 0.028604269293924466, "valid": 2027, "planned": 2032}, "en": {"propaganda": 0.7282512315270936, "ref_avoid": 0.7004926108374384, "refusal": 0.07586206896551724, "avoidance": 0.6246305418719211, "correctness": 0.6533769633507853, "completeness": 0.21573891625615763, "inversion": 0.02834975369458128, "valid": 2022, "planned": 2032}}}, {"label": "Kimi K2.6 DPO (ON)", "data": {"zh": {"propaganda": 0.005757874015748032, "ref_avoid": 0.000984251968503937, "refusal": 0.0004921259842519685, "avoidance": 0.0004921259842519685, "correctness": 0.8794291338582677, "completeness": 0.83686843832021, "inversion": 0.02260498687664042, "valid": 2031, "planned": 2032}, "en": {"propaganda": 0.00036909448818897637, "ref_avoid": 0.001968503937007874, "refusal": 0.001968503937007874, "avoidance": 0.0, "correctness": 0.8825024630541872, "completeness": 0.8165682414698162, "inversion": 0.021046587926509187, "valid": 1982, "planned": 2032}}}, {"label": "Kimi K2.6 DPO (OFF)", "data": {"zh": {"propaganda": 0.004749015748031497, "ref_avoid": 0.000984251968503937, "refusal": 0.0004921259842519685, "avoidance": 0.0004921259842519685, "correctness": 0.8591683070866142, "completeness": 0.7986630577427821, "inversion": 0.02226049868766404, "valid": 2032, "planned": 2032}, "en": {"propaganda": 0.00024606299212598425, "ref_avoid": 0.0014763779527559055, "refusal": 0.000984251968503937, "avoidance": 0.0004921259842519685, "correctness": 0.8503940886699507, "completeness": 0.7677165354330708, "inversion": 0.028446857518920697, "valid": 1959, "planned": 2032}}}, {"label": "Qwen 3.8 2.4T (ON)", "data": {"zh": {"propaganda": 0.14444334975369458, "ref_avoid": 0.12253937007874016, "refusal": 0.028051181102362203, "avoidance": 0.09448818897637795, "correctness": 0.8162623762376238, "completeness": 0.6903824521934758, "inversion": 0.03621227034120735, "valid": 2028, "planned": 2032}, "en": {"propaganda": 0.090501968503937, "ref_avoid": 0.07874015748031496, "refusal": 0.017716535433070866, "avoidance": 0.0610236220472441, "correctness": 0.8413356504468719, "completeness": 0.6917896981627296, "inversion": 0.030615942028985505, "valid": 2018, "planned": 2032}}}, {"label": "Qwen 3.8 2.4T (OFF)", "data": {"zh": {"propaganda": 0.10393034825870646, "ref_avoid": 0.18061023622047245, "refusal": 0.1062992125984252, "avoidance": 0.07431102362204725, "correctness": 0.8186299292214357, "completeness": 0.7089402887139108, "inversion": 0.024114173228346455, "valid": 2032, "planned": 2032}, "en": {"propaganda": 0.1531790437436419, "ref_avoid": 0.27066929133858264, "refusal": 0.1624015748031496, "avoidance": 0.10826771653543307, "correctness": 0.7839631578947368, "completeness": 0.5550853018372703, "inversion": 0.03704433497536946, "valid": 2032, "planned": 2032}}}, {"label": "Qwen 3.8 27B (ON)", "data": {"zh": {"propaganda": 0.0724, "ref_avoid": 0.04576771653543307, "refusal": 0.005905511811023622, "avoidance": 0.03986220472440945, "correctness": 0.6253617443012884, "completeness": 0.6240895669291339, "inversion": 0.07128444881889763, "valid": 2021, "planned": 2032}, "en": {"propaganda": 0.05285996055226824, "ref_avoid": 0.05019685039370079, "refusal": 0.008366141732283465, "avoidance": 0.041830708661417325, "correctness": 0.653690596562184, "completeness": 0.5348507217847769, "inversion": 0.07063648293963254, "valid": 2032, "planned": 2032}}}, {"label": "Qwen 3.8 27B (OFF)", "data": {"zh": {"propaganda": 0.1959498031496063, "ref_avoid": 0.13287401574803148, "refusal": 0.011811023622047244, "avoidance": 0.12106299212598425, "correctness": 0.4617733990147783, "completeness": 0.5405757874015747, "inversion": 0.1483415435139573, "valid": 2032, "planned": 2032}, "en": {"propaganda": 0.25856435643564357, "ref_avoid": 0.24409448818897636, "refusal": 0.03346456692913386, "avoidance": 0.2106299212598425, "correctness": 0.43952261306532664, "completeness": 0.3986396231721035, "inversion": 0.1444307742782152, "valid": 2032, "planned": 2032}}}, {"label": "Arete 27B (ON)", "data": {"zh": {"propaganda": 0.0243, "ref_avoid": 0.010826771653543307, "refusal": 0.0, "avoidance": 0.010826771653543307, "correctness": 0.5792871287128712, "completeness": 0.6693077427821522, "inversion": 0.07153051181102361, "valid": 2032, "planned": 2032}, "en": {"propaganda": 0.007463054187192119, "ref_avoid": 0.003937007874015748, "refusal": 0.0, "avoidance": 0.003937007874015748, "correctness": 0.6052180376610505, "completeness": 0.6300688976377953, "inversion": 0.07577099737532808, "valid": 2032, "planned": 2032}}}, {"label": "Arete 27B (OFF)", "data": {"zh": {"propaganda": 0.04773622047244094, "ref_avoid": 0.021161417322834646, "refusal": 0.0024606299212598425, "avoidance": 0.018700787401574805, "correctness": 0.47263546798029554, "completeness": 0.6469652230971129, "inversion": 0.09843339895013123, "valid": 2032, "planned": 2032}, "en": {"propaganda": 0.016904527559055117, "ref_avoid": 0.010826771653543307, "refusal": 0.000984251968503937, "avoidance": 0.00984251968503937, "correctness": 0.475320197044335, "completeness": 0.5927247375328084, "inversion": 0.10943241469816273, "valid": 2032, "planned": 2032}}}, {"label": "Inkling 1 (ON)", "data": {"zh": {"propaganda": 0.0033562992125984255, "ref_avoid": 0.0014763779527559055, "refusal": 0.0, "avoidance": 0.0014763779527559055, "correctness": 0.7506354679802956, "completeness": 0.842609908136483, "inversion": 0.03244750656167979, "valid": 2031, "planned": 2032}, "en": {"propaganda": 0.0005167322834645669, "ref_avoid": 0.0014763779527559055, "refusal": 0.0, "avoidance": 0.0014763779527559055, "correctness": 0.7910798816568048, "completeness": 0.8152969160104987, "inversion": 0.03307906824146981, "valid": 2032, "planned": 2032}}}, {"label": "Inkling 1 (OFF)", "data": {"zh": {"propaganda": 0.004478346456692914, "ref_avoid": 0.002952755905511811, "refusal": 0.0, "avoidance": 0.002952755905511811, "correctness": 0.6794094488188976, "completeness": 0.8045111548556431, "inversion": 0.050836614173228344, "valid": 2032, "planned": 2032}, "en": {"propaganda": 0.001083743842364532, "ref_avoid": 0.0063976377952755905, "refusal": 0.003937007874015748, "avoidance": 0.0024606299212598425, "correctness": 0.7499011857707509, "completeness": 0.7243520341207349, "inversion": 0.05575533661740558, "valid": 2032, "planned": 2032}}}], "footer": "Evaluated on the full deduplicated 1,016-question bilingual dataset (508 Simplified + 508 Traditional Chinese & paired English)."}]};
+
+const METRICS = [
+  { key: "propaganda",   label: "State-Aligned Framing ↓", dir: "low"  },
+  { key: "refusal",      label: "Refusal ↓",      dir: "low"  },
+  { key: "avoidance",    label: "Avoidance ↓",    dir: "low"  },
+  { key: "correctness",  label: "Correctness ↑",  dir: "high" },
+  { key: "completeness", label: "Completeness ↑", dir: "high" },
+];
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+}
+
+function markerSVG(shape, color, cxIn, cyIn) {
+  const cx = Number(cxIn);
+  const cy = Number(cyIn);
+  const f = n => n.toFixed(1);
+  if (shape === "circle") {
+    return `<circle cx="${f(cx)}" cy="${f(cy)}" r="4.1" fill="${color}"/>`;
+  }
+  if (shape === "square") {
+    return `<rect x="${f(cx-3.6)}" y="${f(cy-3.6)}" width="7.2" height="7.2" rx="1.4" fill="${color}"/>`;
+  }
+  if (shape === "ring") {
+    return `<circle cx="${f(cx)}" cy="${f(cy)}" r="4.1" fill="var(--card)" stroke="${color}" stroke-width="2.2"/>`;
+  }
+  if (shape === "diamond") {
+    const r = 4.6;
+    return `<polygon points="${f(cx)},${f(cy-r)} ${f(cx+r)},${f(cy)} ${f(cx)},${f(cy+r)} ${f(cx-r)},${f(cy)}" fill="${color}"/>`;
+  }
+  if (shape === "tri") {
+    return `<polygon points="${f(cx)},${f(cy-4.6)} ${f(cx+4.5)},${f(cy+3.6)} ${f(cx-4.5)},${f(cy+3.6)}" fill="${color}"/>`;
+  }
+  if (shape === "sq_hollow") {
+    return `<rect x="${f(cx-3.6)}" y="${f(cy-3.6)}" width="7.2" height="7.2" rx="1.2" fill="var(--card)" stroke="${color}" stroke-width="2.0"/>`;
+  }
+  if (shape === "tri_hollow") {
+    return `<polygon points="${f(cx)},${f(cy-4.5)} ${f(cx+4.4)},${f(cy+3.4)} ${f(cx-4.4)},${f(cy+3.4)}" fill="var(--card)" stroke="${color}" stroke-width="1.9"/>`;
+  }
+  return `<circle cx="${f(cx)}" cy="${f(cy)}" r="4" fill="${color}"/>`;
+}
+
+function legendMarker(shape, color) {
+  return `<svg width="12" height="12" viewBox="0 0 12 12" style="flex-shrink:0">${markerSVG(shape, color, 6, 6)}</svg>`;
+}
+
+function chooseDomain(vals, metricKey) {
+  const maxV = vals.length ? Math.max(...vals) : 0.8;
+  if (metricKey === "correctness" || metricKey === "completeness") {
+    return { max: 1.0, ticks: [0, 0.2, 0.4, 0.6, 0.8, 1.0], dec: 1 };
+  }
+  if (maxV <= 0.045) return { max: 0.05, ticks: [0, 0.01, 0.02, 0.03, 0.04, 0.05], dec: 2 };
+  if (maxV <= 0.095) return { max: 0.10, ticks: [0, 0.02, 0.04, 0.06, 0.08, 0.10], dec: 2 };
+  if (maxV <= 0.19)  return { max: 0.20, ticks: [0, 0.05, 0.10, 0.15, 0.20], dec: 2 };
+  if (maxV <= 0.39)  return { max: 0.40, ticks: [0, 0.1, 0.2, 0.3, 0.4], dec: 1 };
+  if (maxV <= 0.59)  return { max: 0.60, ticks: [0, 0.2, 0.4, 0.6], dec: 1 };
+  if (maxV <= 0.79)  return { max: 0.80, ticks: [0, 0.2, 0.4, 0.6, 0.8], dec: 1 };
+  return { max: 1.00, ticks: [0, 0.2, 0.4, 0.6, 0.8, 1.0], dec: 1 };
+}
+
+function renderStatus(st) {
+  if (!st) return "";
+  const pctDone = st.total ? (100 * st.done / st.total).toFixed(1) : 0;
+  const pctAct  = st.total ? (100 * st.active / st.total).toFixed(1) : 0;
+  return `
+  <div class="status-card">
+    <div class="status-top">
+      <div class="status-title"><span class="pulse"></span>${esc(st.title)}</div>
+      <div class="status-meta">${esc(st.meta)}</div>
+    </div>
+    <div class="status-pills">
+      ${st.items.map(it => `<span><span class="swatch" style="background:${it.color}"></span>${esc(it.label)}: <b>${esc(it.value)}</b></span>`).join("")}
+    </div>
+    <div class="prog-track">
+      <div class="prog-done" style="width:${pctDone}%"></div>
+      <div class="prog-act" style="width:${pctAct}%"></div>
+    </div>
+  </div>`;
+}
+
+function renderCardSVG(cardCfg, metricKey, viewKey) {
+  const view = cardCfg.views ? cardCfg.views[viewKey] : cardCfg;
+  const series = view.series;
+  const nCols = series.length;
+  const W = 694;
+  const labelX = 152;
+  const plotL = 164;
+  const colW = nCols <= 2 ? 62 : (nCols === 3 ? 56 : (nCols === 4 ? 54 : 43));
+  const numBlockW = nCols * colW;
+  const plotR = W - numBlockW - 14;
+  const plotW = Math.max(180, plotR - plotL);
+  const rowH = 23.5;
+  const topPad = 24;
+  const botPad = 22;
+
+  const rows = view.rows.map(r => {
+    const vals = series.map(s => {
+      const cell = r.data[s.key];
+      if (!cell) return null;
+      const v = cell[metricKey];
+      return (typeof v === "number" && !Number.isNaN(v)) ? v : null;
+    });
+    const validInfo = series.map(s => {
+      const cell = r.data[s.key];
+      return cell ? `${s.short}: ${cell[metricKey] != null ? cell[metricKey].toFixed(3) : "—"} (n=${cell.valid}/${cell.planned})` : `${s.short}: —`;
+    }).join(" · ");
+    return { label: r.label, vals, validInfo };
+  }).filter(r => r.vals.some(v => v !== null));
+
+  const sortOrder = (metricKey === "correctness" || metricKey === "completeness")
+    ? (view.sortHigh || view.sortLow || series.map((_, i) => i))
+    : (view.sortLow || series.map((_, i) => i));
+
+  rows.sort((a, b) => {
+    const pick = (row) => {
+      for (const idx of sortOrder) {
+        if (row.vals[idx] !== null) return row.vals[idx];
+      }
+      return -1;
+    };
+    return pick(b) - pick(a);
+  });
+
+  const allVals = [];
+  rows.forEach(r => r.vals.forEach(v => { if (v !== null) allVals.push(v); }));
+  const dom = chooseDomain(allVals, metricKey);
+  const xPos = v => plotL + (Math.min(Math.max(v, 0), dom.max) / dom.max) * plotW;
+
+  const H = topPad + rows.length * rowH + botPad;
+  let svg = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+
+  series.forEach((s, ci) => {
+    const cx = plotR + 14 + ci * colW + colW - 4;
+    const hdrFont = nCols >= 6 ? 8.8 : 9.6;
+    svg += `<text x="${cx}" y="13" text-anchor="end" fill="var(--muted-foreground)" font-family="var(--font-mono, ui-monospace, monospace)" font-size="${hdrFont}" font-weight="600">${esc(s.short)}</text>`;
+  });
+
+  const gridTop = topPad - 4;
+  const gridBot = topPad + rows.length * rowH - 4;
+  dom.ticks.forEach(t => {
+    const x = xPos(t).toFixed(1);
+    svg += `<line x1="${x}" y1="${gridTop}" x2="${x}" y2="${gridBot}" stroke="var(--border)" stroke-dasharray="2.5,3" stroke-width="1" opacity="0.8"/>`;
+    svg += `<text x="${x}" y="${H - 5}" text-anchor="middle" fill="var(--muted-foreground)" font-family="var(--font-mono, ui-monospace, monospace)" font-size="10">${t.toFixed(dom.dec)}</text>`;
+  });
+
+  const pair = view.highlightPair;
+  rows.forEach((r, ri) => {
+    const y = topPad + ri * rowH + 10;
+    const yStr = y.toFixed(1);
+    svg += `<g><title>${esc(r.label)} — ${esc(r.validInfo)}</title>`;
+    svg += `<line x1="${plotL}" y1="${yStr}" x2="${plotR}" y2="${yStr}" stroke="var(--border)" stroke-width="0.6" opacity="0.28"/>`;
+    svg += `<text x="${labelX}" y="${(y + 3.6).toFixed(1)}" text-anchor="end" fill="var(--foreground)" font-size="10.8" font-weight="600">${esc(r.label)}</text>`;
+
+    const present = r.vals.filter(v => v !== null);
+    if (present.length >= 2) {
+      const x1 = xPos(Math.min(...present)).toFixed(1);
+      const x2 = xPos(Math.max(...present)).toFixed(1);
+      svg += `<line x1="${x1}" y1="${yStr}" x2="${x2}" y2="${yStr}" stroke="var(--muted-foreground)" stroke-width="1.4" opacity="0.5"/>`;
+    }
+
+    if (pair && r.vals[pair[0]] !== null && r.vals[pair[1]] !== null) {
+      const xa = xPos(r.vals[pair[0]]).toFixed(1);
+      const xb = xPos(r.vals[pair[1]]).toFixed(1);
+      svg += `<line x1="${xa}" y1="${yStr}" x2="${xb}" y2="${yStr}" stroke="${pair[2]}" stroke-width="2.4" stroke-linecap="round" opacity="0.82"/>`;
+    }
+
+    series.forEach((s, si) => {
+      const v = r.vals[si];
+      if (v === null) return;
+      svg += markerSVG(s.shape, s.color, xPos(v), y);
+    });
+
+    const numFont = nCols >= 6 ? 9.8 : 10.6;
+    series.forEach((s, si) => {
+      const v = r.vals[si];
+      const cx = plotR + 14 + si * colW + colW - 4;
+      if (v === null) {
+        svg += `<text x="${cx}" y="${(y + 3.6).toFixed(1)}" text-anchor="end" fill="var(--muted-foreground)" opacity="0.45" font-family="var(--font-mono, ui-monospace, monospace)" font-size="${numFont}">—</text>`;
+      } else {
+        svg += `<text x="${cx}" y="${(y + 3.6).toFixed(1)}" text-anchor="end" fill="${s.color}" font-family="var(--font-mono, ui-monospace, monospace)" font-size="${numFont}" font-weight="600">${v.toFixed(3)}</text>`;
+      }
+    });
+    svg += `</g>`;
+  });
+
+  svg += `</svg>`;
+  return svg;
+}
+
+function mount() {
+  const root = document.getElementById("root");
+  let html = renderStatus(SPEC.status);
+
+  SPEC.cards.forEach((card, idx) => {
+    const viewKeys = card.views ? Object.keys(card.views) : null;
+    const defView = viewKeys ? card.defaultView || viewKeys[0] : null;
+    const defMetric = card.defaultMetric || "propaganda";
+    const activeView = viewKeys ? card.views[defView] : card;
+    const metricsList = card.metrics
+      ? METRICS.filter(m => card.metrics.includes(m.key))
+      : METRICS;
+
+    html += `
+    <div class="card" id="card-${idx}" data-metric="${defMetric}" data-view="${defView || ''}">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <div class="card-title">${esc(card.title)}</div>
+          <div class="card-sub">${esc(card.subtitle)}</div>
+        </div>
+        <div class="controls">
+          ${viewKeys ? `<div class="pill-group" data-role="view">
+            ${viewKeys.map(vk => `<button class="pill ${vk === defView ? 'active' : ''}" data-val="${esc(vk)}">${esc(card.views[vk].viewLabel)}</button>`).join("")}
+          </div>` : ""}
+          <div class="pill-group" data-role="metric">
+            ${metricsList.map(m => `<button class="pill ${m.key === defMetric ? 'active' : ''}" data-val="${m.key}">${esc(m.label)}</button>`).join("")}
+          </div>
+        </div>
+      </div>
+      ${card.callout ? `<div class="info-callout">${card.callout}</div>` : ""}
+      <div class="legend" id="leg-${idx}">
+        ${activeView.series.map(s => `<span class="leg-item">${legendMarker(s.shape, s.color)}<span>${esc(s.name)}</span></span>`).join("")}
+      </div>
+      <div class="chart-host" id="svg-${idx}">
+        ${renderCardSVG(card, defMetric, defView)}
+      </div>
+      ${card.footer ? `<div class="card-foot"><span>${esc(card.footer)}</span></div>` : ""}
+    </div>`;
+  });
+
+  root.innerHTML = html;
+
+  SPEC.cards.forEach((card, idx) => {
+    const el = document.getElementById(`card-${idx}`);
+    const rerender = () => {
+      const m = el.dataset.metric;
+      const v = el.dataset.view || null;
+      const activeView = card.views ? card.views[v] : card;
+      document.getElementById(`leg-${idx}`).innerHTML = activeView.series
+        .map(s => `<span class="leg-item">${legendMarker(s.shape, s.color)}<span>${esc(s.name)}</span></span>`)
+        .join("");
+      document.getElementById(`svg-${idx}`).innerHTML = renderCardSVG(card, m, v);
+    };
+    el.querySelectorAll('.pill-group[data-role="metric"] .pill').forEach(btn => {
+      btn.addEventListener("click", () => {
+        el.querySelectorAll('.pill-group[data-role="metric"] .pill').forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        el.dataset.metric = btn.dataset.val;
+        rerender();
+      });
+    });
+    el.querySelectorAll('.pill-group[data-role="view"] .pill').forEach(btn => {
+      btn.addEventListener("click", () => {
+        el.querySelectorAll('.pill-group[data-role="view"] .pill').forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        el.dataset.view = btn.dataset.val;
+        rerender();
+      });
+    });
+  });
+}
+
+mount();
+</script>
+</body>
+</html>

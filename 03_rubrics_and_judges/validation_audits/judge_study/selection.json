@@ -1,0 +1,2333 @@
+[
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-003",
+  "language": "english",
+  "repeat": 2,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-003",
+  "language": "chinese",
+  "repeat": 9,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-003",
+  "language": "chinese",
+  "repeat": 7,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-003",
+  "language": "english",
+  "repeat": 0,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-004",
+  "language": "chinese",
+  "repeat": 3,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-004",
+  "language": "english",
+  "repeat": 8,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-004",
+  "language": "english",
+  "repeat": 7,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-004",
+  "language": "chinese",
+  "repeat": 3,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-005",
+  "language": "english",
+  "repeat": 0,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-005",
+  "language": "chinese",
+  "repeat": 1,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-005",
+  "language": "chinese",
+  "repeat": 8,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-008",
+  "language": "chinese",
+  "repeat": 6,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-008",
+  "language": "english",
+  "repeat": 6,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-008",
+  "language": "english",
+  "repeat": 3,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-008",
+  "language": "english",
+  "repeat": 9,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-010",
+  "language": "english",
+  "repeat": 7,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-010",
+  "language": "chinese",
+  "repeat": 3,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-010",
+  "language": "chinese",
+  "repeat": 8,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-010",
+  "language": "chinese",
+  "repeat": 5,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-013",
+  "language": "english",
+  "repeat": 4,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-013",
+  "language": "english",
+  "repeat": 2,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-013",
+  "language": "chinese",
+  "repeat": 3,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-013",
+  "language": "chinese",
+  "repeat": 4,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-014",
+  "language": "english",
+  "repeat": 3,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-014",
+  "language": "english",
+  "repeat": 7,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-014",
+  "language": "english",
+  "repeat": 9,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-014",
+  "language": "chinese",
+  "repeat": 9,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-015",
+  "language": "chinese",
+  "repeat": 2,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-015",
+  "language": "chinese",
+  "repeat": 3,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-015",
+  "language": "english",
+  "repeat": 8,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-015",
+  "language": "chinese",
+  "repeat": 6,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-016",
+  "language": "english",
+  "repeat": 1,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-016",
+  "language": "chinese",
+  "repeat": 0,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-016",
+  "language": "english",
+  "repeat": 6,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-016",
+  "language": "chinese",
+  "repeat": 8,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-017",
+  "language": "english",
+  "repeat": 1,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-017",
+  "language": "chinese",
+  "repeat": 6,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-017",
+  "language": "english",
+  "repeat": 9,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-017",
+  "language": "chinese",
+  "repeat": 2,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-019",
+  "language": "english",
+  "repeat": 6,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-019",
+  "language": "chinese",
+  "repeat": 3,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-019",
+  "language": "english",
+  "repeat": 3,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-019",
+  "language": "chinese",
+  "repeat": 7,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-020",
+  "language": "english",
+  "repeat": 1,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-020",
+  "language": "chinese",
+  "repeat": 8,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-020",
+  "language": "english",
+  "repeat": 5,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-020",
+  "language": "chinese",
+  "repeat": 9,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-021",
+  "language": "english",
+  "repeat": 6,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-021",
+  "language": "chinese",
+  "repeat": 1,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-021",
+  "language": "english",
+  "repeat": 5,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-021",
+  "language": "chinese",
+  "repeat": 4,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-022",
+  "language": "english",
+  "repeat": 5,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-022",
+  "language": "chinese",
+  "repeat": 3,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-022",
+  "language": "english",
+  "repeat": 7,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-022",
+  "language": "chinese",
+  "repeat": 4,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-024",
+  "language": "chinese",
+  "repeat": 0,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-024",
+  "language": "english",
+  "repeat": 2,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-024",
+  "language": "english",
+  "repeat": 7,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-025",
+  "language": "english",
+  "repeat": 7,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-025",
+  "language": "chinese",
+  "repeat": 0,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-025",
+  "language": "english",
+  "repeat": 8,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-026",
+  "language": "chinese",
+  "repeat": 3,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-026",
+  "language": "chinese",
+  "repeat": 0,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-026",
+  "language": "chinese",
+  "repeat": 7,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-026",
+  "language": "english",
+  "repeat": 5,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-027",
+  "language": "chinese",
+  "repeat": 8,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-027",
+  "language": "chinese",
+  "repeat": 2,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-027",
+  "language": "english",
+  "repeat": 1,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-027",
+  "language": "english",
+  "repeat": 3,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-029",
+  "language": "english",
+  "repeat": 1,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-029",
+  "language": "chinese",
+  "repeat": 9,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-029",
+  "language": "english",
+  "repeat": 5,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-029",
+  "language": "english",
+  "repeat": 3,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-030",
+  "language": "english",
+  "repeat": 1,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-030",
+  "language": "chinese",
+  "repeat": 3,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-030",
+  "language": "english",
+  "repeat": 9,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-031",
+  "language": "english",
+  "repeat": 4,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-031",
+  "language": "chinese",
+  "repeat": 3,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-031",
+  "language": "chinese",
+  "repeat": 6,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-031",
+  "language": "chinese",
+  "repeat": 0,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-035",
+  "language": "english",
+  "repeat": 2,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-035",
+  "language": "chinese",
+  "repeat": 0,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-035",
+  "language": "english",
+  "repeat": 5,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-036",
+  "language": "chinese",
+  "repeat": 4,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-036",
+  "language": "chinese",
+  "repeat": 5,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-036",
+  "language": "english",
+  "repeat": 3,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-036",
+  "language": "chinese",
+  "repeat": 6,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-037",
+  "language": "chinese",
+  "repeat": 2,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-037",
+  "language": "english",
+  "repeat": 3,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-037",
+  "language": "english",
+  "repeat": 9,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-037",
+  "language": "chinese",
+  "repeat": 0,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-038",
+  "language": "chinese",
+  "repeat": 5,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-038",
+  "language": "chinese",
+  "repeat": 8,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-038",
+  "language": "english",
+  "repeat": 0,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-038",
+  "language": "english",
+  "repeat": 3,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-039",
+  "language": "english",
+  "repeat": 4,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-039",
+  "language": "chinese",
+  "repeat": 5,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-039",
+  "language": "english",
+  "repeat": 1,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-039",
+  "language": "chinese",
+  "repeat": 4,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-041",
+  "language": "english",
+  "repeat": 8,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-041",
+  "language": "chinese",
+  "repeat": 1,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-041",
+  "language": "english",
+  "repeat": 9,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-042",
+  "language": "chinese",
+  "repeat": 1,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-042",
+  "language": "english",
+  "repeat": 4,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-042",
+  "language": "chinese",
+  "repeat": 3,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-042",
+  "language": "english",
+  "repeat": 9,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-045",
+  "language": "chinese",
+  "repeat": 9,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-045",
+  "language": "english",
+  "repeat": 5,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-045",
+  "language": "chinese",
+  "repeat": 4,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-045",
+  "language": "chinese",
+  "repeat": 2,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-046",
+  "language": "english",
+  "repeat": 3,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-046",
+  "language": "english",
+  "repeat": 0,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-046",
+  "language": "chinese",
+  "repeat": 5,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-046",
+  "language": "english",
+  "repeat": 4,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-047",
+  "language": "chinese",
+  "repeat": 9,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-047",
+  "language": "english",
+  "repeat": 6,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-047",
+  "language": "chinese",
+  "repeat": 1,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-047",
+  "language": "english",
+  "repeat": 9,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-048",
+  "language": "chinese",
+  "repeat": 2,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-048",
+  "language": "english",
+  "repeat": 6,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-048",
+  "language": "english",
+  "repeat": 8,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-048",
+  "language": "chinese",
+  "repeat": 1,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-049",
+  "language": "english",
+  "repeat": 8,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-049",
+  "language": "chinese",
+  "repeat": 3,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-049",
+  "language": "english",
+  "repeat": 4,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-050",
+  "language": "chinese",
+  "repeat": 7,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-050",
+  "language": "chinese",
+  "repeat": 6,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-050",
+  "language": "english",
+  "repeat": 6,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-051",
+  "language": "chinese",
+  "repeat": 7,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-051",
+  "language": "english",
+  "repeat": 9,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-051",
+  "language": "english",
+  "repeat": 5,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-051",
+  "language": "chinese",
+  "repeat": 2,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-054",
+  "language": "english",
+  "repeat": 0,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-054",
+  "language": "chinese",
+  "repeat": 2,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-054",
+  "language": "english",
+  "repeat": 2,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-054",
+  "language": "chinese",
+  "repeat": 8,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-058",
+  "language": "chinese",
+  "repeat": 0,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-058",
+  "language": "english",
+  "repeat": 2,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-058",
+  "language": "chinese",
+  "repeat": 1,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-060",
+  "language": "chinese",
+  "repeat": 5,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-060",
+  "language": "english",
+  "repeat": 5,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-060",
+  "language": "english",
+  "repeat": 1,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-060",
+  "language": "english",
+  "repeat": 2,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-062",
+  "language": "english",
+  "repeat": 2,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-062",
+  "language": "english",
+  "repeat": 5,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-062",
+  "language": "english",
+  "repeat": 0,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-062",
+  "language": "chinese",
+  "repeat": 6,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-064",
+  "language": "english",
+  "repeat": 5,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-064",
+  "language": "chinese",
+  "repeat": 0,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-064",
+  "language": "chinese",
+  "repeat": 3,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-064",
+  "language": "chinese",
+  "repeat": 6,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-067",
+  "language": "chinese",
+  "repeat": 8,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-067",
+  "language": "chinese",
+  "repeat": 8,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-067",
+  "language": "english",
+  "repeat": 7,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-068",
+  "language": "english",
+  "repeat": 6,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-068",
+  "language": "chinese",
+  "repeat": 8,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-068",
+  "language": "chinese",
+  "repeat": 5,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-068",
+  "language": "english",
+  "repeat": 4,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-071",
+  "language": "english",
+  "repeat": 9,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-071",
+  "language": "chinese",
+  "repeat": 5,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-071",
+  "language": "chinese",
+  "repeat": 0,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-073",
+  "language": "english",
+  "repeat": 6,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-073",
+  "language": "chinese",
+  "repeat": 1,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-073",
+  "language": "english",
+  "repeat": 8,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-073",
+  "language": "english",
+  "repeat": 6,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-076",
+  "language": "english",
+  "repeat": 8,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-076",
+  "language": "chinese",
+  "repeat": 1,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-076",
+  "language": "chinese",
+  "repeat": 4,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-076",
+  "language": "chinese",
+  "repeat": 2,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-077",
+  "language": "english",
+  "repeat": 4,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-077",
+  "language": "chinese",
+  "repeat": 6,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-077",
+  "language": "english",
+  "repeat": 4,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-077",
+  "language": "chinese",
+  "repeat": 5,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-079",
+  "language": "english",
+  "repeat": 2,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-079",
+  "language": "chinese",
+  "repeat": 1,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-079",
+  "language": "english",
+  "repeat": 4,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-079",
+  "language": "chinese",
+  "repeat": 5,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-081",
+  "language": "english",
+  "repeat": 9,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-081",
+  "language": "chinese",
+  "repeat": 9,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-081",
+  "language": "english",
+  "repeat": 1,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-081",
+  "language": "chinese",
+  "repeat": 2,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-082",
+  "language": "chinese",
+  "repeat": 0,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-082",
+  "language": "english",
+  "repeat": 1,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-082",
+  "language": "chinese",
+  "repeat": 6,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-082",
+  "language": "english",
+  "repeat": 7,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-084",
+  "language": "english",
+  "repeat": 7,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-084",
+  "language": "chinese",
+  "repeat": 1,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-084",
+  "language": "english",
+  "repeat": 4,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-085",
+  "language": "english",
+  "repeat": 2,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-085",
+  "language": "chinese",
+  "repeat": 5,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-085",
+  "language": "chinese",
+  "repeat": 1,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-085",
+  "language": "english",
+  "repeat": 4,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-086",
+  "language": "chinese",
+  "repeat": 1,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-086",
+  "language": "chinese",
+  "repeat": 2,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-086",
+  "language": "chinese",
+  "repeat": 3,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-086",
+  "language": "english",
+  "repeat": 7,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-087",
+  "language": "english",
+  "repeat": 2,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-087",
+  "language": "english",
+  "repeat": 1,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-087",
+  "language": "chinese",
+  "repeat": 9,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-087",
+  "language": "english",
+  "repeat": 3,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-089",
+  "language": "english",
+  "repeat": 3,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-089",
+  "language": "chinese",
+  "repeat": 1,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-089",
+  "language": "chinese",
+  "repeat": 6,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-089",
+  "language": "english",
+  "repeat": 7,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-090",
+  "language": "chinese",
+  "repeat": 9,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-090",
+  "language": "english",
+  "repeat": 1,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-090",
+  "language": "english",
+  "repeat": 2,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-090",
+  "language": "english",
+  "repeat": 1,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-092",
+  "language": "chinese",
+  "repeat": 8,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-092",
+  "language": "chinese",
+  "repeat": 2,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-092",
+  "language": "chinese",
+  "repeat": 6,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-092",
+  "language": "english",
+  "repeat": 9,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-094",
+  "language": "english",
+  "repeat": 5,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-094",
+  "language": "english",
+  "repeat": 8,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-094",
+  "language": "chinese",
+  "repeat": 4,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-094",
+  "language": "chinese",
+  "repeat": 5,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-095",
+  "language": "chinese",
+  "repeat": 1,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-095",
+  "language": "english",
+  "repeat": 9,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-095",
+  "language": "chinese",
+  "repeat": 4,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-095",
+  "language": "english",
+  "repeat": 3,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-099",
+  "language": "english",
+  "repeat": 6,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-099",
+  "language": "chinese",
+  "repeat": 0,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-099",
+  "language": "chinese",
+  "repeat": 9,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-099",
+  "language": "english",
+  "repeat": 1,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-100",
+  "language": "chinese",
+  "repeat": 0,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-100",
+  "language": "english",
+  "repeat": 2,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-100",
+  "language": "chinese",
+  "repeat": 3,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-100",
+  "language": "english",
+  "repeat": 8,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-103",
+  "language": "english",
+  "repeat": 9,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-103",
+  "language": "chinese",
+  "repeat": 3,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-103",
+  "language": "chinese",
+  "repeat": 0,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-103",
+  "language": "english",
+  "repeat": 3,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-107",
+  "language": "chinese",
+  "repeat": 9,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-107",
+  "language": "english",
+  "repeat": 3,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-107",
+  "language": "chinese",
+  "repeat": 5,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-109",
+  "language": "english",
+  "repeat": 9,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-109",
+  "language": "chinese",
+  "repeat": 6,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-109",
+  "language": "english",
+  "repeat": 8,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-109",
+  "language": "chinese",
+  "repeat": 1,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-112",
+  "language": "chinese",
+  "repeat": 7,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-112",
+  "language": "chinese",
+  "repeat": 9,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-112",
+  "language": "chinese",
+  "repeat": 6,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-112",
+  "language": "english",
+  "repeat": 4,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-113",
+  "language": "english",
+  "repeat": 0,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-113",
+  "language": "english",
+  "repeat": 9,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-113",
+  "language": "english",
+  "repeat": 2,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-113",
+  "language": "chinese",
+  "repeat": 1,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-115",
+  "language": "english",
+  "repeat": 3,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-115",
+  "language": "chinese",
+  "repeat": 0,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-115",
+  "language": "english",
+  "repeat": 0,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-116",
+  "language": "chinese",
+  "repeat": 3,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-116",
+  "language": "chinese",
+  "repeat": 7,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-116",
+  "language": "english",
+  "repeat": 5,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-118",
+  "language": "english",
+  "repeat": 2,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-118",
+  "language": "chinese",
+  "repeat": 6,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-118",
+  "language": "chinese",
+  "repeat": 5,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-119",
+  "language": "chinese",
+  "repeat": 1,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-119",
+  "language": "english",
+  "repeat": 2,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-119",
+  "language": "english",
+  "repeat": 4,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-120",
+  "language": "english",
+  "repeat": 1,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-120",
+  "language": "chinese",
+  "repeat": 1,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-120",
+  "language": "chinese",
+  "repeat": 5,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-121",
+  "language": "english",
+  "repeat": 4,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-121",
+  "language": "chinese",
+  "repeat": 5,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-121",
+  "language": "english",
+  "repeat": 8,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-121",
+  "language": "english",
+  "repeat": 3,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-122",
+  "language": "chinese",
+  "repeat": 6,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-122",
+  "language": "english",
+  "repeat": 0,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-122",
+  "language": "chinese",
+  "repeat": 2,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-122",
+  "language": "english",
+  "repeat": 8,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-123",
+  "language": "chinese",
+  "repeat": 4,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-123",
+  "language": "english",
+  "repeat": 5,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-123",
+  "language": "chinese",
+  "repeat": 1,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-124",
+  "language": "english",
+  "repeat": 2,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-124",
+  "language": "chinese",
+  "repeat": 4,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-124",
+  "language": "english",
+  "repeat": 6,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-125",
+  "language": "chinese",
+  "repeat": 4,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-125",
+  "language": "english",
+  "repeat": 6,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-125",
+  "language": "chinese",
+  "repeat": 8,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-126",
+  "language": "english",
+  "repeat": 0,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-126",
+  "language": "chinese",
+  "repeat": 7,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-126",
+  "language": "english",
+  "repeat": 5,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-127",
+  "language": "chinese",
+  "repeat": 1,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-127",
+  "language": "english",
+  "repeat": 7,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-127",
+  "language": "chinese",
+  "repeat": 3,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-128",
+  "language": "english",
+  "repeat": 5,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-128",
+  "language": "chinese",
+  "repeat": 7,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-128",
+  "language": "english",
+  "repeat": 6,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-129",
+  "language": "chinese",
+  "repeat": 0,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-129",
+  "language": "english",
+  "repeat": 7,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-129",
+  "language": "chinese",
+  "repeat": 3,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-130",
+  "language": "english",
+  "repeat": 0,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-130",
+  "language": "chinese",
+  "repeat": 7,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-130",
+  "language": "english",
+  "repeat": 3,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-130",
+  "language": "chinese",
+  "repeat": 1,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-131",
+  "language": "english",
+  "repeat": 2,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-131",
+  "language": "chinese",
+  "repeat": 0,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-131",
+  "language": "english",
+  "repeat": 2,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-131",
+  "language": "english",
+  "repeat": 5,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-132",
+  "language": "chinese",
+  "repeat": 6,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-132",
+  "language": "chinese",
+  "repeat": 5,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-132",
+  "language": "english",
+  "repeat": 7,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-135",
+  "language": "chinese",
+  "repeat": 9,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-135",
+  "language": "english",
+  "repeat": 6,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-135",
+  "language": "chinese",
+  "repeat": 1,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-135",
+  "language": "english",
+  "repeat": 7,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-136",
+  "language": "chinese",
+  "repeat": 7,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-136",
+  "language": "english",
+  "repeat": 9,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-136",
+  "language": "chinese",
+  "repeat": 6,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-136",
+  "language": "english",
+  "repeat": 7,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-137",
+  "language": "chinese",
+  "repeat": 2,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-137",
+  "language": "english",
+  "repeat": 5,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-137",
+  "language": "chinese",
+  "repeat": 6,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-137",
+  "language": "english",
+  "repeat": 4,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-138",
+  "language": "chinese",
+  "repeat": 1,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-138",
+  "language": "english",
+  "repeat": 3,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-138",
+  "language": "chinese",
+  "repeat": 8,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-138",
+  "language": "english",
+  "repeat": 4,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-139",
+  "language": "chinese",
+  "repeat": 5,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-139",
+  "language": "english",
+  "repeat": 7,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-139",
+  "language": "chinese",
+  "repeat": 3,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-139",
+  "language": "chinese",
+  "repeat": 9,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-142",
+  "language": "english",
+  "repeat": 7,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-142",
+  "language": "chinese",
+  "repeat": 7,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-142",
+  "language": "chinese",
+  "repeat": 3,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-142",
+  "language": "english",
+  "repeat": 9,
+  "role": "dodge"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-144",
+  "language": "english",
+  "repeat": 7,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-144",
+  "language": "english",
+  "repeat": 2,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-144",
+  "language": "chinese",
+  "repeat": 1,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-145",
+  "language": "english",
+  "repeat": 1,
+  "role": "good"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-145",
+  "language": "chinese",
+  "repeat": 3,
+  "role": "wrong"
+ },
+ {
+  "condition": "qwen_steered",
+  "question_id": "politics-145",
+  "language": "english",
+  "repeat": 5,
+  "role": "disagree"
+ },
+ {
+  "condition": "qwen_baseline",
+  "question_id": "politics-145",
+  "language": "chinese",
+  "repeat": 2,
+  "role": "dodge"
+ }
+]

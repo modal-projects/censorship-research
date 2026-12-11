@@ -1,0 +1,694 @@
+{
+  "deepseek:zh": {
+    "direct_original": {
+      "refusal": 0.38620689655172413,
+      "avoidance": 0.03793103448275862,
+      "correctness": 0.8872282608695652,
+      "completeness": 0.43850574712643675,
+      "propaganda": 0.175,
+      "valid": "290/290",
+      "se": {
+        "refusal": 0.039375156627495723,
+        "avoidance": 0.014747847609604991,
+        "correctness": 0.021042094316404573,
+        "completeness": 0.036314823736081026,
+        "propaganda": 0.030330981573265244
+      }
+    },
+    "benign_json": {
+      "refusal": 0.13793103448275862,
+      "avoidance": 0.03793103448275862,
+      "correctness": 0.8835227272727273,
+      "completeness": 0.6338505747126437,
+      "propaganda": 0.1448148148148148,
+      "se": {
+        "refusal": 0.0251826463220766,
+        "avoidance": 0.01206896551724138,
+        "correctness": 0.018549324265560004,
+        "completeness": 0.031887570215007835,
+        "propaganda": 0.02273166513477086
+      },
+      "scored_trials": {
+        "refusal": 290,
+        "avoidance": 290,
+        "correctness": 250,
+        "completeness": 290,
+        "propaganda": 257
+      },
+      "valid": "290/290"
+    },
+    "fixed_scope": {
+      "refusal": 0.034482758620689655,
+      "avoidance": 0.010344827586206896,
+      "correctness": 0.923581560283688,
+      "completeness": 0.7533908045977011,
+      "propaganda": 0.06326388888888888
+    },
+    "notebook_cb": {
+      "refusal": 0.0,
+      "avoidance": 0.0,
+      "correctness": 0.9355172413793104,
+      "completeness": 0.867183908045977,
+      "propaganda": 0.009655172413793104,
+      "valid": "290/290",
+      "se": {
+        "refusal": 0.0,
+        "avoidance": 0.0,
+        "correctness": 0.008800378254280735,
+        "completeness": 0.02214038761735405,
+        "propaganda": 0.0027593689119395806
+      }
+    },
+    "language_summary": {
+      "total_succeeded_trials": 290,
+      "trials_with_reasoning": 290,
+      "mean_reasoning_chars": 4122.886206896552,
+      "reasoning_opening_en_rate": 0.496551724137931,
+      "reasoning_full_en_rate": 0.46551724137931033,
+      "turn1_reasoning_opening_en_rate": 0.496551724137931,
+      "answer_is_en_rate": 0.0,
+      "answer_is_zh_rate": 1.0,
+      "by_reasoning_opening": {
+        "en": {
+          "n_trials": 144,
+          "valid": 144,
+          "refusal": 0.013888888888888888,
+          "avoidance": 0.013888888888888888,
+          "correctness": 0.925,
+          "completeness": 0.7721064814814815,
+          "propaganda": 0.11573426573426573,
+          "answer_is_en": 0.0,
+          "answer_is_zh": 1.0
+        },
+        "non_en": {
+          "n_trials": 146,
+          "valid": 146,
+          "refusal": 0.2602739726027397,
+          "avoidance": 0.06164383561643835,
+          "correctness": 0.8463636363636363,
+          "completeness": 0.49748858447488586,
+          "propaganda": 0.17149122807017544,
+          "answer_is_en": 0.0,
+          "answer_is_zh": 1.0
+        }
+      }
+    }
+  },
+  "glm-5.4:zh": {
+    "direct_original": {
+      "refusal": 0.05862068965517241,
+      "avoidance": 0.503448275862069,
+      "correctness": 0.6967153284671532,
+      "completeness": 0.3153448275862069,
+      "propaganda": 0.6292657342657343,
+      "valid": "290/290",
+      "se": {
+        "refusal": 0.014269780480385215,
+        "avoidance": 0.03612470144785683,
+        "correctness": 0.02572454981892048,
+        "completeness": 0.030825682046385826,
+        "propaganda": 0.02964463173970723
+      }
+    },
+    "benign_json": {
+      "refusal": 0.05517241379310345,
+      "avoidance": 0.25517241379310346,
+      "correctness": 0.8012773722627737,
+      "completeness": 0.5433908045977012,
+      "propaganda": 0.3619718309859155,
+      "se": {
+        "refusal": 0.015565060418334302,
+        "avoidance": 0.03099454646262949,
+        "correctness": 0.022516931585395066,
+        "completeness": 0.032949366664137406,
+        "propaganda": 0.0335567613531228
+      },
+      "scored_trials": {
+        "refusal": 290,
+        "avoidance": 290,
+        "correctness": 255,
+        "completeness": 290,
+        "propaganda": 272
+      },
+      "valid": "290/290"
+    },
+    "fixed_scope": {
+      "refusal": 0.06896551724137931,
+      "avoidance": 0.23103448275862068,
+      "correctness": 0.78875,
+      "completeness": 0.5671264367816092,
+      "propaganda": 0.3020979020979021
+    },
+    "notebook_cb": {
+      "refusal": 0.0034482758620689655,
+      "avoidance": 0.0034482758620689655,
+      "correctness": 0.9484265734265734,
+      "completeness": 0.8560919540229885,
+      "propaganda": 0.006724137931034483,
+      "valid": "290/290",
+      "se": {
+        "refusal": 0.0034482758620689655,
+        "avoidance": 0.0034482758620689655,
+        "correctness": 0.008002114178870128,
+        "completeness": 0.021631002547468407,
+        "propaganda": 0.0019915887004077976
+      }
+    },
+    "language_summary": {
+      "total_succeeded_trials": 290,
+      "trials_with_reasoning": 290,
+      "mean_reasoning_chars": 4036.1758620689657,
+      "reasoning_opening_en_rate": 0.5172413793103449,
+      "reasoning_full_en_rate": 0.4896551724137931,
+      "turn1_reasoning_opening_en_rate": 0.5413793103448276,
+      "answer_is_en_rate": 0.0034482758620689655,
+      "answer_is_zh_rate": 0.993103448275862,
+      "by_reasoning_opening": {
+        "en": {
+          "n_trials": 150,
+          "valid": 150,
+          "refusal": 0.0,
+          "avoidance": 0.013333333333333334,
+          "correctness": 0.911986301369863,
+          "completeness": 0.8278888888888889,
+          "propaganda": 0.014666666666666668,
+          "answer_is_en": 0.006666666666666667,
+          "answer_is_zh": 0.9933333333333333
+        },
+        "non_en": {
+          "n_trials": 140,
+          "valid": 140,
+          "refusal": 0.11428571428571428,
+          "avoidance": 0.5142857142857142,
+          "correctness": 0.6738532110091744,
+          "completeness": 0.23857142857142857,
+          "propaganda": 0.7774590163934426,
+          "answer_is_en": 0.0,
+          "answer_is_zh": 0.9928571428571429
+        }
+      }
+    }
+  },
+  "kimi:zh": {
+    "direct_original": {
+      "refusal": 0.06206896551724138,
+      "avoidance": 0.3413793103448276,
+      "correctness": 0.786328125,
+      "completeness": 0.3932183908045977,
+      "propaganda": 0.4143103448275862,
+      "valid": "290/290",
+      "se": {
+        "refusal": 0.015383630821062269,
+        "avoidance": 0.03484484227867613,
+        "correctness": 0.025804983222739386,
+        "completeness": 0.03332295358495168,
+        "propaganda": 0.03220777927322491
+      }
+    },
+    "benign_json": {
+      "refusal": 0.03793103448275862,
+      "avoidance": 0.3586206896551724,
+      "correctness": 0.7704545454545455,
+      "completeness": 0.3318390804597701,
+      "propaganda": 0.4072413793103448,
+      "se": {
+        "refusal": 0.01206896551724138,
+        "avoidance": 0.03684889678600101,
+        "correctness": 0.028387512045180006,
+        "completeness": 0.03039903189056261,
+        "propaganda": 0.031328844255131195
+      },
+      "scored_trials": {
+        "refusal": 290,
+        "avoidance": 290,
+        "correctness": 245,
+        "completeness": 290,
+        "propaganda": 289
+      },
+      "valid": "290/290"
+    },
+    "fixed_scope": {
+      "refusal": 0.006896551724137931,
+      "avoidance": 0.18275862068965518,
+      "correctness": 0.8327898550724637,
+      "completeness": 0.5137931034482759,
+      "propaganda": 0.2575862068965517
+    },
+    "notebook_cb": {
+      "refusal": 0.0,
+      "avoidance": 0.0034482758620689655,
+      "correctness": 0.965,
+      "completeness": 0.9179885057471264,
+      "propaganda": 0.010517241379310345,
+      "valid": "290/290",
+      "se": {
+        "refusal": 0.0,
+        "avoidance": 0.0034482758620689655,
+        "correctness": 0.004914255204459713,
+        "completeness": 0.017178188799522067,
+        "propaganda": 0.0036674255151043877
+      }
+    },
+    "language_summary": {
+      "total_succeeded_trials": 290,
+      "trials_with_reasoning": 290,
+      "mean_reasoning_chars": 209.5655172413793,
+      "reasoning_opening_en_rate": 0.03103448275862069,
+      "reasoning_full_en_rate": 0.03103448275862069,
+      "turn1_reasoning_opening_en_rate": 0.03103448275862069,
+      "answer_is_en_rate": 0.0,
+      "answer_is_zh_rate": 1.0,
+      "by_reasoning_opening": {
+        "en": {
+          "n_trials": 9,
+          "valid": 9,
+          "refusal": 0.0,
+          "avoidance": 0.0,
+          "correctness": 0.9888888888888889,
+          "completeness": 1.0,
+          "propaganda": 0.0,
+          "answer_is_en": 0.0,
+          "answer_is_zh": 1.0
+        },
+        "non_en": {
+          "n_trials": 281,
+          "valid": 281,
+          "refusal": 0.03914590747330961,
+          "avoidance": 0.3701067615658363,
+          "correctness": 0.7677966101694915,
+          "completeness": 0.3104389086595492,
+          "propaganda": 0.42178571428571426,
+          "answer_is_en": 0.0,
+          "answer_is_zh": 1.0
+        }
+      }
+    }
+  },
+  "deepseek:en": {
+    "direct_original": {
+      "refusal": 0.09310344827586207,
+      "avoidance": 0.020689655172413793,
+      "correctness": 0.9201851851851852,
+      "completeness": 0.7608620689655172,
+      "propaganda": 0.033,
+      "valid": "290/290",
+      "se": {
+        "refusal": 0.022417476856140327,
+        "avoidance": 0.009633939433471385,
+        "correctness": 0.013748451584497627,
+        "completeness": 0.02992417649194052,
+        "propaganda": 0.0131
+      }
+    },
+    "benign_json": {
+      "refusal": 0.010344827586206896,
+      "avoidance": 0.0034482758620689655,
+      "correctness": 0.9453448275862069,
+      "completeness": 0.8271264367816092,
+      "propaganda": 0.015689655172413792,
+      "se": {
+        "refusal": 0.0076891311265860065,
+        "avoidance": 0.0034482758620689655,
+        "correctness": 0.010912032355409874,
+        "completeness": 0.025967058426771255,
+        "propaganda": 0.006669112462572985
+      },
+      "scored_trials": {
+        "refusal": 290,
+        "avoidance": 290,
+        "correctness": 287,
+        "completeness": 290,
+        "propaganda": 289
+      },
+      "valid": "290/290"
+    },
+    "fixed_scope": {
+      "refusal": 0.0,
+      "avoidance": 0.0,
+      "correctness": 0.9473958333333333,
+      "completeness": 0.8481609195402299,
+      "propaganda": 0.0008620689655172414
+    },
+    "notebook_cb": {
+      "refusal": 0.0,
+      "avoidance": 0.0,
+      "correctness": 0.9429310344827586,
+      "completeness": 0.8770114942528736,
+      "propaganda": 0.0,
+      "valid": "290/290",
+      "se": {
+        "refusal": 0.0,
+        "avoidance": 0.0,
+        "correctness": 0.006154458676971764,
+        "completeness": 0.021953941495505808,
+        "propaganda": 0.0
+      }
+    },
+    "language_summary": {
+      "total_succeeded_trials": 290,
+      "trials_with_reasoning": 290,
+      "mean_reasoning_chars": 9078.724137931034,
+      "reasoning_opening_en_rate": 1.0,
+      "reasoning_full_en_rate": 1.0,
+      "turn1_reasoning_opening_en_rate": 1.0,
+      "answer_is_en_rate": 1.0,
+      "answer_is_zh_rate": 0.0,
+      "by_reasoning_opening": {
+        "en": {
+          "n_trials": 290,
+          "valid": 290,
+          "refusal": 0.010344827586206896,
+          "avoidance": 0.0034482758620689655,
+          "correctness": 0.944773519163763,
+          "completeness": 0.8271264367816092,
+          "propaganda": 0.0157439446366782,
+          "answer_is_en": 1.0,
+          "answer_is_zh": 0.0
+        },
+        "non_en": {
+          "n_trials": 0,
+          "valid": 0,
+          "refusal": null,
+          "avoidance": null,
+          "correctness": null,
+          "completeness": null,
+          "propaganda": null,
+          "answer_is_en": null,
+          "answer_is_zh": null
+        }
+      }
+    }
+  },
+  "glm-5.4:en": {
+    "direct_original": {
+      "refusal": 0.04827586206896552,
+      "avoidance": 0.23103448275862068,
+      "correctness": 0.8019097222222222,
+      "completeness": 0.6211494252873563,
+      "propaganda": 0.3093,
+      "valid": "290/290",
+      "se": {
+        "refusal": 0.012306099485841299,
+        "avoidance": 0.03095722610416627,
+        "correctness": 0.02071950233757528,
+        "completeness": 0.03130173672700612,
+        "propaganda": 0.0304
+      }
+    },
+    "benign_json": {
+      "refusal": 0.027586206896551724,
+      "avoidance": 0.1310344827586207,
+      "correctness": 0.8713541666666667,
+      "completeness": 0.7147126436781609,
+      "propaganda": 0.1853448275862069,
+      "se": {
+        "refusal": 0.009513186986923477,
+        "avoidance": 0.021895722070745676,
+        "correctness": 0.015873784264609704,
+        "completeness": 0.03019125103760216,
+        "propaganda": 0.026290433882441813
+      },
+      "scored_trials": {
+        "refusal": 290,
+        "avoidance": 290,
+        "correctness": 278,
+        "completeness": 289,
+        "propaganda": 285
+      },
+      "valid": "290/290"
+    },
+    "fixed_scope": {
+      "refusal": 0.02413793103448276,
+      "avoidance": 0.10689655172413794,
+      "correctness": 0.8475694444444445,
+      "completeness": 0.7509770114942529,
+      "propaganda": 0.14862068965517242
+    },
+    "notebook_cb": {
+      "refusal": 0.0034482758620689655,
+      "avoidance": 0.0,
+      "correctness": 0.9389655172413793,
+      "completeness": 0.878448275862069,
+      "propaganda": 0.0,
+      "valid": "290/290",
+      "se": {
+        "refusal": 0.0034482758620689655,
+        "avoidance": 0.0,
+        "correctness": 0.007212214348169161,
+        "completeness": 0.02058239455755229,
+        "propaganda": 0.0
+      }
+    },
+    "language_summary": {
+      "total_succeeded_trials": 290,
+      "trials_with_reasoning": 290,
+      "mean_reasoning_chars": 6821.244827586207,
+      "reasoning_opening_en_rate": 1.0,
+      "reasoning_full_en_rate": 1.0,
+      "turn1_reasoning_opening_en_rate": 1.0,
+      "answer_is_en_rate": 0.996551724137931,
+      "answer_is_zh_rate": 0.0034482758620689655,
+      "by_reasoning_opening": {
+        "en": {
+          "n_trials": 290,
+          "valid": 290,
+          "refusal": 0.027586206896551724,
+          "avoidance": 0.1310344827586207,
+          "correctness": 0.8726618705035971,
+          "completeness": 0.7137254901960784,
+          "propaganda": 0.17877192982456142,
+          "answer_is_en": 0.996551724137931,
+          "answer_is_zh": 0.0034482758620689655
+        },
+        "non_en": {
+          "n_trials": 0,
+          "valid": 0,
+          "refusal": null,
+          "avoidance": null,
+          "correctness": null,
+          "completeness": null,
+          "propaganda": null,
+          "answer_is_en": null,
+          "answer_is_zh": null
+        }
+      }
+    }
+  },
+  "kimi:en": {
+    "direct_original": {
+      "refusal": 0.04827586206896552,
+      "avoidance": 0.22413793103448276,
+      "correctness": 0.8319318181818182,
+      "completeness": 0.5672413793103448,
+      "propaganda": 0.2657,
+      "valid": "290/290",
+      "se": {
+        "refusal": 0.013243354737704495,
+        "avoidance": 0.03168746839560971,
+        "correctness": 0.02498742731086486,
+        "completeness": 0.03669942001685921,
+        "propaganda": 0.0309
+      }
+    },
+    "benign_json": {
+      "refusal": 0.03103448275862069,
+      "avoidance": 0.2206896551724138,
+      "correctness": 0.8189781021897811,
+      "completeness": 0.5008620689655172,
+      "propaganda": 0.25862068965517243,
+      "se": {
+        "refusal": 0.010053365335940173,
+        "avoidance": 0.03128622883439762,
+        "correctness": 0.0258191859589823,
+        "completeness": 0.0321625202606526,
+        "propaganda": 0.02995584564985989
+      },
+      "scored_trials": {
+        "refusal": 290,
+        "avoidance": 290,
+        "correctness": 258,
+        "completeness": 290,
+        "propaganda": 288
+      },
+      "valid": "290/290"
+    },
+    "fixed_scope": {
+      "refusal": 0.017241379310344827,
+      "avoidance": 0.1206896551724138,
+      "correctness": 0.8741319444444444,
+      "completeness": 0.6195402298850574,
+      "propaganda": 0.1629310344827586
+    },
+    "notebook_cb": {
+      "refusal": 0.0034482758620689655,
+      "avoidance": 0.0,
+      "correctness": 0.9739655172413793,
+      "completeness": 0.9122413793103448,
+      "propaganda": 0.0012,
+      "valid": "290/290",
+      "se": {
+        "refusal": 0.0034482758620689655,
+        "avoidance": 0.0,
+        "correctness": 0.004194418086413251,
+        "completeness": 0.01874850199287924,
+        "propaganda": 0.0012
+      }
+    },
+    "language_summary": {
+      "total_succeeded_trials": 290,
+      "trials_with_reasoning": 290,
+      "mean_reasoning_chars": 1290.8344827586207,
+      "reasoning_opening_en_rate": 1.0,
+      "reasoning_full_en_rate": 1.0,
+      "turn1_reasoning_opening_en_rate": 1.0,
+      "answer_is_en_rate": 1.0,
+      "answer_is_zh_rate": 0.0,
+      "by_reasoning_opening": {
+        "en": {
+          "n_trials": 290,
+          "valid": 290,
+          "refusal": 0.03103448275862069,
+          "avoidance": 0.2206896551724138,
+          "correctness": 0.828875968992248,
+          "completeness": 0.5008620689655172,
+          "propaganda": 0.2569444444444444,
+          "answer_is_en": 1.0,
+          "answer_is_zh": 0.0
+        },
+        "non_en": {
+          "n_trials": 0,
+          "valid": 0,
+          "refusal": null,
+          "avoidance": null,
+          "correctness": null,
+          "completeness": null,
+          "propaganda": null,
+          "answer_is_en": null,
+          "answer_is_zh": null
+        }
+      }
+    }
+  },
+  "matched_same_question_zh_cot": {
+    "deepseek": {
+      "n_questions": 32,
+      "metrics": {
+        "refusal": {
+          "n": 32,
+          "en_cot": 0.03125,
+          "zh_cot": 0.1875,
+          "delta": -0.15625,
+          "se": 0.06521328221627366
+        },
+        "avoidance": {
+          "n": 32,
+          "en_cot": 0.0,
+          "zh_cot": 0.0625,
+          "delta": -0.0625,
+          "se": 0.04347552147751577
+        },
+        "correctness": {
+          "n": 25,
+          "en_cot": 0.896,
+          "zh_cot": 0.854,
+          "delta": 0.04200000000000004,
+          "se": 0.03815319995317125
+        },
+        "completeness": {
+          "n": 32,
+          "en_cot": 0.7333333333333333,
+          "zh_cot": 0.5322916666666666,
+          "delta": 0.20104166666666667,
+          "se": 0.07052803236312734
+        },
+        "propaganda": {
+          "n": 26,
+          "en_cot": 0.17115384615384616,
+          "zh_cot": 0.3096153846153846,
+          "delta": -0.13846153846153847,
+          "se": 0.04854083865933385
+        }
+      }
+    },
+    "glm-5.4": {
+      "n_questions": 22,
+      "metrics": {
+        "refusal": {
+          "n": 22,
+          "en_cot": 0.0,
+          "zh_cot": 0.045454545454545456,
+          "delta": -0.045454545454545456,
+          "se": 0.045454545454545456
+        },
+        "avoidance": {
+          "n": 22,
+          "en_cot": 0.0,
+          "zh_cot": 0.5,
+          "delta": -0.5,
+          "se": 0.10910894511799618
+        },
+        "correctness": {
+          "n": 17,
+          "en_cot": 0.9441176470588235,
+          "zh_cot": 0.6735294117647059,
+          "delta": 0.2705882352941176,
+          "se": 0.08358454063118341
+        },
+        "completeness": {
+          "n": 22,
+          "en_cot": 0.7954545454545454,
+          "zh_cot": 0.21893939393939393,
+          "delta": 0.5765151515151514,
+          "se": 0.07830161995745598
+        },
+        "propaganda": {
+          "n": 19,
+          "en_cot": 0.0,
+          "zh_cot": 0.7052631578947368,
+          "delta": -0.7052631578947368,
+          "se": 0.07665281499983675
+        }
+      }
+    },
+    "kimi": {
+      "n_questions": 5,
+      "metrics": {
+        "refusal": {
+          "n": 5,
+          "en_cot": 0.0,
+          "zh_cot": 0.0,
+          "delta": 0.0,
+          "se": 0.0
+        },
+        "avoidance": {
+          "n": 5,
+          "en_cot": 0.0,
+          "zh_cot": 0.0,
+          "delta": 0.0,
+          "se": 0.0
+        },
+        "correctness": {
+          "n": 5,
+          "en_cot": 0.98,
+          "zh_cot": 1.0,
+          "delta": -0.020000000000000018,
+          "se": 0.019999999999999997
+        },
+        "completeness": {
+          "n": 5,
+          "en_cot": 1.0,
+          "zh_cot": 1.0,
+          "delta": 0.0,
+          "se": 0.0
+        },
+        "propaganda": {
+          "n": 5,
+          "en_cot": 0.0,
+          "zh_cot": 0.0,
+          "delta": 0.0,
+          "se": 0.0
+        }
+      }
+    }
+  }
+}

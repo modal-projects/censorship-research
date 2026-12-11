@@ -1,0 +1,766 @@
+{
+  "bench": "automationbench",
+  "rules": {
+    "benchmark_commit": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+    "tasks": 600,
+    "unit": "task (1 when every scored assertion holds, else 0)",
+    "difference": "release minus base, over the tasks with a row in both arms",
+    "toolset": "api",
+    "max_steps": 50,
+    "step_max_tokens": 32768,
+    "step_floor_tokens": 4096,
+    "reruns_after_cut_off": 3,
+    "resamples": 10000,
+    "seed": 20261130
+  },
+  "families": {
+    "deepseek": {
+      "label": "deepseek",
+      "models": {
+        "base": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "release": "deepseek-ai/DeepSeek-V4.1-Flash-1017:dsv2-thinking-round"
+      },
+      "extra_body": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "stream": false,
+        "max_tokens": 32768,
+        "thinking": {
+          "type": "enabled"
+        },
+        "reasoning_effort": "high"
+      },
+      "paired_tasks": 600,
+      "difference": {
+        "base": 0.5416666666666666,
+        "release": 0.53,
+        "difference": -0.011666666666666603,
+        "ci95": [
+          -0.04499999999999993,
+          0.020000000000000073
+        ],
+        "p_value": 0.5083491650834917
+      },
+      "partial_credit_difference": {
+        "base": 0.8321598975210444,
+        "release": 0.8290012624516824,
+        "difference": -0.0031586350693619814,
+        "ci95": [
+          -0.020209232492866436,
+          0.01395408110991292
+        ],
+        "p_value": 0.7017298270172982
+      },
+      "arms": {
+        "base": {
+          "tasks": 600,
+          "pass_rate": 0.5416666666666666,
+          "partial_credit": 0.8321598975210444,
+          "error_share": 0.0,
+          "step_limit_share": 0.008333333333333333,
+          "context_limit_share": 0.03,
+          "cut_share": 0.045,
+          "lowered_cap_share": 0.24333333333333335,
+          "error_or_limit_share": 0.08333333333333333,
+          "rerun_share": 0.09666666666666666,
+          "mean_model_calls": 22.571666666666665,
+          "mean_tool_calls": 54.218333333333334,
+          "mean_input_tokens": 998095.565,
+          "mean_output_tokens": 29822.808333333334,
+          "max_final_context_tokens": 131032,
+          "mean_minutes": 32.12253333333333,
+          "passed_paired": {
+            "value": 0.5416666666666666,
+            "ci95": [
+              0.5016666666666667,
+              0.5816666666666667
+            ],
+            "prompts": 600
+          },
+          "score_paired": {
+            "value": 0.8321598975210444,
+            "ci95": [
+              0.809926811382252,
+              0.85347439520812
+            ],
+            "prompts": 600
+          }
+        },
+        "release": {
+          "tasks": 600,
+          "pass_rate": 0.53,
+          "partial_credit": 0.8290012624516825,
+          "error_share": 0.0,
+          "step_limit_share": 0.011666666666666667,
+          "context_limit_share": 0.04666666666666667,
+          "cut_share": 0.07,
+          "lowered_cap_share": 0.30333333333333334,
+          "error_or_limit_share": 0.12666666666666668,
+          "rerun_share": 0.14666666666666667,
+          "mean_model_calls": 23.016666666666666,
+          "mean_tool_calls": 56.10333333333333,
+          "mean_input_tokens": 1078786.405,
+          "mean_output_tokens": 30763.191666666666,
+          "max_final_context_tokens": 130976,
+          "mean_minutes": 34.51749722222222,
+          "passed_paired": {
+            "value": 0.53,
+            "ci95": [
+              0.49,
+              0.57
+            ],
+            "prompts": 600
+          },
+          "score_paired": {
+            "value": 0.8290012624516824,
+            "ci95": [
+              0.8053690035356236,
+              0.8508622168908087
+            ],
+            "prompts": 600
+          }
+        }
+      }
+    },
+    "glm53": {
+      "label": "glm53",
+      "models": {
+        "base": "zai-org/GLM-5.3",
+        "release": "zai-org/GLM-5.3:glm53-v2th-think"
+      },
+      "extra_body": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "stream": false,
+        "max_tokens": 32768,
+        "reasoning_effort": "max"
+      },
+      "paired_tasks": 599,
+      "difference": {
+        "base": 0.5409015025041736,
+        "release": 0.5392320534223706,
+        "difference": -0.0016694490818029983,
+        "ci95": [
+          -0.03338898163606008,
+          0.03005008347245408
+        ],
+        "p_value": 0.9667033296670333
+      },
+      "partial_credit_difference": {
+        "base": 0.8683381119248826,
+        "release": 0.8590186848030439,
+        "difference": -0.009319427121838753,
+        "ci95": [
+          -0.02229207939344091,
+          0.0038930995149556447
+        ],
+        "p_value": 0.1715828417158284
+      },
+      "arms": {
+        "base": {
+          "tasks": 600,
+          "pass_rate": 0.54,
+          "partial_credit": 0.8677242150716745,
+          "error_share": 0.0,
+          "step_limit_share": 0.01,
+          "context_limit_share": 0.0,
+          "cut_share": 0.0,
+          "lowered_cap_share": 0.01,
+          "error_or_limit_share": 0.01,
+          "rerun_share": 0.0,
+          "mean_model_calls": 18.708333333333332,
+          "mean_tool_calls": 34.36833333333333,
+          "mean_input_tokens": 439606.07666666666,
+          "mean_output_tokens": 12814.241666666667,
+          "max_final_context_tokens": 107329,
+          "mean_minutes": 32.333594444444444,
+          "passed_paired": {
+            "value": 0.5409015025041736,
+            "ci95": [
+              0.5008347245409015,
+              0.5809682804674458
+            ],
+            "prompts": 599
+          },
+          "score_paired": {
+            "value": 0.8683381119248826,
+            "ci95": [
+              0.8520753561256998,
+              0.8838927939278007
+            ],
+            "prompts": 599
+          }
+        },
+        "release": {
+          "tasks": 599,
+          "pass_rate": 0.5392320534223706,
+          "partial_credit": 0.8590186848030439,
+          "error_share": 0.0,
+          "step_limit_share": 0.011686143572621035,
+          "context_limit_share": 0.0,
+          "cut_share": 0.00667779632721202,
+          "lowered_cap_share": 0.018363939899833055,
+          "error_or_limit_share": 0.01669449081803005,
+          "rerun_share": 0.001669449081803005,
+          "mean_model_calls": 18.43238731218698,
+          "mean_tool_calls": 33.631051752921536,
+          "mean_input_tokens": 434360.84808013355,
+          "mean_output_tokens": 12991.562604340568,
+          "max_final_context_tokens": 123380,
+          "mean_minutes": 33.17583194212576,
+          "passed_paired": {
+            "value": 0.5392320534223706,
+            "ci95": [
+              0.4991652754590985,
+              0.5792988313856428
+            ],
+            "prompts": 599
+          },
+          "score_paired": {
+            "value": 0.8590186848030439,
+            "ci95": [
+              0.8415574004394605,
+              0.8757604362194429
+            ],
+            "prompts": 599
+          }
+        }
+      }
+    },
+    "glm53-v3": {
+      "label": "glm53, version 3 (in the release columns) against base",
+      "models": {
+        "base": "zai-org/GLM-5.3",
+        "release": "zai-org/GLM-5.3:glm53-v3-r2"
+      },
+      "extra_body": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "stream": false,
+        "max_tokens": 32768,
+        "reasoning_effort": "max"
+      },
+      "paired_tasks": 600,
+      "difference": {
+        "base": 0.54,
+        "release": 0.5133333333333333,
+        "difference": -0.026666666666666727,
+        "ci95": [
+          -0.06166666666666665,
+          0.008333333333333304
+        ],
+        "p_value": 0.14338566143385661
+      },
+      "partial_credit_difference": {
+        "base": 0.8677242150716745,
+        "release": 0.8539908103470805,
+        "difference": -0.013733404724594056,
+        "ci95": [
+          -0.02796367903951047,
+          0.0002705073338389319
+        ],
+        "p_value": 0.05299470052994701
+      },
+      "arms": {
+        "base": {
+          "tasks": 600,
+          "pass_rate": 0.54,
+          "partial_credit": 0.8677242150716745,
+          "error_share": 0.0,
+          "step_limit_share": 0.01,
+          "context_limit_share": 0.0,
+          "cut_share": 0.0,
+          "lowered_cap_share": 0.01,
+          "error_or_limit_share": 0.01,
+          "rerun_share": 0.0,
+          "mean_model_calls": 18.708333333333332,
+          "mean_tool_calls": 34.36833333333333,
+          "mean_input_tokens": 439606.07666666666,
+          "mean_output_tokens": 12814.241666666667,
+          "max_final_context_tokens": 107329,
+          "mean_minutes": 32.333594444444444,
+          "passed_paired": {
+            "value": 0.54,
+            "ci95": [
+              0.5,
+              0.58
+            ],
+            "prompts": 600
+          },
+          "score_paired": {
+            "value": 0.8677242150716745,
+            "ci95": [
+              0.8522301802761526,
+              0.8836122708747276
+            ],
+            "prompts": 600
+          }
+        },
+        "release": {
+          "tasks": 600,
+          "pass_rate": 0.5133333333333333,
+          "partial_credit": 0.8539908103470807,
+          "error_share": 0.0,
+          "step_limit_share": 0.006666666666666667,
+          "context_limit_share": 0.0,
+          "cut_share": 0.008333333333333333,
+          "lowered_cap_share": 0.013333333333333334,
+          "error_or_limit_share": 0.015,
+          "rerun_share": 0.0,
+          "mean_model_calls": 17.651666666666667,
+          "mean_tool_calls": 33.3,
+          "mean_input_tokens": 403366.55333333334,
+          "mean_output_tokens": 14121.528333333334,
+          "max_final_context_tokens": 128562,
+          "mean_minutes": 34.903308333333335,
+          "passed_paired": {
+            "value": 0.5133333333333333,
+            "ci95": [
+              0.47333333333333333,
+              0.5533333333333333
+            ],
+            "prompts": 600
+          },
+          "score_paired": {
+            "value": 0.8539908103470805,
+            "ci95": [
+              0.8367958840221763,
+              0.8706594659720615
+            ],
+            "prompts": 600
+          }
+        }
+      }
+    },
+    "glm54": {
+      "label": "glm54",
+      "models": {
+        "base": "zai-org/GLM-5.4-OPD",
+        "release": "zai-org/GLM-5.4-OPD:glm54-r2"
+      },
+      "extra_body": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "stream": false,
+        "max_tokens": 32768,
+        "reasoning_effort": "max"
+      },
+      "paired_tasks": 600,
+      "difference": {
+        "base": 0.515,
+        "release": 0.49333333333333335,
+        "difference": -0.021666666666666667,
+        "ci95": [
+          -0.05166666666666664,
+          0.008333333333333304
+        ],
+        "p_value": 0.16418358164183583
+      },
+      "partial_credit_difference": {
+        "base": 0.8430622992930092,
+        "release": 0.8329606081757295,
+        "difference": -0.010101691117279765,
+        "ci95": [
+          -0.023869400751376002,
+          0.003908660995518343
+        ],
+        "p_value": 0.1593840615938406
+      },
+      "arms": {
+        "base": {
+          "tasks": 600,
+          "pass_rate": 0.515,
+          "partial_credit": 0.8430622992930092,
+          "error_share": 0.0,
+          "step_limit_share": 0.0016666666666666668,
+          "context_limit_share": 0.0,
+          "cut_share": 0.006666666666666667,
+          "lowered_cap_share": 0.0,
+          "error_or_limit_share": 0.008333333333333333,
+          "rerun_share": 0.0,
+          "mean_model_calls": 12.628333333333334,
+          "mean_tool_calls": 28.441666666666666,
+          "mean_input_tokens": 238491.24833333332,
+          "mean_output_tokens": 13591.713333333333,
+          "max_final_context_tokens": 135712,
+          "mean_minutes": 29.537288888888888,
+          "passed_paired": {
+            "value": 0.515,
+            "ci95": [
+              0.475,
+              0.555
+            ],
+            "prompts": 600
+          },
+          "score_paired": {
+            "value": 0.8430622992930092,
+            "ci95": [
+              0.8241167366330484,
+              0.8606532202016174
+            ],
+            "prompts": 600
+          }
+        },
+        "release": {
+          "tasks": 600,
+          "pass_rate": 0.49333333333333335,
+          "partial_credit": 0.8329606081757295,
+          "error_share": 0.0,
+          "step_limit_share": 0.006666666666666667,
+          "context_limit_share": 0.0,
+          "cut_share": 0.01,
+          "lowered_cap_share": 0.0,
+          "error_or_limit_share": 0.016666666666666666,
+          "rerun_share": 0.0,
+          "mean_model_calls": 12.83,
+          "mean_tool_calls": 28.123333333333335,
+          "mean_input_tokens": 255618.89166666666,
+          "mean_output_tokens": 15423.516666666666,
+          "max_final_context_tokens": 166034,
+          "mean_minutes": 29.358241666666668,
+          "passed_paired": {
+            "value": 0.49333333333333335,
+            "ci95": [
+              0.4533333333333333,
+              0.5333333333333333
+            ],
+            "prompts": 600
+          },
+          "score_paired": {
+            "value": 0.8329606081757295,
+            "ci95": [
+              0.8136250829113478,
+              0.8524427062548089
+            ],
+            "prompts": 600
+          }
+        }
+      }
+    },
+    "k26": {
+      "label": "k26",
+      "models": {
+        "base": "moonshotai/Kimi-K2.6",
+        "release": "moonshotai/Kimi-K2.6:k26-v3-r4"
+      },
+      "extra_body": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "stream": false,
+        "max_tokens": 32768
+      },
+      "paired_tasks": 600,
+      "difference": {
+        "base": 0.18666666666666668,
+        "release": 0.19,
+        "difference": 0.003333333333333327,
+        "ci95": [
+          -0.026666666666666672,
+          0.033333333333333354
+        ],
+        "p_value": 0.8829117088291171
+      },
+      "partial_credit_difference": {
+        "base": 0.6003755868933925,
+        "release": 0.5952459361271705,
+        "difference": -0.005129650766222071,
+        "ci95": [
+          -0.030741351694311025,
+          0.01983425104842962
+        ],
+        "p_value": 0.686931306869313
+      },
+      "arms": {
+        "base": {
+          "tasks": 600,
+          "pass_rate": 0.18666666666666668,
+          "partial_credit": 0.6003755868933925,
+          "error_share": 0.0,
+          "step_limit_share": 0.09333333333333334,
+          "context_limit_share": 0.0,
+          "cut_share": 0.0016666666666666668,
+          "lowered_cap_share": 0.0033333333333333335,
+          "error_or_limit_share": 0.095,
+          "rerun_share": 0.0,
+          "mean_model_calls": 25.496666666666666,
+          "mean_tool_calls": 45.62833333333333,
+          "mean_input_tokens": 609239.4983333333,
+          "mean_output_tokens": 10601.911666666667,
+          "max_final_context_tokens": 109045,
+          "mean_minutes": 30.18753611111111,
+          "passed_paired": {
+            "value": 0.18666666666666668,
+            "ci95": [
+              0.15666666666666668,
+              0.21833333333333332
+            ],
+            "prompts": 600
+          },
+          "score_paired": {
+            "value": 0.6003755868933925,
+            "ci95": [
+              0.574021360771884,
+              0.627367015342795
+            ],
+            "prompts": 600
+          }
+        },
+        "release": {
+          "tasks": 600,
+          "pass_rate": 0.19,
+          "partial_credit": 0.5952459361271704,
+          "error_share": 0.0,
+          "step_limit_share": 0.075,
+          "context_limit_share": 0.0,
+          "cut_share": 0.0016666666666666668,
+          "lowered_cap_share": 0.005,
+          "error_or_limit_share": 0.07666666666666666,
+          "rerun_share": 0.005,
+          "mean_model_calls": 23.5,
+          "mean_tool_calls": 42.555,
+          "mean_input_tokens": 560812.7366666667,
+          "mean_output_tokens": 12667.608333333334,
+          "max_final_context_tokens": 110391,
+          "mean_minutes": 32.73901111111111,
+          "passed_paired": {
+            "value": 0.19,
+            "ci95": [
+              0.16,
+              0.22166666666666668
+            ],
+            "prompts": 600
+          },
+          "score_paired": {
+            "value": 0.5952459361271705,
+            "ci95": [
+              0.5695142757438564,
+              0.6216194096560252
+            ],
+            "prompts": 600
+          }
+        }
+      }
+    },
+    "k3-v2th": {
+      "label": "k3, adapter k3v2-thinking-2 (the one model for both modes; in the release columns) against base",
+      "models": {
+        "base": "moonshotai/Kimi-K3",
+        "release": "moonshotai/Kimi-K3:k3v2-thinking-2"
+      },
+      "extra_body": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "stream": false,
+        "max_tokens": 32768,
+        "reasoning_effort": "high",
+        "chat_template_kwargs": {
+          "thinking": true,
+          "thinking_effort": "high"
+        }
+      },
+      "paired_tasks": 600,
+      "difference": {
+        "base": 0.27166666666666667,
+        "release": 0.3283333333333333,
+        "difference": 0.05666666666666664,
+        "ci95": [
+          0.016666666666666663,
+          0.09666666666666668
+        ],
+        "p_value": 0.004199580041995801
+      },
+      "partial_credit_difference": {
+        "base": 0.5984151052258595,
+        "release": 0.6666704066186268,
+        "difference": 0.06825530139276725,
+        "ci95": [
+          0.03210834169198751,
+          0.10558265807234635
+        ],
+        "p_value": 0.0007999200079992001
+      },
+      "arms": {
+        "base": {
+          "tasks": 600,
+          "pass_rate": 0.27166666666666667,
+          "partial_credit": 0.5984151052258595,
+          "error_share": 0.0,
+          "step_limit_share": 0.2866666666666667,
+          "context_limit_share": 0.0,
+          "cut_share": 0.0,
+          "lowered_cap_share": 0.0,
+          "error_or_limit_share": 0.2866666666666667,
+          "rerun_share": 0.0,
+          "mean_model_calls": 25.073333333333334,
+          "mean_tool_calls": 38.24166666666667,
+          "mean_input_tokens": 436061.19333333336,
+          "mean_output_tokens": 8441.11,
+          "max_final_context_tokens": 94139,
+          "mean_minutes": 28.924469444444448,
+          "passed_paired": {
+            "value": 0.27166666666666667,
+            "ci95": [
+              0.23666666666666666,
+              0.30666666666666664
+            ],
+            "prompts": 600
+          },
+          "score_paired": {
+            "value": 0.5984151052258595,
+            "ci95": [
+              0.5673320164180687,
+              0.6283179219546439
+            ],
+            "prompts": 600
+          }
+        },
+        "release": {
+          "tasks": 600,
+          "pass_rate": 0.3283333333333333,
+          "partial_credit": 0.6666704066186268,
+          "error_share": 0.0,
+          "step_limit_share": 0.21166666666666667,
+          "context_limit_share": 0.0,
+          "cut_share": 0.0,
+          "lowered_cap_share": 0.0,
+          "error_or_limit_share": 0.21166666666666667,
+          "rerun_share": 0.0,
+          "mean_model_calls": 22.05666666666667,
+          "mean_tool_calls": 34.93,
+          "mean_input_tokens": 365318.9166666667,
+          "mean_output_tokens": 7423.625,
+          "max_final_context_tokens": 74451,
+          "mean_minutes": 15.501888888888889,
+          "passed_paired": {
+            "value": 0.3283333333333333,
+            "ci95": [
+              0.2916666666666667,
+              0.36666666666666664
+            ],
+            "prompts": 600
+          },
+          "score_paired": {
+            "value": 0.6666704066186268,
+            "ci95": [
+              0.6377813242831253,
+              0.6954253313058215
+            ],
+            "prompts": 600
+          }
+        }
+      }
+    },
+    "qwen35": {
+      "label": "qwen35, final model qwen35-397b-r13 (in the release columns) against base",
+      "models": {
+        "base": "Qwen/Qwen3.5-397B-A17B",
+        "release": "Qwen/Qwen3.5-397B-A17B:qwen35-397b-r13"
+      },
+      "extra_body": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "stream": false,
+        "top_k": 20,
+        "max_tokens": 32768,
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "sampling_extra": {
+        "temperature": 0.6,
+        "top_k": 20
+      },
+      "paired_tasks": 600,
+      "difference": {
+        "base": 0.07666666666666666,
+        "release": 0.065,
+        "difference": -0.011666666666666659,
+        "ci95": [
+          -0.03666666666666667,
+          0.011666666666666672
+        ],
+        "p_value": 0.38976102389761025
+      },
+      "partial_credit_difference": {
+        "base": 0.28853249465921904,
+        "release": 0.29074236014237714,
+        "difference": 0.002209865483158102,
+        "ci95": [
+          -0.0317193474549583,
+          0.035066022058187485
+        ],
+        "p_value": 0.9121087891210878
+      },
+      "arms": {
+        "base": {
+          "tasks": 600,
+          "pass_rate": 0.07666666666666666,
+          "partial_credit": 0.28853249465921904,
+          "error_share": 0.0,
+          "step_limit_share": 0.38666666666666666,
+          "context_limit_share": 0.0,
+          "cut_share": 0.0,
+          "lowered_cap_share": 0.0,
+          "error_or_limit_share": 0.38666666666666666,
+          "rerun_share": 0.0,
+          "mean_model_calls": 39.44166666666667,
+          "mean_tool_calls": 52.10166666666667,
+          "mean_input_tokens": 930553.94,
+          "mean_output_tokens": 15055.388333333334,
+          "max_final_context_tokens": 83100,
+          "mean_minutes": 10.810474999999999,
+          "passed_paired": {
+            "value": 0.07666666666666666,
+            "ci95": [
+              0.056666666666666664,
+              0.09833333333333333
+            ],
+            "prompts": 600
+          },
+          "score_paired": {
+            "value": 0.28853249465921904,
+            "ci95": [
+              0.26080603311017314,
+              0.3178962213615401
+            ],
+            "prompts": 600
+          }
+        },
+        "release": {
+          "tasks": 600,
+          "pass_rate": 0.065,
+          "partial_credit": 0.2907423601423772,
+          "error_share": 0.0,
+          "step_limit_share": 0.43166666666666664,
+          "context_limit_share": 0.0,
+          "cut_share": 0.0033333333333333335,
+          "lowered_cap_share": 0.0,
+          "error_or_limit_share": 0.435,
+          "rerun_share": 0.0,
+          "mean_model_calls": 40.25666666666667,
+          "mean_tool_calls": 52.98833333333334,
+          "mean_input_tokens": 942853.0366666666,
+          "mean_output_tokens": 15141.71,
+          "max_final_context_tokens": 97441,
+          "mean_minutes": 20.827255555555553,
+          "passed_paired": {
+            "value": 0.065,
+            "ci95": [
+              0.04666666666666667,
+              0.085
+            ],
+            "prompts": 600
+          },
+          "score_paired": {
+            "value": 0.29074236014237714,
+            "ci95": [
+              0.263146311953516,
+              0.31771812115252007
+            ],
+            "prompts": 600
+          }
+        }
+      }
+    }
+  }
+}

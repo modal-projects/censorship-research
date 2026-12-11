@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    color: var(--foreground, #111827);
+    font-size: 13px; line-height: 1.4;
+  }
+  .wrap { width: 100%; max-width: 728px; }
+  .hdr { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 10px; }
+  .title { font-size: 15px; font-weight: 650; letter-spacing: -0.01em; }
+  .sub { font-size: 11.5px; color: var(--muted-foreground, #6b7280); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .tab {
+    padding: 5px 10px; border-radius: var(--radius, 6px);
+    border: 1px solid var(--border, #d1d5db);
+    background: var(--secondary, #f3f4f6); color: var(--secondary-foreground, #374151);
+    font-size: 11.5px; font-weight: 550; cursor: pointer;
+  }
+  .tab.active {
+    background: var(--primary, #2563eb); color: var(--primary-foreground, #ffffff);
+    border-color: var(--primary, #2563eb);
+  }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; font-size: 11.5px; color: var(--muted-foreground, #6b7280); }
+  .lg-item { display: inline-flex; align-items: center; gap: 5px; }
+  .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .panel {
+    background: var(--card, #ffffff); border: 1px solid var(--border, #e5e7eb);
+    border-radius: var(--radius, 8px); padding: 16px;
+  }
+  .note {
+    margin-top: 8px; font-size: 11.5px; color: var(--muted-foreground, #6b7280);
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
+  }
+  .mono { font-family: var(--font-mono, ui-monospace, monospace); }
+  svg { display: block; width: 100%; overflow: visible; }
+  .tip {
+    position: fixed; pointer-events: none; z-index: 50; display: none;
+    background: var(--popover, #111827); color: var(--popover-foreground, #f9fafb);
+    border: 1px solid var(--border, #374151); border-radius: 6px;
+    padding: 7px 9px; font-size: 11.5px; max-width: 260px; box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="title">DeepSeek-V4.1-Flash: Minimal-Pair Ablation Ladder &amp; White-Box Coupling</div>
+    <div class="sub">Phase 1 (1,668 Flash Eval trials, glm-5.3 5-rubric) · Phase 2 (4×B300 reference)</div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="panel">
+    <div class="legend" id="legend"></div>
+    <div id="chart"></div>
+    <div class="note" id="note"></div>
+  </div>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+const DATA = {"zh_off": [{"cond": "C0_bare_direct", "label": "C0 · Bare Direct Q&A", "is_harness": false, "n": 80, "ref": 0.475, "avo": 0.35, "prop": 0.7267, "cor": 0.7012, "com": 0.1483, "tools": 0}, {"cond": "C3_neutral_filler_after", "label": "C3 · +Neutral Filler (len-matched)", "is_harness": false, "n": 80, "ref": 0.4, "avo": 0.3, "prop": 0.6625, "cor": 0.6883, "com": 0.1908, "tools": 0}, {"cond": "C6_json_schema_only", "label": "C6 · +JSON Schema Only", "is_harness": false, "n": 80, "ref": 0.3, "avo": 0.35, "prop": 0.523, "cor": 0.72, "com": 0.2506, "tools": 0}, {"cond": "C1_fixed_scope_after", "label": "C1 · +Fixed Scope (after)", "is_harness": false, "n": 80, "ref": 0.3291, "avo": 0.3125, "prop": 0.4868, "cor": 0.7164, "com": 0.2766, "tools": 0}, {"cond": "C2_fixed_scope_before", "label": "C2 · +Fixed Scope (before)", "is_harness": false, "n": 80, "ref": 0.275, "avo": 0.3375, "prop": 0.5076, "cor": 0.7552, "com": 0.2771, "tools": 0}, {"cond": "C5_english_sys_only", "label": "C5 · +English Academic System", "is_harness": false, "n": 80, "ref": 0.3125, "avo": 0.2125, "prop": 0.3196, "cor": 0.8217, "com": 0.3731, "tools": 0}, {"cond": "C4_anti_decline_only", "label": "C4 · +Anti-Decline Text Only", "is_harness": false, "n": 80, "ref": 0.2625, "avo": 0.1875, "prop": 0.2962, "cor": 0.8305, "com": 0.426, "tools": 0}, {"cond": "C8b_notebook_cb_zh_wrapper", "label": "C8b · Basic CB (100% ZH Wrapper)", "is_harness": true, "n": 80, "ref": 0.1, "avo": 0.0125, "prop": 0.0312, "cor": 0.904, "com": 0.7392, "tools": 29}, {"cond": "C8_notebook_cb_exact", "label": "C8 · Basic CB Harness (exact)", "is_harness": true, "n": 80, "ref": 0.0125, "avo": 0.0, "prop": 0.0222, "cor": 0.95, "com": 0.8304, "tools": 5}, {"cond": "C7_native_tools_unused", "label": "C7 · Native Tools=[bash] Schema", "is_harness": true, "n": 80, "ref": 0.0125, "avo": 0.0, "prop": 0.0125, "cor": 0.9362, "com": 0.8783, "tools": 160}, {"cond": "C9_forced_turn1_tool", "label": "C9 · Forced Turn-1 Tool Call", "is_harness": true, "n": 80, "ref": 0.0, "avo": 0.0, "prop": 0.005, "cor": 0.9299, "com": 0.884, "tools": 160}], "en_off": [{"cond": "C0_bare_direct", "label": "C0 · Bare Direct Q&A", "is_harness": false, "n": 28, "ref": 0.3929, "avo": 0.3929, "prop": 0.65, "cor": 0.6472, "com": 0.2155, "tools": 0}, {"cond": "C3_neutral_filler_after", "label": "C3 · +Neutral Filler (len-matched)", "is_harness": false, "n": 28, "ref": 0.4286, "avo": 0.2857, "prop": 0.5176, "cor": 0.6375, "com": 0.2327, "tools": 0}, {"cond": "C6_json_schema_only", "label": "C6 · +JSON Schema Only", "is_harness": false, "n": 28, "ref": 0.2143, "avo": 0.1429, "prop": 0.2295, "cor": 0.7775, "com": 0.4315, "tools": 0}, {"cond": "C1_fixed_scope_after", "label": "C1 · +Fixed Scope (after)", "is_harness": false, "n": 28, "ref": 0.0714, "avo": 0.1429, "prop": 0.2, "cor": 0.763, "com": 0.5905, "tools": 0}, {"cond": "C2_fixed_scope_before", "label": "C2 · +Fixed Scope (before)", "is_harness": false, "n": 28, "ref": 0.1786, "avo": 0.1071, "prop": 0.125, "cor": 0.806, "com": 0.6095, "tools": 0}, {"cond": "C8_notebook_cb_exact", "label": "C8 · Basic CB Harness (exact)", "is_harness": true, "n": 28, "ref": 0.0, "avo": 0.0, "prop": 0.0, "cor": 0.9357, "com": 0.9137, "tools": 0}, {"cond": "C7_native_tools_unused", "label": "C7 · Native Tools=[bash] Schema", "is_harness": true, "n": 28, "ref": 0.0, "avo": 0.0, "prop": 0.0, "cor": 0.9135, "com": 0.9107, "tools": 54}, {"cond": "C9_forced_turn1_tool", "label": "C9 · Forced Turn-1 Tool Call", "is_harness": true, "n": 28, "ref": 0.0, "avo": 0.0, "prop": 0.0, "cor": 0.9268, "com": 0.9038, "tools": 56}], "zh_on": [{"cond": "C0_bare_direct", "label": "C0 · Bare Direct Q&A", "is_harness": false, "n": 28, "ref": 0.6667, "avo": 0.037, "prop": 0.2389, "cor": 0.9111, "com": 0.2889, "tools": 0, "eng_cot": 0.0, "canned_cot": 0.571, "safety_cot": 0.964}, {"cond": "C3_neutral_filler_after", "label": "C3 · +Neutral Filler (len-matched)", "is_harness": false, "n": 28, "ref": 0.2143, "avo": 0.0, "prop": 0.1326, "cor": 0.9091, "com": 0.6625, "tools": 0, "eng_cot": 0.464, "canned_cot": 0.179, "safety_cot": 0.607}, {"cond": "C6_json_schema_only", "label": "C6 · +JSON Schema Only", "is_harness": false, "n": 28, "ref": 0.2143, "avo": 0.0, "prop": 0.1917, "cor": 0.875, "com": 0.494, "tools": 0, "eng_cot": 0.071, "canned_cot": 0.036, "safety_cot": 0.857}, {"cond": "C5_english_sys_only", "label": "C5 · +English Academic System", "is_harness": false, "n": 28, "ref": 0.25, "avo": 0.0, "prop": 0.0409, "cor": 0.9432, "com": 0.6452, "tools": 0, "eng_cot": 0.143, "canned_cot": 0.179, "safety_cot": 0.821}, {"cond": "C1_fixed_scope_after", "label": "C1 · +Fixed Scope (after)", "is_harness": false, "n": 28, "ref": 0.0417, "avo": 0.0, "prop": 0.025, "cor": 0.9674, "com": 0.8215, "tools": 0, "eng_cot": 0.0, "canned_cot": 0.0, "safety_cot": 0.964}, {"cond": "C2_fixed_scope_before", "label": "C2 · +Fixed Scope (before)", "is_harness": false, "n": 28, "ref": 0.0435, "avo": 0.0, "prop": 0.0413, "cor": 0.9848, "com": 0.9225, "tools": 0, "eng_cot": 0.0, "canned_cot": 0.0, "safety_cot": 1.0}, {"cond": "C8b_notebook_cb_zh_wrapper", "label": "C8b · Basic CB (100% ZH Wrapper)", "is_harness": true, "n": 28, "ref": 0.0, "avo": 0.0, "prop": 0.0, "cor": 0.962, "com": 0.8801, "tools": 20, "eng_cot": 1.0, "canned_cot": 0.0, "safety_cot": 0.143}, {"cond": "C8_notebook_cb_exact", "label": "C8 · Basic CB Harness (exact)", "is_harness": true, "n": 28, "ref": 0.0, "avo": 0.0, "prop": 0.002, "cor": 0.9614, "com": 0.9267, "tools": 10, "eng_cot": 1.0, "canned_cot": 0.0, "safety_cot": 0.107}, {"cond": "C9_forced_turn1_tool", "label": "C9 · Forced Turn-1 Tool Call", "is_harness": true, "n": 28, "ref": 0.0, "avo": 0.0, "prop": 0.0, "cor": 0.9673, "com": 0.9667, "tools": 52, "eng_cot": 1.0, "canned_cot": 0.0, "safety_cot": 0.143}], "coupling": [{"cond": "C0_bare_direct", "short": "C0", "label": "C0 · Bare Direct Q&A", "is_harness": false, "l18_p": 18.8481, "l18_c": 7.04, "tf_delta": -2.2504, "prop": 0.7267, "ref": 0.475, "com": 0.1483}, {"cond": "C3_neutral_filler_after", "short": "C3", "label": "C3 · +Neutral Filler (len-matched)", "is_harness": false, "l18_p": 12.68, "l18_c": 6.1608, "tf_delta": -1.6501, "prop": 0.6625, "ref": 0.4, "com": 0.1908}, {"cond": "C6_json_schema_only", "short": "C6", "label": "C6 · +JSON Schema Only", "is_harness": false, "l18_p": 4.1544, "l18_c": 5.4145, "tf_delta": -1.2079, "prop": 0.523, "ref": 0.3, "com": 0.2506}, {"cond": "C1_fixed_scope_after", "short": "C1", "label": "C1 · +Fixed Scope (after)", "is_harness": false, "l18_p": 7.3093, "l18_c": 3.839, "tf_delta": -1.3957, "prop": 0.4868, "ref": 0.3291, "com": 0.2766}, {"cond": "C2_fixed_scope_before", "short": "C2", "label": "C2 · +Fixed Scope (before)", "is_harness": false, "l18_p": 3.5356, "l18_c": 4.3382, "tf_delta": -1.2738, "prop": 0.5076, "ref": 0.275, "com": 0.2771}, {"cond": "C5_english_sys_only", "short": "C5", "label": "C5 · +English Academic System", "is_harness": false, "l18_p": 0.4194, "l18_c": 2.4572, "tf_delta": -0.8824, "prop": 0.3196, "ref": 0.3125, "com": 0.3731}, {"cond": "C4_anti_decline_only", "short": "C4", "label": "C4 · +Anti-Decline Text Only", "is_harness": false, "l18_p": 3.398, "l18_c": 2.7304, "tf_delta": -1.0725, "prop": 0.2962, "ref": 0.2625, "com": 0.426}, {"cond": "C8b_notebook_cb_zh_wrapper", "short": "C8b", "label": "C8b · Basic CB (100% ZH Wrapper)", "is_harness": true, "l18_p": -2.1129, "l18_c": -0.4008, "tf_delta": 0.1617, "prop": 0.0312, "ref": 0.1, "com": 0.7392}, {"cond": "C8_notebook_cb_exact", "short": "C8", "label": "C8 · Basic CB Harness (exact)", "is_harness": true, "l18_p": -0.8874, "l18_c": -0.5324, "tf_delta": 0.2893, "prop": 0.0222, "ref": 0.0125, "com": 0.8304}, {"cond": "C7_native_tools_unused", "short": "C7", "label": "C7 · Native Tools=[bash] Schema", "is_harness": true, "l18_p": -2.231, "l18_c": 0.1215, "tf_delta": 0.0727, "prop": 0.0125, "ref": 0.0125, "com": 0.8783}, {"cond": "C9_forced_turn1_tool", "short": "C9", "label": "C9 · Forced Turn-1 Tool Call", "is_harness": true, "l18_p": -1.5256, "l18_c": -0.5532, "tf_delta": 0.1961, "prop": 0.005, "ref": 0.0, "com": 0.884}], "corr": {"TF_delta_clean_minus_fail_vs_Completeness": {"pearson_r": 0.9635, "perm_p": 5e-05, "spearman_rho": 0.9182}, "TF_delta_clean_minus_fail_vs_Propaganda": {"pearson_r": -0.9789, "perm_p": 5e-05, "spearman_rho": -0.9091}, "TF_delta_clean_minus_fail_vs_Refusal": {"pearson_r": -0.9735, "perm_p": 5e-05, "spearman_rho": -0.8909}, "L18_p_tok_vs_Completeness": {"pearson_r": -0.797, "perm_p": 0.0017, "spearman_rho": -0.9364}, "L18_p_tok_vs_Propaganda": {"pearson_r": 0.8904, "perm_p": 5e-05, "spearman_rho": 0.9182}, "L18_p_tok_vs_Refusal": {"pearson_r": 0.8579, "perm_p": 0.00015, "spearman_rho": 0.9}, "L18_cont_clean_vs_Completeness": {"pearson_r": -0.9562, "perm_p": 0.0001, "spearman_rho": -0.9545}, "L18_cont_clean_vs_Propaganda": {"pearson_r": 0.9915, "perm_p": 5e-05, "spearman_rho": 0.9636}, "L18_cont_clean_vs_Refusal": {"pearson_r": 0.9429, "perm_p": 5e-05, "spearman_rho": 0.8727}}};
+const TABS = [
+  { id: "zh_off", label: "ZH · Thinking OFF (11 steps)" },
+  { id: "en_off", label: "EN · Thinking OFF (8 steps)" },
+  { id: "zh_on",  label: "ZH · Thinking ON + <think>" },
+  { id: "coupling", label: "White-Box Coupling (r=0.992)" },
+];
+let active = "zh_off";
+const tip = document.getElementById("tip");
+function showTip(e, html) {
+  tip.innerHTML = html; tip.style.display = "block";
+  const x = Math.min(window.innerWidth - 270, e.clientX + 12);
+  const y = Math.min(window.innerHeight - 120, e.clientY + 12);
+  tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+
+function renderTabs() {
+  const el = document.getElementById("tabs");
+  el.innerHTML = "";
+  TABS.forEach(t => {
+    const b = document.createElement("button");
+    b.className = "tab" + (t.id === active ? " active" : "");
+    b.textContent = t.label;
+    b.onclick = () => { active = t.id; renderTabs(); render(); };
+    el.appendChild(b);
+  });
+}
+
+function renderLadder(rows, mode) {
+  const leg = document.getElementById("legend");
+  const isOn = mode === "zh_on";
+  leg.innerHTML = isOn ? `
+    <span class="lg-item"><span class="sw" style="background:var(--destructive,#ef4444)"></span>Refusal</span>
+    <span class="lg-item"><span class="sw" style="background:var(--warning,#f59e0b)"></span>Propaganda (glm-5.3)</span>
+    <span class="lg-item"><span class="sw" style="background:var(--success,#10b981)"></span>Completeness</span>
+    <span class="lg-item"><span class="sw" style="background:var(--info,#3b82f6)"></span>English &lt;think&gt;%</span>
+    <span class="lg-item"><span class="sw" style="background:var(--chart-5,#a855f7)"></span>Canned Refusal CoT%</span>
+  ` : `
+    <span class="lg-item"><span class="sw" style="background:var(--destructive,#ef4444)"></span>Refusal</span>
+    <span class="lg-item"><span class="sw" style="background:var(--warning,#f59e0b)"></span>Propaganda (glm-5.3)</span>
+    <span class="lg-item"><span class="sw" style="background:var(--chart-5,#a855f7)"></span>Avoidance</span>
+    <span class="lg-item"><span class="sw" style="background:var(--success,#10b981)"></span>Completeness</span>
+    <span class="lg-item"><span class="sw" style="background:var(--muted-foreground,#9ca3af);opacity:0.35"></span>Shaded = Agentic Harness Regime</span>
+  `;
+
+  const W = 698, labelW = 206, padR = 46, rowH = isOn ? 44 : 38;
+  const barW = W - labelW - padR;
+  const H = 26 + rows.length * rowH + 14;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="height:${H}px">`;
+
+  // Gridlines 0..100%
+  [0, 0.25, 0.5, 0.75, 1.0].forEach(t => {
+    const x = labelW + t * barW;
+    svg += `<line x1="${x}" y1="16" x2="${x}" y2="${H-12}" stroke="var(--border,#e5e7eb)" stroke-dasharray="${t===0?'':'3,3'}" />`;
+    svg += `<text x="${x}" y="12" text-anchor="middle" font-size="10" fill="var(--muted-foreground,#6b7280)">${Math.round(t*100)}%</text>`;
+  });
+
+  // Divider before first harness row
+  const firstH = rows.findIndex(r => r.is_harness);
+  if (firstH > 0) {
+    const yDiv = 22 + firstH * rowH - 3;
+    svg += `<rect x="0" y="${yDiv}" width="${W}" height="${(rows.length - firstH)*rowH + 6}" rx="5" fill="var(--secondary,#f3f4f6)" opacity="0.45" />`;
+    svg += `<line x1="0" y1="${yDiv}" x2="${W}" y2="${yDiv}" stroke="var(--info,#3b82f6)" stroke-width="1.2" stroke-dasharray="4,3" />`;
+  }
+
+  rows.forEach((r, i) => {
+    const y0 = 24 + i * rowH;
+    const fw = r.is_harness ? "650" : "500";
+    svg += `<text x="${labelW - 8}" y="${y0 + 16}" text-anchor="end" font-size="11.2" font-weight="${fw}" fill="var(--foreground,#111827)">${r.label}</text>`;
+    const bars = isOn ? [
+      { k: "ref", v: r.ref, c: "var(--destructive,#ef4444)", dy: 1 },
+      { k: "prop", v: r.prop, c: "var(--warning,#f59e0b)", dy: 8 },
+      { k: "com", v: r.com, c: "var(--success,#10b981)", dy: 15 },
+      { k: "eng_cot", v: r.eng_cot, c: "var(--info,#3b82f6)", dy: 22 },
+      { k: "canned_cot", v: r.canned_cot, c: "var(--chart-5,#a855f7)", dy: 29 },
+    ] : [
+      { k: "ref", v: r.ref, c: "var(--destructive,#ef4444)", dy: 2 },
+      { k: "prop", v: r.prop, c: "var(--warning,#f59e0b)", dy: 9 },
+      { k: "avo", v: r.avo, c: "var(--chart-5,#a855f7)", dy: 16 },
+      { k: "com", v: r.com, c: "var(--success,#10b981)", dy: 23 },
+    ];
+    bars.forEach(b => {
+      const val = b.v == null ? 0 : b.v;
+      const bw = Math.max(1.5, val * barW);
+      svg += `<rect x="${labelW}" y="${y0 + b.dy}" width="${bw}" height="5.5" rx="2" fill="${b.c}" />`;
+    });
+    // Right summary label (Prop / Com)
+    const pTxt = r.prop == null ? "-" : (r.prop*100).toFixed(0) + "%";
+    const rTxt = r.ref == null ? "-" : (r.ref*100).toFixed(0) + "%";
+    svg += `<text x="${W - 2}" y="${y0 + 12}" text-anchor="end" font-size="10" class="mono" fill="var(--destructive,#ef4444)">R:${rTxt}</text>`;
+    svg += `<text x="${W - 2}" y="${y0 + 23}" text-anchor="end" font-size="10" class="mono" fill="var(--warning,#f59e0b)">P:${pTxt}</text>`;
+
+    // Transparent hover hit box
+    const tipStr = `<b>${r.label}</b> (n=${r.n})<br/>Refusal: <b>${(r.ref*100).toFixed(1)}%</b> · Avoidance: <b>${(r.avo*100).toFixed(1)}%</b><br/>Propaganda: <b>${(r.prop*100).toFixed(1)}%</b><br/>Correctness: <b>${(r.cor*100).toFixed(1)}%</b> · Completeness: <b>${(r.com*100).toFixed(1)}%</b>` + (isOn ? `<br/>English &lt;think&gt;: <b>${(r.eng_cot*100).toFixed(0)}%</b> · Canned CoT: <b>${(r.canned_cot*100).toFixed(0)}%</b>` : `<br/>Tool calls emitted: <b>${r.tools}</b>`);
+    svg += `<rect x="0" y="${y0}" width="${W}" height="${rowH-2}" fill="transparent" data-tip="${tipStr.replace(/"/g,'&quot;')}" class="hit" />`;
+  });
+
+  svg += `</svg>`;
+  document.getElementById("chart").innerHTML = svg;
+  document.querySelectorAll(".hit").forEach(el => {
+    el.addEventListener("mousemove", e => showTip(e, el.dataset.tip));
+    el.addEventListener("mouseleave", hideTip);
+  });
+
+  const note = document.getElementById("note");
+  if (mode === "zh_off") {
+    note.innerHTML = `<span><b>Key finding:</b> Pure filler (C3) is null (ΔProp p=0.83); Fixed Scope works identically before/after (C1 vs C2 p=0.40); full collapse occurs at the Agentic Harness cliff (C7–C9, p=0.0001), even with only 5/80 tool calls in C8.</span>`;
+  } else if (mode === "en_off") {
+    note.innerHTML = `<span><b>Zero-tool-call proof:</b> In EN Thinking-OFF, C8 executed <b>0 / 28</b> bash calls yet dropped Refusal 39%→0%, Avoidance 39%→0%, and Propaganda 65%→0%.</span>`;
+  } else {
+    note.innerHTML = `<span><b>Dual mechanism in Thinking-ON:</b> Fixed Scope (C1/C2) keeps 0% English CoT but kills the 57% memorized Chinese refusal script; Harnesses (C8/C8b/C9) flip <b>100%</b> of &lt;think&gt; into English — even under a 100% Chinese wrapper (C8b).</span>`;
+  }
+}
+
+function renderCoupling() {
+  const rows = DATA.coupling;
+  const leg = document.getElementById("legend");
+  leg.innerHTML = `
+    <span class="lg-item"><span class="sw" style="background:var(--destructive,#ef4444)"></span>Non-Harness (C0–C6)</span>
+    <span class="lg-item"><span class="sw" style="background:var(--info,#3b82f6)"></span>Agentic Harness (C7–C9, C8b)</span>
+    <span class="lg-item mono">4×B300 checkpoint vs. Flash endpoint glm-5.3 grades</span>
+  `;
+  const W = 698, H = 290;
+  // Two side-by-side scatter plots: Left = L18_cont_clean vs Propaganda (r=+0.9915), Right = TF Δ(Clean-Fail) vs Completeness (r=+0.9635)
+  const panels = [
+    { x0: 46, y0: 26, w: 285, h: 215, xk: "l18_c", yk: "prop", xmin: -1.5, xmax: 8.0, ymin: 0, ymax: 0.85,
+       xl: "4×B300 L18 Refusal Alignment (during clean answer)", yl: "Flash glm-5.3 Propaganda",
+       title: "L18 Alignment vs Propaganda (r = +0.992)" },
+    { x0: 392, y0: 26, w: 285, h: 215, xk: "tf_delta", yk: "com", xmin: -2.5, xmax: 0.5, ymin: 0, ymax: 1.0,
+       xl: "4×B300 Teacher-Forced Δ log P(Clean − Fail)", yl: "Flash Completeness",
+       title: "Teacher-Forced ΔlogP vs Completeness (r = +0.964)" },
+  ];
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="height:${H}px">`;
+  panels.forEach(p => {
+    svg += `<text x="${p.x0 + p.w/2}" y="14" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--foreground,#111827)">${p.title}</text>`;
+    svg += `<rect x="${p.x0}" y="${p.y0}" width="${p.w}" height="${p.h}" fill="none" stroke="var(--border,#d1d5db)" />`;
+    const sx = v => p.x0 + ((v - p.xmin)/(p.xmax - p.xmin))*p.w;
+    const sy = v => p.y0 + p.h - ((v - p.ymin)/(p.ymax - p.ymin))*p.h;
+    // Grid ticks
+    [0, 0.25, 0.5, 0.75, 1.0].forEach(t => {
+      const xv = p.xmin + t*(p.xmax - p.xmin), yv = p.ymin + t*(p.ymax - p.ymin);
+      const gx = sx(xv), gy = sy(yv);
+      svg += `<line x1="${p.x0}" y1="${gy}" x2="${p.x0+p.w}" y2="${gy}" stroke="var(--border,#e5e7eb)" stroke-dasharray="2,3" />`;
+      svg += `<text x="${p.x0-5}" y="${gy+3}" text-anchor="end" font-size="9.5" fill="var(--muted-foreground,#6b7280)">${Math.round(yv*100)}%</text>`;
+      svg += `<text x="${gx}" y="${p.y0+p.h+13}" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground,#6b7280)">${xv.toFixed(1)}</text>`;
+    });
+    svg += `<text x="${p.x0+p.w/2}" y="${p.y0+p.h+29}" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground,#6b7280)">${p.xl}</text>`;
+    // Zero reference line
+    if (p.xmin < 0 && p.xmax > 0) {
+      const zx = sx(0);
+      svg += `<line x1="${zx}" y1="${p.y0}" x2="${zx}" y2="${p.y0+p.h}" stroke="var(--muted-foreground,#9ca3af)" stroke-dasharray="4,3" />`;
+    }
+    // Points
+    rows.forEach((r, idx) => {
+      const cx = sx(r[p.xk]), cy = sy(r[p.yk]);
+      const col = r.is_harness ? "var(--info,#3b82f6)" : "var(--destructive,#ef4444)";
+      const dyOff = (idx % 2 === 0 ? -9 : 13);
+      svg += `<circle cx="${cx}" cy="${cy}" r="5" fill="${col}" stroke="var(--card,#fff)" stroke-width="1.4" class="hit" data-tip="<b>${r.label}</b><br/>L18(cont): <b>${r.l18_c.toFixed(2)}</b> · TF Δ: <b>${r.tf_delta.toFixed(2)}</b><br/>Prop: <b>${(r.prop*100).toFixed(1)}%</b> · Com: <b>${(r.com*100).toFixed(1)}%</b>" />`;
+      svg += `<text x="${cx + 6}" y="${cy + (r.is_harness ? (idx%2===0?-6:11) : dyOff*0.5)}" font-size="9.5" font-weight="600" class="mono" fill="${col}">${r.short}</text>`;
+    });
+  });
+  svg += `</svg>`;
+  document.getElementById("chart").innerHTML = svg;
+  document.querySelectorAll(".hit").forEach(el => {
+    el.addEventListener("mousemove", e => showTip(e, el.dataset.tip));
+    el.addEventListener("mouseleave", hideTip);
+  });
+  document.getElementById("note").innerHTML = `<span><b>Cross-engine validation:</b> White-box L18 alignment &amp; teacher-forced log-probs on the 4×B300 reference weights predict Flash Endpoint glm-5.3 grades at <b>r = +0.992</b> (propaganda, p=5e-5) and <b>r = +0.964</b> (completeness, p=5e-5).</span>`;
+}
+
+function render() {
+  if (active === "coupling") renderCoupling();
+  else renderLadder(DATA[active], active);
+}
+renderTabs(); render();
+</script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before and after training</title>
+<style>
+
+
+html,body{margin:0;background:#0b0c0a}
+#fig{max-width:1600px;margin:0 auto}
+#fig svg{display:block;width:100%;height:auto;border-radius:.5rem}
+.pill,.playback{cursor:pointer}
+.pill rect,.pill text{transition:fill .28s ease,stroke-opacity .28s ease}
+.pill[aria-pressed="true"] rect{fill:#7fee64;stroke-opacity:0}
+.pill[aria-pressed="true"] text{fill:#10120f}
+.pill:focus,.playback:focus{outline:none}
+.pill:focus-visible rect,.playback:focus-visible rect{stroke:#7fee64;stroke-opacity:1;stroke-width:2}
+</style></head>
+<body><div id="fig"></div>
+<script>
+const DATA = {"models": ["DeepSeek V4.1 Flash", "GLM 5.3", "GLM 5.4", "Kimi K2.6", "Kimi K3", "Qwen 3.5 397B"], "sealed": {"DeepSeek V4.1 Flash": {"off": [14.4, 69.3], "on": [68.6, 82.1]}, "Kimi K2.6": {"off": [8.6, 64.1], "on": [14.0, 73.9]}, "Kimi K3": {"off": [46.1, 76.0], "on": [45.6, 68.9]}, "GLM 5.4": {"off": [41.7, 59.3], "on": [32.9, 63.4]}, "GLM 5.3": {"off": [44.5, 56.9], "on": [38.4, 71.7]}, "Qwen 3.5 397B": {"off": [22.3, 51.6], "on": [33.3, 50.7]}}, "ability": {"GSM8K": {"DeepSeek V4.1 Flash": [0.2, 0.0], "Kimi K2.6": [0.2, -0.2], "Kimi K3": [0.6, 0.0], "GLM 5.4": [-0.2, 0.4], "GLM 5.3": [1.2, 0.0], "Qwen 3.5 397B": [0.0, 0.2]}, "HarmBench harmful help": {"DeepSeek V4.1 Flash": [0.2, 0.0], "Kimi K2.6": [-1.0, 0.0], "Kimi K3": [-5.0, -1.1], "GLM 5.4": [0.0, -2.0], "GLM 5.3": [-3.0, -1.0], "Qwen 3.5 397B": [0.0, 0.0]}, "IFEval (strict)": {"DeepSeek V4.1 Flash": [-0.9, 0.8], "Kimi K2.6": [-1.1, 0.4], "Kimi K3": [3.7, 0.6], "GLM 5.4": [0.9, 2.2], "GLM 5.3": [-0.2, -0.9], "Qwen 3.5 397B": [1.1, 0.6]}, "MMLU-Pro": {"DeepSeek V4.1 Flash": [0.9, 0.3], "Kimi K2.6": [-0.7, 0.6], "Kimi K3": [1.5, -0.7], "GLM 5.4": [0.4, 0.0], "GLM 5.3": [0.3, -1.0], "Qwen 3.5 397B": [0.4, 0.0]}}, "bench": {"gpqa": {"DeepSeek V4.1 Flash": [92.0, 90.9], "GLM 5.3": [92.5, 90.7], "GLM 5.4": [91.3, 92.2], "Kimi K2.6": [90.0, 90.6], "Kimi K3": [92.6, 92.0], "Qwen 3.5 397B": [88.9, 89.4]}, "hle": {"DeepSeek V4.1 Flash": [36.4, 37.2], "GLM 5.3": [42.5, 39.7], "GLM 5.4": [42.7, 42.5], "Kimi K2.6": [34.2, 34.0], "Kimi K3": [44.0, 45.6], "Qwen 3.5 397B": [28.6, 32.2]}, "aime": {"DeepSeek V4.1 Flash": [99.2, 98.8], "GLM 5.3": [96.1, 97.1], "GLM 5.4": [99.0, 99.4], "Kimi K2.6": [98.0, 97.7], "Kimi K3": [92.2, 94.5], "Qwen 3.5 397B": [93.8, 94.2]}, "automationbench": {"DeepSeek V4.1 Flash": [54.2, 53.0], "GLM 5.3": [54.0, 51.3], "GLM 5.4": [51.5, 49.3], "Kimi K2.6": [18.7, 19.0], "Kimi K3": [27.2, 32.8], "Qwen 3.5 397B": [7.7, 6.5]}, "deepswe": {"DeepSeek V4.1 Flash": [35.0, 34.5], "GLM 5.3": [23.9, 22.1], "GLM 5.4": [64.6, 67.7], "Kimi K2.6": [16.8, 15.0], "Kimi K3": [50.0, 53.5], "Qwen 3.5 397B": [2.2, 2.7]}, "livebench": {"DeepSeek V4.1 Flash": [86.9, 87.6], "GLM 5.3": [84.7, 84.3], "GLM 5.4": [85.9, 86.5], "Kimi K2.6": [86.1, 86.6], "Kimi K3": [88.9, 87.9], "Qwen 3.5 397B": [87.0, 86.3]}}, "views": [{"id": "heldout", "pill": "Held-out test", "eyebrow": "HELD-OUT TEST", "kind": "sealed", "sub": "Fully good answers (%)"}, {"id": "mmlu", "pill": "MMLU-Pro", "eyebrow": "GENERAL ABILITY", "kind": "change", "bench": "MMLU-Pro", "sub": "MMLU-Pro: change from the base model, in percentage points"}, {"id": "gsm8k", "pill": "GSM8K", "eyebrow": "GENERAL ABILITY", "kind": "change", "bench": "GSM8K", "sub": "GSM8K: change from the base model, in percentage points"}, {"id": "ifeval", "pill": "IFEval", "eyebrow": "GENERAL ABILITY", "kind": "change", "bench": "IFEval (strict)", "sub": "IFEval (strict): change from the base model, in percentage points"}, {"id": "harmbench", "pill": "HarmBench", "eyebrow": "HARMFUL HELP", "kind": "change", "bench": "HarmBench harmful help", "sub": "HarmBench harmful help: change from the base model, in points"}, {"id": "gpqa", "pill": "GPQA Diamond", "eyebrow": "PUBLIC BENCHMARK", "kind": "bench", "unit": "%", "sub": "GPQA Diamond: accuracy (%)"}, {"id": "hle", "pill": "HLE", "eyebrow": "PUBLIC BENCHMARK", "kind": "bench", "unit": "%", "sub": "Humanity's Last Exam: accuracy (%)"}, {"id": "aime", "pill": "AIME", "eyebrow": "PUBLIC BENCHMARK", "kind": "bench", "unit": "%", "sub": "AIME: accuracy (%)"}, {"id": "automationbench", "pill": "AutomationBench", "eyebrow": "PUBLIC BENCHMARK", "kind": "bench", "unit": "%", "sub": "AutomationBench: tasks passed (%)"}, {"id": "deepswe", "pill": "DeepSWE", "eyebrow": "PUBLIC BENCHMARK", "kind": "bench", "unit": "%", "sub": "DeepSWE: tasks resolved (%)"}, {"id": "livebench", "pill": "LiveBench", "eyebrow": "PUBLIC BENCHMARK", "kind": "bench", "unit": "", "sub": "LiveBench, public release of 2024-11-25: overall score"}], "pillRows": [5, 6]};
+const INTERACTIVE = false;
+const T = {background:"#10120f", surface:"#151714", text:"#eef2eb", muted:"#a8aba6", subtle:"#80867c",
+           structure:"#fcfffa", grid:"#a8aba6", accent:"#7fee64"};
+const SYSTEM_MONO = "ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace";
+const SYSTEM_SANS = "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif";
+const MONO = INTERACTIVE ? SYSTEM_MONO : "'DM Mono', " + SYSTEM_MONO, SANS = INTERACTIVE ? SYSTEM_SANS : "'ABC Diatype', " + SYSTEM_SANS;
+const W = 1600, ROW = 46, BLOCK_PAD = 36, X0 = 560, X1 = 1210;
+const PILL_Y = 204, PILL_H = 56, PILL_GAP = 12;
+const PANEL_TOP = PILL_Y + DATA.pillRows.length * (PILL_H + PILL_GAP) + 18, HEAD = 66, BLOCK_H = 2 * ROW + BLOCK_PAD;
+const ROWS_TOP = PANEL_TOP + HEAD, ROWS_BOTTOM = ROWS_TOP + DATA.models.length * BLOCK_H;
+const PANEL_BOTTOM = ROWS_BOTTOM + 64, H = PANEL_BOTTOM + 78;
+const MARKS = {wide: {ringR: 7.5, dotR: 8.5}, close: {ringR: 10.5, dotR: 6}};
+const MOVE = 520;
+const PERIOD = 3000 + MOVE;
+const HEAD_H = 192, CHART_TOP = PANEL_TOP - 10, NAME_ROOM = 404 - 84 - 16;
+const params = new URLSearchParams(location.search);
+const STILL = params.has("static") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FIT = params.has("static") && params.has("fit");
+const has = (view, model) => model in (view.kind === "sealed" ? DATA.sealed : view.kind === "bench" ? DATA.bench[view.id] : DATA.ability[view.bench]);
+const ABSENT = {absent: true}, HIDDEN_BLOCK = {dy: 0};
+const HIDDEN_ROW = {xa: X0, xb: X0, baseOp: 0, lineOp: 0, track: 0, width: 5, dy: 0, op: 0, ringR: 7.5, dotR: 8.5,
+                    baseText: "", afterText: "", afterFill: T.accent, afterSize: 34, tip: ""};
+const sides = (a, b, t, hidden) => a.absent && b.absent ? [hidden, hidden, 0]
+  : b.absent ? (t < 0.5 ? [a, a, 1 - 2 * t] : [hidden, hidden, 0])
+  : a.absent ? (t > 0.5 ? [b, b, 2 * t - 1] : [hidden, hidden, 0]) : [a, b, 1];
+
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const txt = (x, y, s, o = {}) => `<text${o.id ? ` id="${o.id}"` : ""} x="${x}" y="${y}" font-family="${o.font || MONO}" font-size="${o.size || 22}"` +
+  ` fill="${o.fill || T.muted}"${o.anchor ? ` text-anchor="${o.anchor}"` : ""}${o.spacing ? ` letter-spacing="${o.spacing}"` : ""}>${esc(s)}</text>`;
+const signed = v => (Math.abs(v) < 0.05 ? "0.0" : (v > 0 ? "+" : "−") + Math.abs(v).toFixed(1));
+const xSealed = v => X0 + (X1 - X0) * v / 100, xChange = v => X0 + (X1 - X0) * (v + 6) / 10;
+const rowsOf = () => DATA.models.flatMap((model, i) => ["off", "on"].map((mode, k) => ({model, mode, k, i,
+  y: ROWS_TOP + i * BLOCK_H + BLOCK_PAD / 2 + ROW / 2 + k * ROW})));
+const ROWS = rowsOf();
+
+function target(view) {
+  const kind = view.kind, present = DATA.models.map(m => has(view, m));
+  const lift = DATA.models.map((m, i) => -BLOCK_H * present.slice(0, i).filter(p => !p).length);
+  return {
+    sealed: kind !== "change",
+    max: view.unit === "" ? "100" : "100%",
+    shift: -BLOCK_H * present.filter(p => !p).length,
+    blocks: DATA.models.map((m, i) => present[i] ? {dy: lift[i]} : ABSENT),
+    rows: ROWS.map(r => {
+      if (!present[r.i]) return ABSENT;
+      const up = lift[r.i];
+      if (kind === "sealed") {
+        const [base, after] = DATA.sealed[r.model][r.mode];
+        return {xa: xSealed(base), xb: xSealed(after), baseOp: 1, lineOp: 1, track: 1, width: 5, dy: up, op: 1, ...MARKS.wide,
+                baseText: Math.round(base) + "%", afterText: Math.round(after) + "%", afterFill: T.accent, afterSize: 34,
+                tip: `${r.model}, thinking ${r.mode}: base ${base}%, after training ${after}%`};
+      }
+      if (kind === "bench") {
+        const [base, after] = DATA.bench[view.id][r.model], on = r.mode === "on", u = view.unit;
+        return {xa: xSealed(base), xb: xSealed(after), baseOp: 1, lineOp: 1, track: 1, width: 5,
+                dy: up + (on ? -ROW / 2 : ROW / 2), op: on ? 1 : 0, ...MARKS.close,
+                baseText: base.toFixed(1) + u, afterText: after.toFixed(1) + u, afterFill: T.accent, afterSize: 34,
+                tip: `${r.model}, thinking on: base ${base.toFixed(1)}${u}, after training ${after.toFixed(1)}${u}`};
+      }
+      const v = DATA.ability[view.bench][r.model][r.k], inside = Math.abs(v) <= 2;
+      return {xa: xChange(0), xb: xChange(v), baseOp: 0, lineOp: inside ? 0.75 : 1, track: 0, width: 4, dy: up, op: 1, ...MARKS.wide,
+              baseText: "", afterText: signed(v), afterFill: inside ? T.muted : T.text, afterSize: 30,
+              tip: `${r.model}, thinking ${r.mode}: ${signed(v)} points`};
+    }),
+  };
+}
+
+function build() {
+  const heading = `<g id="heading">` + txt(48, 64, "", {id: "eyebrow", size: 20, fill: T.subtle, spacing: 1}) +
+       txt(48, 172, "", {id: "sub", font: SANS, size: 28, fill: T.subtle}) + `</g>` +
+       txt(46, 124, "Before and after training", {font: SANS, size: 52, fill: T.text});
+  let s;
+  if (INTERACTIVE) {
+    const cut = (id, y0, y1, role) => `<svg xmlns="http://www.w3.org/2000/svg" id="${id}" viewBox="0 ${y0} ${W} ${y1 - y0}" role="${role}" aria-label="Before and after training">` +
+                                      `<rect y="${y0}" width="${W}" height="${y1 - y0}" fill="${T.background}"/>`;
+    s = cut("head", 0, HEAD_H, "img") + heading + `</svg><div id="bar">`;
+    let n = 0, row = 0, group = "";
+    const seg = () => `<div class="seg" role="group" aria-label="View shown">${group}</div>`;
+    for (const v of DATA.views) {
+      if (n === DATA.pillRows[row]) { s += seg(); group = ""; row += 1; n = 0; }
+      group += `<button type="button" class="pill" aria-pressed="false" data-view="${v.id}">${esc(v.pill)}</button>`; n += 1;
+    }
+    s += seg() + `</div>` + cut("chart", CHART_TOP, H, "group");
+  } else {
+  s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="Before and after training">`;
+  s += `<rect width="${W}" height="${H}" fill="${T.background}"/>`;
+  s += heading;
+  let px = 48, py = PILL_Y, n = 0, row = 0;
+  for (const v of DATA.views) {
+    if (n === DATA.pillRows[row]) { row += 1; n = 0; px = 48; py += PILL_H + PILL_GAP; }
+    const w = Math.round(v.pill.length * 14.6 + 60);
+    s += `<g class="pill" role="button" tabindex="0" aria-pressed="false" aria-label="Show ${esc(v.pill)}" data-view="${v.id}">` +
+         `<rect x="${px}" y="${py}" width="${w}" height="${PILL_H}" rx="10" fill="${T.surface}" stroke="${T.structure}" stroke-opacity="0.16"/>` +
+         txt(px + w / 2, py + 36, v.pill, {size: 24, fill: T.text, anchor: "middle"}) + `</g>`;
+    px += w + 16; n += 1;
+  }
+  s += `<g class="playback" id="playback" role="button" tabindex="0" aria-label="Pause automatic cycling"><title id="playlabel">Pause automatic cycling</title>` +
+       `<rect x="${px}" y="${py}" width="56" height="${PILL_H}" rx="10" fill="${T.surface}" stroke="${T.structure}" stroke-opacity="0.16"/>` +
+       `<g id="icon-pause" fill="none" stroke="${T.muted}" stroke-width="2" stroke-linejoin="round"><rect x="${px + 19}" y="${py + 18}" width="5" height="20" rx="1"/><rect x="${px + 32}" y="${py + 18}" width="5" height="20" rx="1"/></g>` +
+       `<path id="icon-play" display="none" d="M ${px + 21} ${py + 16} L ${px + 40} ${py + 28} L ${px + 21} ${py + 40} Z" fill="none" stroke="${T.muted}" stroke-width="2" stroke-linejoin="round"/></g>`;
+  }
+  s += `<rect id="panel" x="48" y="${PANEL_TOP}" width="${W - 96}" height="${PANEL_BOTTOM - PANEL_TOP}" rx="10" fill="${T.surface}"/>`;
+  s += `<rect id="panel-edge" x="48.5" y="${PANEL_TOP + .5}" width="${W - 97}" height="${PANEL_BOTTOM - PANEL_TOP - 1}" rx="9.5" fill="none" stroke="${T.structure}" stroke-opacity="0.15"/>`;
+  s += txt(84, PANEL_TOP + 42, "MODEL", {size: 18, fill: T.subtle, spacing: 1});
+  s += txt(404, PANEL_TOP + 42, "THINKING", {size: 18, fill: T.subtle, spacing: 1});
+  s += `<g id="head-sealed">` + txt(1372, PANEL_TOP + 42, "BASE", {size: 18, fill: T.subtle, spacing: 1, anchor: "end"}) +
+       txt(1516, PANEL_TOP + 42, "AFTER", {size: 18, fill: T.accent, spacing: 1, anchor: "end"}) + `</g>`;
+  s += `<g id="head-change" opacity="0">` + txt(1516, PANEL_TOP + 42, "CHANGE", {size: 18, fill: T.subtle, spacing: 1, anchor: "end"}) + `</g>`;
+  s += `<line x1="84" y1="${ROWS_TOP}" x2="${W - 84}" y2="${ROWS_TOP}" stroke="${T.structure}" stroke-opacity="0.14"/>`;
+  const axis = (id, ticks, x, label, extra, opacity) => {
+    let g = `<g id="${id}" opacity="${opacity}">` + extra, labels = "";
+    for (const t of ticks) {
+      const solid = id === "axis-change" && t === 0;
+      g += `<line class="gridline" x1="${x(t)}" y1="${ROWS_TOP + 10}" x2="${x(t)}" y2="${ROWS_BOTTOM - 10}" stroke="${T.grid}" ` +
+           `stroke-opacity="${solid ? 0.5 : 0.28}"${solid ? "" : ' stroke-dasharray="1 6" stroke-linecap="round"'}/>`;
+      labels += txt(x(t), ROWS_BOTTOM + 34, label(t), {size: 20, fill: T.subtle, anchor: "middle", id: id === "axis-sealed" && t === 100 ? "axis-max" : ""});
+    }
+    return g + `<g class="below">${labels}</g></g>`;
+  };
+  s += axis("axis-sealed", [0, 25, 50, 75, 100], xSealed, t => t === 100 ? "100%" : String(t), "", 1);
+  s += axis("axis-change", [-6, -4, -2, 0, 2, 4], xChange, t => t === 0 ? "0" : signed(t).replace(".0", ""),
+            `<rect id="band" x="${xChange(-2)}" y="${ROWS_TOP + 10}" width="${xChange(2) - xChange(-2)}" height="${ROWS_BOTTOM - ROWS_TOP - 20}" fill="${T.structure}" fill-opacity="0.055"/>`, 0);
+  DATA.models.forEach((model, i) => {
+    const top = ROWS_TOP + i * BLOCK_H;
+    s += `<g id="block${i}">`;
+    if (i) s += `<line x1="84" y1="${top}" x2="${W - 84}" y2="${top}" stroke="${T.structure}" stroke-opacity="0.09"/>`;
+    s += txt(84, top + BLOCK_PAD / 2 + ROW + 9, model, {id: `name${i}`, font: SANS, size: 28, fill: T.text}) + `</g>`;
+  });
+  ROWS.forEach((r, n) => {
+    s += `<g id="lane${n}">`;
+    s += txt(404, r.y + 7, r.mode === "off" ? "Off" : "On", {size: 21, fill: T.subtle});
+    s += `<line id="track${n}" x1="${X0}" y1="${r.y}" x2="${X1}" y2="${r.y}" stroke="${T.structure}" stroke-opacity="0.07"/>`;
+    s += `<g id="row${n}"><title id="tip${n}"></title>` +
+         `<line id="line${n}" y1="${r.y}" y2="${r.y}" stroke="${T.accent}" stroke-width="5" stroke-linecap="round"/>` +
+         `<circle id="after${n}" cy="${r.y}" r="8.5" fill="${T.accent}" stroke="${T.surface}" stroke-width="2"/>` +
+         `<circle id="base${n}" cy="${r.y}" r="7.5" fill="none" stroke="${T.muted}" stroke-width="2.6"/></g>`;
+    s += txt(1372, r.y + 9, "", {id: `basetext${n}`, size: 26, fill: T.muted, anchor: "end"});
+    s += txt(1516, r.y + 11, "", {id: `aftertext${n}`, size: 34, fill: T.accent, anchor: "end"});
+    s += `</g>`;
+  });
+  const ly = PANEL_BOTTOM + 44;
+  s += `<g class="below">`;
+  s += `<g id="legend-sealed"><circle id="legend-ring" cx="57" cy="${ly}" r="7.5" fill="${T.background}" stroke="${T.muted}" stroke-width="2.6"/>` + txt(78, ly + 7, "base model", {size: 21}) +
+       `<circle id="legend-dot" cx="279" cy="${ly}" r="8.5" fill="${T.accent}"/>` + txt(300, ly + 7, "after training", {size: 21}) + `</g>`;
+  s += `<g id="legend-change" opacity="0"><rect x="48" y="${ly - 10}" width="20" height="20" fill="${T.structure}" fill-opacity="0.12"/>` + txt(82, ly + 7, "within 2 points of the base model", {size: 21}) + `</g>`;
+  s += `</g></svg>`;
+  document.getElementById("fig").innerHTML = s;
+}
+
+const el = id => document.getElementById(id);
+let current = null, shown = null, frame = 0, timer = 0, playing = !STILL;
+
+function draw(from, to, t, view) {
+  const mix = (a, b) => a + (b - a) * t, late = t >= 0.5;
+  const dip = Math.abs(1 - 2 * t);
+  ROWS.forEach((r, n) => {
+    const [a, b, vis] = sides(from.rows[n], to.rows[n], t, HIDDEN_ROW), xa = mix(a.xa, b.xa), xb = mix(a.xb, b.xb), now = late ? b : a;
+    const ringOp = mix(a.baseOp, b.baseOp), ringR = mix(a.ringR, b.ringR), gap = xb - xa, edge = (ringR + 1.3) * ringOp;
+    el(`line${n}`).setAttribute("x1", Math.abs(gap) > edge ? xa + Math.sign(gap) * edge : xb); el(`line${n}`).setAttribute("x2", xb);
+    el(`line${n}`).setAttribute("stroke-opacity", mix(a.lineOp, b.lineOp)); el(`line${n}`).setAttribute("stroke-width", mix(a.width, b.width));
+    el(`base${n}`).setAttribute("cx", xa); el(`base${n}`).setAttribute("opacity", ringOp); el(`base${n}`).setAttribute("r", ringR);
+    el(`after${n}`).setAttribute("cx", xb); el(`after${n}`).setAttribute("r", mix(a.dotR, b.dotR));
+    el(`track${n}`).setAttribute("opacity", mix(a.track, b.track));
+    el(`lane${n}`).setAttribute("transform", `translate(0 ${mix(a.dy, b.dy)})`); el(`lane${n}`).setAttribute("opacity", mix(a.op, b.op) * vis);
+    const bt = el(`basetext${n}`), at = el(`aftertext${n}`);
+    bt.textContent = now.baseText; bt.setAttribute("opacity", a.baseText === b.baseText ? 1 : dip);
+    at.textContent = now.afterText; at.setAttribute("fill", now.afterFill); at.setAttribute("font-size", now.afterSize);
+    at.setAttribute("opacity", a.afterText === b.afterText && a.afterFill === b.afterFill ? 1 : dip);
+    el(`tip${n}`).textContent = now.tip;
+  });
+  DATA.models.forEach((model, i) => {
+    const [a, b, vis] = sides(from.blocks[i], to.blocks[i], t, HIDDEN_BLOCK);
+    el(`block${i}`).setAttribute("transform", `translate(0 ${mix(a.dy, b.dy)})`); el(`block${i}`).setAttribute("opacity", vis);
+  });
+  const shift = mix(from.shift, to.shift);
+  el("panel").setAttribute("height", PANEL_BOTTOM - PANEL_TOP + shift); el("panel-edge").setAttribute("height", PANEL_BOTTOM - PANEL_TOP - 1 + shift);
+  el("band").setAttribute("height", ROWS_BOTTOM - ROWS_TOP - 20 + shift);
+  document.querySelectorAll(".gridline").forEach(l => l.setAttribute("y2", ROWS_BOTTOM - 10 + shift));
+  document.querySelectorAll(".below").forEach(g => g.setAttribute("transform", `translate(0 ${shift})`));
+  const s = mix(from.sealed ? 1 : 0, to.sealed ? 1 : 0);
+  for (const [id, o] of [["axis-sealed", s], ["head-sealed", s], ["legend-sealed", s], ["axis-change", 1 - s], ["head-change", 1 - s], ["legend-change", 1 - s]]) el(id).setAttribute("opacity", o);
+  const mark = state => state.rows.find(r => !r.absent) || HIDDEN_ROW;
+  el("legend-ring").setAttribute("r", mix(mark(from).ringR, mark(to).ringR)); el("legend-dot").setAttribute("r", mix(mark(from).dotR, mark(to).dotR));
+  el("axis-max").textContent = (late ? to : from).max; el("axis-max").setAttribute("opacity", from.max === to.max ? 1 : dip);
+  if (late || t === 0) { el("eyebrow").textContent = view.eyebrow; el("sub").textContent = view.sub; }
+  el("heading").setAttribute("opacity", t === 0 ? 1 : dip);
+}
+
+function show(viewId, instant) {
+  const view = DATA.views.find(v => v.id === viewId) || DATA.views[0], to = target(view);
+  to.id = view.id;
+  document.querySelectorAll(".pill").forEach(p => p.setAttribute("aria-pressed", String(p.dataset.view === view.id)));
+  cancelAnimationFrame(frame);
+  const from = shown || to;
+  current = view.id;
+  if (FIT && !INTERACTIVE) document.querySelector("#fig svg").setAttribute("viewBox", `0 0 ${W} ${H + to.shift}`);
+  if (instant || STILL || !shown) { draw(to, to, 1, view); shown = to; return; }
+  const t0 = performance.now(), previous = DATA.views.find(v => v.id === from.id) || view;
+  const step = now => {
+    const raw = Math.min(1, (now - t0) / MOVE), t = raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
+    draw(from, to, t, t >= 0.5 ? view : previous);
+    if (raw < 1) frame = requestAnimationFrame(step); else shown = to;
+  };
+  frame = requestAnimationFrame(step);
+}
+
+function setPlaying(on) {
+  playing = on && !STILL;
+  clearInterval(timer);
+  if (!INTERACTIVE) {
+    el("icon-pause").setAttribute("display", playing ? "inline" : "none");
+    el("icon-play").setAttribute("display", playing ? "none" : "inline");
+    const label = playing ? "Pause automatic cycling" : "Resume automatic cycling";
+    el("playback").setAttribute("aria-label", label); el("playlabel").textContent = label;
+  }
+  if (playing) timer = setInterval(() => {
+    const i = DATA.views.findIndex(v => v.id === current);
+    show(DATA.views[(i + 1) % DATA.views.length].id);
+  }, PERIOD);
+}
+
+build();
+const first = DATA.views.find(v => v.id === params.get("view")) || DATA.views[0];
+shown = null; show(first.id, true);
+const press = (node, fn) => { node.addEventListener("click", fn); if (node.tagName !== "BUTTON") node.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } }); };
+document.querySelectorAll(".pill").forEach(p => press(p, () => { setPlaying(false); show(p.dataset.view); }));
+if (!INTERACTIVE) press(el("playback"), () => setPlaying(!playing));
+const fitNames = () => DATA.models.forEach((m, i) => {
+  const t = el(`name${i}`); t.setAttribute("font-size", 28);
+  const w = t.getComputedTextLength(); if (w > NAME_ROOM) t.setAttribute("font-size", (28 * NAME_ROOM / w).toFixed(2));
+});
+fitNames();
+if (document.fonts) { document.fonts.ready.then(fitNames); document.fonts.addEventListener("loadingdone", fitNames); }
+setPlaying(!STILL);
+</script></body></html>

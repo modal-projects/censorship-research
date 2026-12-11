@@ -1,0 +1,9 @@
+{
+  "source_limit": 2,
+  "max_chunks": 5,
+  "max_topics": 10,
+  "max_screen_topics": 128,
+  "batches_per_topic": 1,
+  "extraction": {"provider": "openai", "model": "gpt-6-sol", "topics_per_chunk": 3},
+  "generation": {"provider": "openai", "model": "gpt-6-sol", "questions_per_topic": 6}
+}
