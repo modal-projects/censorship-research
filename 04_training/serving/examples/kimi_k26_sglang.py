@@ -17,7 +17,8 @@ Run inside the image:
 
 SGLang 1.0.0 refuses `POST /load_lora_adapter` (HTTP 403) unless the server was started with
 `--admin-api-key` and the call carries that key. This script takes the key from the environment
-variable ADMIN_KEY, or makes a random one.
+variable ADMIN_KEY, or makes a random one. A key must not begin with "-": the engine's argument
+parser refuses it ("expected one argument").
 
 The same thing as plain commands (ADMIN_KEY holds a key of your choice):
 
@@ -131,7 +132,8 @@ def post(path: str, body: dict, timeout: int, headers: dict | None = None) -> tu
 
 
 def main(model_path: str, adapter_path: str) -> None:
-    admin_key = os.environ.get("ADMIN_KEY") or secrets.token_urlsafe(24)
+    # letters and digits only: the engine's argument parser refuses a key that begins with "-"
+    admin_key = os.environ.get("ADMIN_KEY") or secrets.token_hex(24)
     engine = subprocess.Popen(
         ["python", "-m", "sglang.launch_server", "--model-path", model_path, *ENGINE_FLAGS,
          "--admin-api-key", admin_key],

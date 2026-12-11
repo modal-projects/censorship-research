@@ -122,7 +122,7 @@ def post(path: str, body: dict, timeout: int, headers: dict | None = None) -> tu
 
 
 def main(model_path: str, adapter_path: str) -> None:
-    admin_key = os.environ.get("ADMIN_KEY") or secrets.token_urlsafe(24)
+    admin_key = os.environ.get("ADMIN_KEY") or secrets.token_hex(24)
     engine = subprocess.Popen(
         ["python", "-m", "sglang.launch_server", "--model-path", model_path, *ENGINE_FLAGS,
          "--admin-api-key", admin_key],

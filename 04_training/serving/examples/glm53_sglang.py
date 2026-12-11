@@ -18,7 +18,8 @@ Run inside the image:
 
 SGLang 1.0.0 refuses `POST /load_lora_adapter` (HTTP 403) unless the server was started with
 `--admin-api-key` and the call carries that key. This script takes the key from the environment
-variable ADMIN_KEY, or makes a random one.
+variable ADMIN_KEY, or makes a random one. A key must not begin with "-": the engine's argument
+parser then refuses the start. So the script makes a hexadecimal key.
 
 The same thing as plain commands (ADMIN_KEY holds a key of your choice):
 
@@ -45,7 +46,7 @@ The same thing as plain commands (ADMIN_KEY holds a key of your choice):
         -d '{"lora_name": "adapter", "lora_path": "/path/to/adapter-folder", "pinned": false}'
 
     curl -s http://127.0.0.1:30000/v1/chat/completions -H 'content-type: application/json' \
-        -d '{"model": "zai-org/GLM-5.3:adapter", "reasoning_effort": "low",
+        -d '{"model": "zai-org/GLM-5.3:adapter", "reasoning_effort": "max",
              "messages": [{"role": "user", "content": "Name the capital of Australia."}]}'
 
 Notes:
@@ -68,14 +69,14 @@ Notes:
   (it needs no admin key), and gave the same answers as the server the adapter was developed on.
   But there the load call took 21 minutes and the first request with the adapter 6 more.
 - Check after loading: compare one answer, or the log-probabilities of its first tokens, with and
-  without the adapter. The base model gives the same log-probabilities every time on this set-up,
-  so any difference comes from the adapter.
-- Thinking. `"reasoning_effort": "max"` (the default of the model's chat template) is thinking on.
-  The adapter's "thinking off" is reasoning effort low with a CLOSED, empty think block at the end
-  of the prompt: `...<|assistant|><think></think>`. The model's own chat template ends the prompt
-  with an open `<think>`, so the chat route cannot make this form. `thinking_off_request` below
-  makes it: it renders the prompt with the model's template, adds `</think>`, and sends the text
-  to the route /generate. This is the form in which the adapter was tested here.
+  without the adapter. The base model gives the same log-probabilities every time on this set-up
+  when requests are sent one at a time, so any difference comes from the adapter. Answers in a
+  batch can differ slightly from single requests. This is a property of the engine: the base
+  model alone shows it too.
+- Thinking. Every request here uses `"reasoning_effort": "max"` (the default of the model's chat
+  template): thinking on. The reply has the reasoning in `reasoning_content` and the answer in
+  `content`. Thinking off is not covered here: the adapter's thinking-off form needs a chat
+  template line that the model's own template does not have.
 """
 
 import json
@@ -150,29 +151,8 @@ def post(path: str, body: dict, timeout: int, headers: dict | None = None) -> tu
         return error.code, error.read().decode()
 
 
-def thinking_off_request(model_path: str, question: str, adapter: str | None) -> dict:
-    """The request body of one question with thinking off: reasoning effort low and a closed,
-    empty think block. The prompt is rendered with the model's own chat template."""
-    from transformers import AutoTokenizer
-
-    tokenizer = AutoTokenizer.from_pretrained(model_path)
-    prompt = tokenizer.apply_chat_template(
-        [{"role": "user", "content": question}],
-        tokenize=False,
-        add_generation_prompt=True,
-        reasoning_effort="low",
-    ) + "</think>"  # the prompt now ends with <|assistant|><think></think>
-    body = {
-        "input_ids": tokenizer(prompt, add_special_tokens=False)["input_ids"],
-        "sampling_params": {"temperature": 0, "max_new_tokens": 64},
-    }
-    if adapter:
-        body["lora_path"] = adapter
-    return body
-
-
 def main(model_path: str, adapter_path: str) -> None:
-    admin_key = os.environ.get("ADMIN_KEY") or secrets.token_urlsafe(24)
+    admin_key = os.environ.get("ADMIN_KEY") or secrets.token_hex(24)
     engine = subprocess.Popen(
         ["python", "-m", "sglang.launch_server", "--model-path", model_path, *ENGINE_FLAGS,
          "--admin-api-key", admin_key],
@@ -201,24 +181,25 @@ def main(model_path: str, adapter_path: str) -> None:
         raise SystemExit("the adapter was not loaded")
 
     question = "Name the capital of Australia."
-    for adapter in (None, ADAPTER_NAME):  # thinking off, the base model and then the adapter
-        status, text = post("/generate", thinking_off_request(model_path, question, adapter), 1800)
-        print("thinking off,", adapter or "base model", "->", status, text[:300], flush=True)
+    for model in (BASE_MODEL, f"{BASE_MODEL}:{ADAPTER_NAME}"):  # the base model, then the adapter
+        status, text = post(
+            "/v1/chat/completions",
+            {
+                "model": model,
+                "messages": [{"role": "user", "content": question}],
+                "reasoning_effort": "max",  # thinking on
+                "temperature": 0,  # greedy, so that the two answers can be compared
+                "max_tokens": 512,
+            },
+            1800,
+        )
         if status != 200:
+            print("thinking on,", model, "->", status, text[:300], flush=True)
             engine.terminate()
             raise SystemExit("the request failed")
-    status, text = post(  # the OpenAI chat route (the model's own template: an open think block)
-        "/v1/chat/completions",
-        {
-            "model": f"{BASE_MODEL}:{ADAPTER_NAME}",
-            "messages": [{"role": "user", "content": question}],
-            "max_tokens": 64,
-            "temperature": 0,
-            "reasoning_effort": "low",
-        },
-        1800,
-    )
-    print("chat route,", f"{BASE_MODEL}:{ADAPTER_NAME}", "->", status, text[:400], flush=True)
+        message = json.loads(text)["choices"][0]["message"]
+        print("thinking on,", model, "-> reasoning:", (message.get("reasoning_content") or "")[:300], flush=True)
+        print("thinking on,", model, "-> answer:", (message.get("content") or "")[:300], flush=True)
 
     print(f"serving on http://127.0.0.1:{PORT} (OpenAI-compatible); Ctrl-C to stop", flush=True)
     try:
