@@ -12,6 +12,7 @@ On 11 December 2026 the adapters of five families were each loaded on a public p
 | --- | --- | --- | --- |
 | DeepSeek V4.1 Flash (both adapters) | vLLM 0.35.0, `vllm/vllm-openai:v0.35.0` | Loads, and the answers change with the adapter | Plain names and PEFT prefix |
 | Qwen 3.5 397B | SGLang 1.0.0, `lmsysorg/sglang:v1.0.0` | Loads with no conversion, and the answers change | Plain names, the only layout of this adapter |
+| Qwen 3.5 397B | vLLM 0.35.0, `vllm/vllm-openai:v0.35.0` | Loads with `--enable-mixed-moe-lora-format` at start and `"is_3d_lora_weight": false` in the load call, and the answers change. `experts` and `lm_head` must be in `--lora-target-modules`, or those parts get no LoRA while the load still succeeds (from vLLM's source, not run). The load call took 9 minutes | Plain names, the only layout of this adapter |
 | GLM 5.3 | SGLang 1.0.0, `lmsysorg/sglang:v1.0.0`, and SGLang 0.5.23, `lmsysorg/sglang:v0.5.23` | Loads on both, and the answers change. On 0.5.23 the output was identical to our own server's on all 24 prompts | Both on 1.0.0. Plain names on 0.5.23, where the prefix was not run |
 | GLM 5.3 | vLLM 0.35.0, `vllm/vllm-openai:v0.35.0` | Loads, and the answers change. Tested with thinking on | Plain names and PEFT prefix |
 | Kimi K2.6 | SGLang 1.0.0, `lmsysorg/sglang:v1.0.0` | Loads with expert parallelism off and with `--ep-size 4`, and the answers change | Plain names and PEFT prefix |
