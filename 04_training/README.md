@@ -34,6 +34,7 @@ pytest -q                          # 45 deepseek · 43 glm53 · 43 kimi_k26 · 3
 pytest -q open_tools/test_research.py   # deepseek_open_judges only: 34 tests of its web research module
 
 # 2. Configure placeholders before launching live Spindle / Tinker runs (see REPRODUCE.md)
-cp settings.example.env settings.env
-python3 ../../apply_settings.py settings.env --check
+cp settings.example.env settings.env                  # then give the placeholders their values
+python3 ../../apply_settings.py settings.env          # fills them into this folder's files
+python3 ../../apply_settings.py settings.env --check  # lists the placeholders that are left
 ```

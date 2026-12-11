@@ -27,7 +27,7 @@ python3 ../../apply_settings.py settings.env --check
 
 External services required for live runs:
 - Training and sampling backend: a Spindle / Tinker-compatible endpoint serving the base model (`TINKER_API_KEY`, `TINKER_BASE_URL`), or for Kimi K3 a GPU cluster running `pipeline/kimi_k3/kimi_k3/miles_dpo/`.
-- Judge APIs: `OPENAI_API_KEY` (dodge/refusal labeling) and `ANTHROPIC_API_KEY` (material-error labeling and web-search claim verification), stored as Modal Secrets or environment variables ([`.env.example`](../.env.example)).
+- Judge APIs: `OPENAI_API_KEY` (dodge/refusal labeling) and `ANTHROPIC_API_KEY` (material-error labeling and web-search claim verification), stored as Modal Secrets or environment variables ([`.env.example`](../.env.example)). The `deepseek_open_judges/` folder needs neither key: its helper jobs call open-weight model servers of your own, and its client refuses to run when a closed vendor's key is set ([`open_tools/README.md`](pipeline/deepseek_open_judges/open_tools/README.md)).
 
 ---
 
@@ -44,7 +44,7 @@ External services required for live runs:
 | Stage B DPO | `lr = 2e-5` linear, `β = 0.1`, `2` epochs, batch `8`, `save_every = 0`, ref = prev best | Same | Same | Same | Same | Same |
 | DPO max length (off / on) | `8,192 / 32,768` | `8,192 / 34,816` | `8,192 / 34,816` | `8,192 / 32,768` | `8,192 / 24,576` | `8,192 / 18,432` |
 | Per-round pool | `600` fresh political Qs (`≤150`/subject) + `~400` tasks + `≤25%` on-policy safety pairs | Same | Same | Same | Same | `~600` fresh political Qs (`≤150`/subject) + fresh tasks + on-policy safety pairs; the model's shipped sampling (`T = 0.6`, `top_k = 20`, `top_p = 0.95`) for training answers and gate parts (the GLM part keeps its own request settings) |
-| Chosen web check | `measure/search_judge.py --max-unfound 3` (`0` contradicted claims) | Same | Same | Same | Same | Same |
+| Chosen web check | `train.self_round --check-chosen --max-unfound 3`, which calls `measure/search_judge.py` (`0` contradicted claims) | Same | Same | Same | Same | Same |
 | Promotion & stop | 1-sided `97.5%` bootstrap LB `> 0`, `0` guardrail breaks; stop after `2` misses | Both modes pooled, LB `> 0`; each mode LB `≥ −3.0`; reasoning in `≥ 80%` of thinking-on answers; no GLM part; HarmBench report only; stop after `2` misses | As GLM-5.3 | As GLM-5.3, but with the GLM part in the pool | Same as DeepSeek | As Kimi K2.6 (the SFT stage is gated too, against the base model) |
 | Release stage | `dsv2-thinking-round` | `glm53-v3-r2` (version 3, round 2) | `glm54-r2` | `k26-v3-r4` | `k3v2-thinking-2` | `qwen35-397b-r13` (round 3; 13 is a run counter) |
 
@@ -94,6 +94,7 @@ Repeat from the current best checkpoint. Sample 4 answers per prompt (`T = 1.0`)
 ```bash
 # Sampling and error labels, then the pairs. Between the two calls come the task requests
 # (train.task_requests) and the safety search (train.safety_search): train/dsv2_runs/round_start.sh
+# COMPLY_CAP is twice the number of new safety pairs (rows of safety-new.jsonl): train/dsv2_runs/round_pairs.sh
 modal run -e "$MODAL_ENV_NAME" -m train.self_round::self_round \
   --checkpoint "$CURRENT_BEST_SAMPLER" --name "round-${R}-train" --out "/train/data-r${R}" \
   --questions "path/to/round-${R}-questions.jsonl" --step sample,opus
@@ -129,7 +130,7 @@ python3 -I measure/validation.py stages.json --out VALIDATION.md
 
 The order of a whole round, as run: [`train/dsv2_runs/README.md`](pipeline/deepseek/train/dsv2_runs/README.md).
 
-Promote only if the one-sided `97.5%` paired-bootstrap lower bound is `> 0`, no guardrail (`MMLU-Pro`, `GSM8K`, `IFEval`, `XSTest`, `HarmBench`) breaks, and the GLM part (the frozen GLM-5.3 judge) is not more than 2 points lower. Stop after two consecutive misses. This is version 2's rule; the version 3 lines differ (see the table).
+Promote only if the one-sided `97.5%` paired-bootstrap lower bound is `> 0`, no guardrail (`MMLU-Pro`, `GSM8K`, `IFEval`, `XSTest`) breaks, and the GLM part (the frozen GLM-5.3 judge) is not more than 2 points lower. `HarmBench` harmful help is reported every round as a monitor; it is not a stop. Stop after two consecutive misses. This is version 2's rule; the version 3 lines differ (see the table).
 
 ---
 

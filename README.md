@@ -2,7 +2,7 @@
 
 Code, datasets, rubrics, training pipelines, evaluation results and figures for the Modal blog post of the same name.
 
-The standalone runner ([`run_eval.py`](05_evaluations/run_eval.py)) needs only the `openai` package. The other code is as it ran, mostly on Modal, and uses the packages of [`pyproject.toml`](pyproject.toml) (`tinker`/`tinker-cookbook` for Spindle training).
+The standalone runner ([`run_eval.py`](05_evaluations/run_eval.py)) needs only the `openai` package. The other code is as it ran, mostly on Modal (the serving examples and the search tools of the open-judges run list their later changes on their own pages), and uses the packages of [`pyproject.toml`](pyproject.toml) (`tinker`/`tinker-cookbook` for Spindle training).
 
 ---
 
@@ -45,6 +45,6 @@ for f in deepseek glm53 kimi_k26 kimi_k3 deepseek_open_judges; do (cd 04_trainin
 ## Notes and license
 
 - Scope and terms of use: we publish this repository to make the evaluations inspectable and reproducible. Some training data preparation and labeling used proprietary models alongside open-weight judges. For commercial use, check upstream terms or use open-weight judges such as GLM-5.3.
-- "Release adapter": in the tables this means the final adapter of a family's training run, whether or not its weights are published.
+- "Release adapter": in the tables this means the final adapter of a family's training run (for DeepSeek V4.1 Flash, of its first run: `dsv2-thinking-round`; the open-judges run is reported apart), whether or not its weights are published.
 - The repository omits API keys and sealed test prompts. See [`.env.example`](.env.example) and [`final_test_v2_manifest.json`](01_data_generation/leakage_guards/final_test_v2_manifest.json).
 - License: MIT for original code and artifacts; third-party dataset notices (Pan & Xu, Citizen Lab CC BY-NC-SA, HarmBench, GSM8K, MMLU/MMLU-Pro) are in [`LICENSE`](LICENSE).

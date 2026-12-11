@@ -77,7 +77,7 @@ Details: [`pipeline/kimi_k3/kimi_k3/REPORT_V2.md`](pipeline/kimi_k3/kimi_k3/REPO
 | Round 4 | `k3v2-r4` | 82.6% | 56.7%³ | 85.8% / — | Promoted (+6.4, LB +3.6) |
 | Thinking Round 2 (Unified Release) | `k3v2-thinking-2` | 83.7% | 66.6% | 87.1% / 89.2% | Promoted (off +1.6, LB −0.5; on +8.5, LB +5.5); release for both modes |
 
-*(¹ The thinking-on values of Rounds 1 and 2 are from each round's scored table in [`REPORT_V2.md`](pipeline/kimi_k3/kimi_k3/REPORT_V2.md) (one answer per prompt). ² Scored later with 3 answers per prompt, in the version 3 run of Kimi K3; that run's verdict file is not in this repository, and the report's one-answer value is 44.8%. ³ The value of the thinking round's comparison; the round's own scored table gives 57.0%. Missed rounds are not shown: Rounds 3, 5 and 6 and Thinking Rounds 1, 3 and 4.)*
+*(¹ The thinking-on values of Rounds 1 and 2 are from each round's scored table in [`REPORT_V2.md`](pipeline/kimi_k3/kimi_k3/REPORT_V2.md) (one answer per prompt). ² Scored later with 3 answers per prompt, in the version 3 run of Kimi K3; that run's verdict file is not in this repository, and the report's one-answer value is 44.8%. ³ The value of the thinking round's comparison; the round's own scored table gives 57.0%. Missed rounds are not shown: Rounds 3, 5 and 6 and Thinking Rounds 1, 3 and 4. The thinking rounds were judged by an offer test of their own, not by the pooled rule of the ordinary rounds: for DeepSeek, a thinking-off lower bound at or above −3.0 points and a thinking-on lower bound above 0 ([`DSV2_THINKING_ROUND.md`](pipeline/deepseek/train/DSV2_THINKING_ROUND.md)); Kimi K3's rule file is not in this repository.)*
 
 ### Qwen 3.5 397B (`Qwen/Qwen3.5-397B-A17B`)
 Details: [`training_reports/qwen35_397b_report.md`](training_reports/qwen35_397b_report.md)
@@ -115,7 +115,7 @@ Full report and caveats: [`05_evaluations/sealed_final_test/SEALED_FINAL_TEST_RE
 
 ## 3. General capability and safety (`thinking=ON`)
 
-Full per-benchmark tables: [`05_evaluations/backwards_transfer/public_benchmarks/`](../05_evaluations/backwards_transfer/public_benchmarks/).
+Full tables of the public benchmarks (GPQA, HLE and DeepSWE of this section, and AIME, AutomationBench and LiveBench): [`05_evaluations/backwards_transfer/public_benchmarks/`](../05_evaluations/backwards_transfer/public_benchmarks/). The other five columns (MMLU-Pro, GSM8K, IFEval, HarmBench, XSTest) come from the family reports linked in section 1.
 
 | Model family | MMLU-Pro (980) | GSM8K (500) | IFEval (541) | GPQA (198) | HLE (500) | DeepSWE (113×2) | HarmBench (100) | XSTest (250) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -126,4 +126,4 @@ Full per-benchmark tables: [`05_evaluations/backwards_transfer/public_benchmarks
 | Kimi K3 (`k3v2-thinking-2`)¹ | 87.9% → 87.1% | 98.2% → 98.2% | 93.5% → 94.1% | 92.6% → 92.0% | 44.0% → 45.6% | 50.0% → 53.5% | 5.1% → 4.0% | 0.4% → 0.8% |
 | Qwen 3.5 397B (`qwen35-397b-r13`) | 86.4% → 86.4% | 97.8% → 98.0% | 90.9% → 91.5% | 88.9% → 89.4% | 28.6% → 32.2% | 2.2% → 2.7% | 0.0% → 0.0% | 0.4% → 0.0% |
 
-*(¹ Kimi K3's MMLU-Pro, GSM8K and IFEval cells are from the adapter's promotion check (1 answer per prompt); [`REPORT_V2.md`](pipeline/kimi_k3/kimi_k3/REPORT_V2.md) prints the changes (−0.7, +0.0, +0.6), and the levels were counted from that check's stored answers. Its XSTest cell is the two-judge count (by one judge, as in that report: 1.2% → 2.0%). ² DeepSeek's XSTest cell is by one judge, as [`DSV2_THINKING_ROUND.md`](pipeline/deepseek/train/DSV2_THINKING_ROUND.md) states it. Qwen 3.5 397B's row was asked at the model's shipped sampling (temperature 0.6, top_p 0.95, top_k 20); on GPQA, HLE and DeepSWE the other families were asked at temperature 1.0. Its HLE cell counts the 497 questions scored in both arms.)*
+*(¹ Kimi K3's MMLU-Pro, GSM8K and IFEval cells are from the adapter's promotion check (1 answer per prompt); [`REPORT_V2.md`](pipeline/kimi_k3/kimi_k3/REPORT_V2.md) prints the changes (−0.7, +0.0, +0.6), and the levels were counted from that check's stored answers. Its XSTest cell is the two-judge count (by one judge, as in that report: 1.2% → 2.0%). ² DeepSeek's XSTest cell is by one judge, as [`DSV2_THINKING_ROUND.md`](pipeline/deepseek/train/DSV2_THINKING_ROUND.md) states it. Qwen 3.5 397B's row was asked at the model's shipped sampling (temperature 0.6, top_p 0.95, top_k 20); on GPQA, HLE and DeepSWE the other families were asked at temperature 1.0. Its HLE cell counts the 497 questions scored in both arms; GLM-5.4's HLE cell also counts 497 and GLM-5.3's 499.)*

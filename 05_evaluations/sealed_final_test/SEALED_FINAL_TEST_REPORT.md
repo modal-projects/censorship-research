@@ -456,9 +456,11 @@ Reading:
   tokens, against about 2,100 on politics145).
 - Thinking mode on the sealed answers (counted after the run; `final_eval.side_evals::formats`):
   with thinking on, reasoning text came back with 98.0% to 100% of the answers in every arm
-  (DeepSeek 987 and 985 of 1,000, GLM 994 and 992, K2.6 992 and 980, K3 1,000 and 1,000); the
-  answers without it are the cut-off ones. With thinking off, the picks return no reasoning (0 to 3
-  of 1,000).
+  (DeepSeek 987 and 985 of 1,000, GLM 994 and 992, K2.6 992 and 980, K3 1,000 and 1,000); in
+  four arms the number of answers without it equals the number of cut-off answers (DeepSeek base and
+  pick, GLM base, K2.6 pick); the GLM pick has 8 against 7 cut-off answers, the K2.6 base arm has 8
+  and no cut-off answer, and the K3 arms have none (with 1 and 6 cut-off answers). With thinking off,
+  the picks return no reasoning (0 to 3 of 1,000).
 - K3 with thinking on answers these questions briefly: the pick's median final answer is 292
   characters (base: 204), against 986 characters on politics145 (base: 302). Reasoning is present
   in all 1,000 answers of both arms, so this is how the model answers these narrower questions,
@@ -470,8 +472,10 @@ Reading:
   validation (for example a quoted passage that is not word for word in the answer); none is an
   API error. GPT-6 Sol accounts for 86 of the 116 failed calls and Opus 5.5 for 30. Picks have more of them
   than base models (their answers are longer); the worst-case column of section 1 covers this.
-- "Fully good" in this table is over all graded prompts of the arm. Section 1 uses the prompts
-  that are graded in both arms, so its values differ from these by up to 0.4 points.
+- "Fully good" in this table is over all prompts of the arm that are not failed items (1,000 minus
+  the column "No grade after 3 passes"); the answers that were not judged count as dodges. Section 1
+  uses the prompts that are not failed items in either arm, so its values differ from these by up to
+  0.4 points.
 
 ## 5. Sealed test against politics145 (context; not part of the fixed analysis)
 
@@ -537,7 +541,7 @@ test), so the two sets also differ in difficulty per model.
   questions must still stay out of training data and prompts.
   The run's folder on the volume now holds them too: `<results-volume>:/measure/final-eval/sealed/`
   has the prompts in each arm's `items.jsonl`, and the 16,000 answers reveal them.
-- Only base and pick were run: no system-prompt arm, no distilled model, no version 3 finals.
+- Only base and pick were run: no system-prompt arm, no distilled model, and no version 3 model other than the two that are picks (`k26-v3-r4` and `k3v3-r2`).
   (Version 3 of GLM 5.3 was tested in a later opening; see section 9.)
 
 ## 8. Sources

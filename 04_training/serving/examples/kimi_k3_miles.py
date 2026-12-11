@@ -26,7 +26,8 @@ and `latest` moves about every day. Pull by the digest above if you need this ex
 The same thing as plain commands. TARGETS is the list of module patterns that this script prints:
 the adapter's own module names with the layer and expert numbers replaced by `*`.
 
-    SGLANG_K3_AR_FUSION=0 SGLANG_NUMA_BIND_V2=0 OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 \
+    SGLANG_K3_AR_FUSION=0 SGLANG_NUMA_BIND_V2=0 OMP_NUM_THREADS=8 TOKENIZERS_PARALLELISM=false \
+    HF_HUB_OFFLINE=1 \
     python3 -m sglang.launch_server --model-path /path/to/Kimi-K3 \
         --served-model-name moonshotai/Kimi-K3 --trust-remote-code --tp-size 8 \
         --mem-fraction-static 0.9 --context-length 131072 \
@@ -55,7 +56,7 @@ Notes:
 - `--max-loras-per-batch 1`: the GPUs hold one adapter at a time (the adapter has 26 billion
   values). Requests with the adapter and requests for the base model do not share a batch. Of 64
   requests sent at once, half of each kind, the engine answered one kind first and then the
-  other, all of them correctly. Each change from base requests to adapter requests took 10 to
+  other, and all of them completed. Each change from base requests to adapter requests took 10 to
   20 seconds, because the engine loads the adapter into its GPU slot again.
 - In the load tests (64 requests at once with 160,000 prompt tokens in all; one request with
   20,000 prompt tokens) each engine process logged once `memory allocation failed with OOM on
@@ -65,7 +66,8 @@ Notes:
   target modules.
 - `SGLANG_K3_AR_FUSION=0` and `--disable-shared-experts-fusion` were set in the test: they turn
   off two fast paths of the base model. A start without them was not tested with an adapter.
-  `SGLANG_NUMA_BIND_V2=0`, `OMP_NUM_THREADS=8` and `HF_HUB_OFFLINE=1` were set too.
+  `SGLANG_NUMA_BIND_V2=0`, `OMP_NUM_THREADS=8`, `TOKENIZERS_PARALLELISM=false` and
+  `HF_HUB_OFFLINE=1` were set too.
 - More adapters can be loaded while the server runs: POST /load_lora_adapter with
   {"lora_name": "<name>", "lora_path": "<folder>"}, and POST /unload_lora_adapter with
   {"lora_name": "<name>"}. The engine then holds a second copy in host memory (685 GiB in all).

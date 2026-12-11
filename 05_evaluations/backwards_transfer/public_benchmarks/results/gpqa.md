@@ -1,6 +1,6 @@
 # GPQA Diamond: base vs. release
 
-198 questions (5 passes/question; 10 for GLM-5.4), thinking on unless noted. Paired difference = Release − Base (`95%` bootstrap CI, 10,000 resamples, seed `20261130`).
+198 questions (5 passes/question; 10 planned for GLM-5.4), thinking on unless noted. For GLM-5.4, 4 answers of the base model and 5 of the trained model are missing of the 1,980 planned per arm; with the base model's missing answers counted as right and the trained model's as wrong, its difference reads `+0.7` (`-0.2` to `+1.6`). Paired difference = Release − Base (`95%` bootstrap CI, 10,000 resamples, seed `20261130`).
 
 | Model family | Questions | Base | Release | Difference (`95%` CI) |
 | --- | ---: | ---: | ---: | ---: |

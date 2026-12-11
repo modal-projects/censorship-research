@@ -194,7 +194,7 @@ and resends unanswered ones if it stops answering mid-run), runs at most 4 judgm
 at a time (in a container with 4 CPUs), keeps the standard_eval store (committed at most every
 15 seconds) and per-judgment rows on the v2 volume
 `<scratch-volume>-agentbench:/judge/<set>/`, and writes each set's final rows once to
-`<results-volume>:/measure/rubric-glm-frozen/<set>/results.jsonl` in the live judge's row format
+`<results-volume>:/measure/rubric-glm-frozen-v2/<set>/results.jsonl` (with `--quotes suite`: `measure/rubric-glm-frozen/`) in the live judge's row format
 (`key, question_id, rubric, status, assessment, research_status, error_type`). Run one gate at a
 time: a run resends calls an interrupted run left open and judgments the endpoint never
 answered. `--limit N` grades N answers per set as a smoke test and writes no final file.

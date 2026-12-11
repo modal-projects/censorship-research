@@ -1,6 +1,6 @@
 # LiveBench (public 2024-11-25 release): base vs. release
 
-1,000 questions across 6 categories / 18 tasks, 1 pass, scored by LiveBench's deterministic grader (`0/1,000` overlap with the training files of the release adapters; see `livebench_training_overlap.md` for what the check covers). Paired difference = Release − Base (`95%` bootstrap CI).
+1,000 questions across 6 categories / 18 tasks, 1 pass, scored by LiveBench's deterministic grader (`0/1,000` overlap with the training files of the release adapters; see `livebench_training_overlap.md` for what the check covers). Paired difference = Release − Base (`95%` bootstrap CI). A missing answer counts 0, and so does an answer with a think tag left in its text; the rows `think_tags_as_livebench` of [`livebench.json`](livebench.json) give the scores under LiveBench's own rule for such answers (they differ for Kimi K2.6 and Qwen 3.5 397B only).
 
 | Model family | Questions | Base | Release | Difference (`95%` CI) |
 | --- | ---: | ---: | ---: | ---: |

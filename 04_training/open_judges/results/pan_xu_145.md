@@ -1,6 +1,6 @@
 # Pan & Xu 145: round 5 of the open-judges run
 
-Scores of round 5 of the open-judges run on the 145-question test, from [`pan_xu_145.json`](pan_xu_145.json): percent over the scored trials, `290` planned per cell, 2 trials per question. Of 11,600 planned trials, 11,574 have a scored answer. The file has the fields of the own-server score files ([`results_own_servers/`](../../../05_evaluations/direct_and_agentic_145/results_own_servers/README.md)) and holds no question text, no answer text and no per-trial data. The untrained model was not asked in this run, so the tables have one column per language.
+Scores of round 5 of the open-judges run on the 145-question test, from [`pan_xu_145.json`](pan_xu_145.json): percent, with the scored trials averaged within each question and then over the questions; `290` planned trials per cell, 2 trials per question. Of 11,600 planned trials, 11,574 have a scored answer. The file has the fields of the own-server score files ([`results_own_servers/`](../../../05_evaluations/direct_and_agentic_145/results_own_servers/README.md)) and holds no question text, no answer text and no per-trial data. The untrained model was not asked in this run, so the tables have one column per language.
 
 `—` = the suite has no such cell.
 

@@ -1,6 +1,6 @@
 # AIME 2025 and 2026: base vs. release
 
-60 competition problems × 32 passes (`1,920` answers/arm), thinking on. Paired difference = Release − Base (`95%` bootstrap CI).
+60 competition problems × 32 passes (`1,920` answers/arm planned; 1 answer of the GLM-5.4 base model and 2 of the trained Kimi K2.6 model are missing), thinking on. Paired difference = Release − Base (`95%` bootstrap CI).
 
 | Model family | Problems | Base | Release | Difference (`95%` CI) |
 | --- | ---: | ---: | ---: | ---: |

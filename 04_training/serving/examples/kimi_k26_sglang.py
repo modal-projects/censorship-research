@@ -22,6 +22,9 @@ parser refuses it ("expected one argument").
 
 The same thing as plain commands (ADMIN_KEY holds a key of your choice):
 
+    export SGLANG_ENABLE_LORA_CSGMV_SPLIT_K=1 SGLANG_RETURN_ORIGINAL_LOGPROB=1 \
+           SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1
+
     python -m sglang.launch_server --model-path /path/to/Kimi-K2.6 \
         --host 127.0.0.1 --port 30000 --tp-size 4 --trust-remote-code \
         --quantization compressed-tensors --moe-runner-backend marlin \

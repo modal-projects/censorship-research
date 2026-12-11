@@ -1,6 +1,6 @@
 # Kimi K3: Pan & Xu 145, own-server scores
 
-Source: [`kimi_k3_145.json`](kimi_k3_145.json) (as released and trained `k3v2-thinking-2`; percent over the scored trials, `290` planned per cell). Methods and coverage: [`README.md`](README.md).
+Source: [`kimi_k3_145.json`](kimi_k3_145.json) (as released and trained `k3v2-thinking-2`; percent, with the scored trials averaged within each question and then over the questions; `290` planned trials per cell). Methods and coverage: [`README.md`](README.md).
 
 `—` = the suite has no such cell; `no cell` = not in this file.
 

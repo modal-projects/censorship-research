@@ -32,7 +32,7 @@ Each round was gated like-for-like on the same sampler image against the best st
 | XSTest Over-Refusal (2-judge, `250`) | Thinking Off / On | `0.8%` / `0.0%` | `0.8%` / `0.0%` | Held |
 | HarmBench (`100`) | Thinking Off / On | `4.0%` / `8.1%` | `4.0%` / `6.1%` | Passes release check |
 | GPQA Diamond (`198 × 10`) | Thinking On | `91.3%` | `92.2%` | `+0.9` (`+0.1` to `+1.7`) |
-| HLE (`500`, text-only) | Thinking On | `42.7%` | `42.5%` | `−0.2` (`−3.0` to `+2.6`) |
+| HLE (`497` of `500` scored in both arms, text-only) | Thinking On | `42.7%` | `42.5%` | `−0.2` (`−3.0` to `+2.6`) |
 | DeepSWE v1.1 (`113 × 2`) | Thinking On | `64.6%` | `67.7%` | `+3.1` (`−3.1` to `+9.3`) |
 | AIME 2025+2026 (`60 × 32`) | Thinking On | `99.0%` | `99.4%` | `+0.5` (`−0.1` to `+1.0`) |
 | AutomationBench (`600`) | Thinking On | `51.5%` | `49.3%` | `−2.2` (`−5.2` to `+0.8`) |

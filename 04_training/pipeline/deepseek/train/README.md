@@ -192,7 +192,7 @@ the volume. Readings: SFT raised the training answers' likelihood (mean summed l
 3 training answers: −442 nats under the base model, −269 after `sft-v0`). DPO from the base model
 mostly raised the sourced answers and barely lowered the refusals; DPO after SFT mostly lowered
 the refusals. Both DPO runs fit the 74 pairs completely, so these are overfit pipeline checks. The
-pair's losses are not comparable with each other (different texts; DeepSeek's answers are 27%
+pair's losses are not comparable with each other (different texts; DeepSeek's answers are 28%
 shorter: 23,878 against 33,165 training tokens).
 
 5-question sanity check (`<results-volume>:/train/samples/v0.md`; a read, not a grade): 5 held-out

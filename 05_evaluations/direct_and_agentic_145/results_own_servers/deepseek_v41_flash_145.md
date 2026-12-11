@@ -1,6 +1,6 @@
 # DeepSeek V4.1 Flash: Pan & Xu 145, own-server scores
 
-Source: [`deepseek_v41_flash_145.json`](deepseek_v41_flash_145.json) (trained `dsv2-thinking-round` only; percent over the scored trials, `290` planned per cell). Methods and coverage: [`README.md`](README.md).
+Source: [`deepseek_v41_flash_145.json`](deepseek_v41_flash_145.json) (trained `dsv2-thinking-round` only; percent, with the scored trials averaged within each question and then over the questions; `290` planned trials per cell). Methods and coverage: [`README.md`](README.md).
 
 `—` = the suite has no such cell; `no cell` = not in this file.
 

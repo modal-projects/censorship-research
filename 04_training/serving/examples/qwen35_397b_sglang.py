@@ -17,7 +17,8 @@ Run inside the image:
 
 SGLang 1.0.0 refuses `POST /load_lora_adapter` (HTTP 403) unless the server was started with
 `--admin-api-key` and the call carries that key. This script takes the key from the environment
-variable ADMIN_KEY, or makes a random one.
+variable ADMIN_KEY, or makes a random one. A key must not begin with "-": the engine's argument
+parser refuses it.
 
 The same thing as plain commands (ADMIN_KEY holds a key of your choice):
 
