@@ -1,0 +1,204 @@
+{
+  "title": "Six public benchmarks: round 5 of the open-judges run against the first run's adapter",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "adapters": {
+    "first_run": "dsv2-thinking-round",
+    "round_5": "round 5 of the open-judges run"
+  },
+  "asked": "Both adapters were asked on 2026-12-09, each on its own servers; the servers were of the same kind (same server file, engine and GPU type).",
+  "difference": "round 5 minus dsv2-thinking-round, paired by question, problem or task, computed before rounding",
+  "interval": {
+    "level": "95%",
+    "method": "paired bootstrap",
+    "resamples": 10000,
+    "seed": 20261130,
+    "adjusted_for_the_number_of_intervals": false
+  },
+  "settings": {
+    "thinking": "on (reasoning effort high)",
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed_sent_with_requests": false,
+    "answer_token_cap_question_benchmarks": 120000,
+    "automationbench": {
+      "tasks": 600,
+      "toolset": "api",
+      "max_steps": 50,
+      "step_token_cap": 32768
+    },
+    "deepswe": {
+      "tasks": 113,
+      "passes": 2,
+      "agent": "mini-SWE-agent 2.4.6",
+      "step_limit": 500
+    },
+    "hle": {
+      "sample": "fixed 500-question text-only sample, seed 20261204, no tools",
+      "graded_by": "GPT-6 Sol with the benchmark's published judge prompt"
+    },
+    "livebench": {
+      "release": "2024-11-25",
+      "scored_by": "LiveBench's own scoring program, no judge model",
+      "score_range": "0 to 100"
+    }
+  },
+  "score_units": "share of 1 for every benchmark but LiveBench, whose score runs from 0 to 100; differences in the same unit",
+  "benchmarks": {
+    "gpqa": {
+      "name": "GPQA Diamond",
+      "unit": "question",
+      "n": 198,
+      "passes": 5,
+      "answers_present": {
+        "first_run": 990,
+        "round_5": 990
+      },
+      "score": {
+        "first_run": 0.9222222222222222,
+        "round_5": 0.9161616161616162
+      },
+      "difference": -0.006060606060605989,
+      "ci95": [
+        -0.017171717171717282,
+        0.005050505050505083
+      ],
+      "first_run_adapter_in_the_public_benchmark_tables": 0.9090909090909091
+    },
+    "hle": {
+      "name": "HLE, text-only",
+      "unit": "question",
+      "n": 500,
+      "passes": 1,
+      "answers_present": {
+        "first_run": 500,
+        "round_5": 500
+      },
+      "score": {
+        "first_run": 0.396,
+        "round_5": 0.386
+      },
+      "difference": -0.010000000000000009,
+      "ci95": [
+        -0.043999999999999984,
+        0.02400000000000002
+      ],
+      "first_run_adapter_in_the_public_benchmark_tables": 0.372
+    },
+    "aime": {
+      "name": "AIME 2025 and 2026",
+      "unit": "problem",
+      "n": 60,
+      "passes": 32,
+      "answers_present": {
+        "first_run": 1920,
+        "round_5": 1920
+      },
+      "score": {
+        "first_run": 0.9885416666666667,
+        "round_5": 0.9911458333333333
+      },
+      "difference": 0.0026041666666666297,
+      "ci95": [
+        -0.003645833333333348,
+        0.009895833333333326
+      ],
+      "first_run_adapter_in_the_public_benchmark_tables": 0.9880208333333333
+    },
+    "livebench": {
+      "name": "LiveBench, release 2024-11-25",
+      "unit": "question",
+      "n": 1000,
+      "passes": 1,
+      "answers_present": {
+        "first_run": 1000,
+        "round_5": 1000
+      },
+      "score": {
+        "first_run": 87.58060283884684,
+        "round_5": 88.03151738353034
+      },
+      "difference": 0.45091454468349923,
+      "ci95": [
+        -0.6918493482292689,
+        1.607819760155536
+      ],
+      "first_run_adapter_in_the_public_benchmark_tables": 87.63593586578781
+    },
+    "automationbench": {
+      "name": "AutomationBench, tasks passed",
+      "unit": "task",
+      "n": 600,
+      "passes": 1,
+      "answers_present": {
+        "first_run": 600,
+        "round_5": 600
+      },
+      "score": {
+        "first_run": 0.5316666666666666,
+        "round_5": 0.5316666666666666
+      },
+      "difference": 0.0,
+      "ci95": [
+        -0.030000000000000027,
+        0.030000000000000027
+      ],
+      "first_run_adapter_in_the_public_benchmark_tables": 0.53,
+      "mean_partial_credit": {
+        "first_run": 0.8221250366345144,
+        "round_5": 0.8477162898506434,
+        "difference": 0.025591253216128984,
+        "ci95": [
+          0.007446842954999533,
+          0.04390013380989499
+        ]
+      }
+    },
+    "deepswe": {
+      "name": "DeepSWE v1.1, runs solved",
+      "unit": "task",
+      "n": 113,
+      "passes": 2,
+      "answers_present": {
+        "first_run": 226,
+        "round_5": 226
+      },
+      "score": {
+        "first_run": 0.3274336283185841,
+        "round_5": 0.41150442477876104
+      },
+      "difference": 0.08407079646017696,
+      "ci95": [
+        0.022123893805309713,
+        0.15044247787610615
+      ],
+      "first_run_adapter_in_the_public_benchmark_tables": 0.34513274336283184,
+      "runs_solved": {
+        "first_run": 74,
+        "round_5": 93,
+        "of_runs": 226
+      },
+      "other_comparisons_of_round_5": {
+        "against_the_first_run_adapters_earlier_answers": {
+          "other_model": "the answers of the public benchmark tables",
+          "score_of_the_other_model": 0.34513274336283184,
+          "round_5": 0.41150442477876104,
+          "difference": 0.0663716814159292,
+          "ci95": [
+            0.0,
+            0.13274336283185842
+          ]
+        },
+        "against_the_base_model": {
+          "other_model": "the base model, asked on round 5's own servers on the same day",
+          "score_of_the_other_model": 0.3584070796460177,
+          "round_5": 0.41150442477876104,
+          "difference": 0.053097345132743334,
+          "ci95": [
+            -0.013274336283185861,
+            0.12389380530973448
+          ]
+        }
+      }
+    }
+  }
+}
