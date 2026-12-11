@@ -22,6 +22,7 @@ Recipes, training code for four families (DeepSeek V4.1 Flash, GLM-5.3, Kimi K2.
 | [`pipeline/deepseek_open_judges/`](pipeline/deepseek_open_judges/) | DeepSeek V4.1 Flash pipeline of the open-judges run (`open_tools/`, `train/`, `measure/`, `nous/`, `tests/`, `settings.example.env`); description: [`open_judges/README.md`](open_judges/README.md), record: `train/DSVO.md` |
 | [`training_reports/`](training_reports/) | [`glm54_report.md`](training_reports/glm54_report.md), [`qwen35_397b_report.md`](training_reports/qwen35_397b_report.md) and [`teacher_distillation_ablation_nous.md`](training_reports/teacher_distillation_ablation_nous.md) (detailed logs for the other 4 families are in their `pipeline/<family>/` folders) |
 | [`open_judges/`](open_judges/README.md) | DeepSeek V4.1 Flash run with open-weight models in the helper jobs |
+| [`serving/`](serving/README.md) | How to serve the published adapters on public inference programs: tested images, start flags, load calls, and a converter for the two file layouts |
 | [`apply_settings.py`](apply_settings.py) | Substitutes named placeholders in a family folder from your local `settings.env` |
 
 ## Offline verification and configuration
